@@ -42,7 +42,7 @@ function PrivacyPage() {
         <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight">
           Privacy Policy
         </h1>
-        <p className="mt-4 text-sm text-muted">Effective date: November 17, 2026</p>
+        <p className="mt-4 text-sm text-muted">Effective date: November 30, 2026</p>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           This policy describes information Demore Technology Solutions LLC collects on this
           website, including the project brief, website tools, and Demore Lead Engine text messages.
@@ -113,8 +113,8 @@ function PrivacyPage() {
           </p>
           <p className="mt-4">
             Submit sends the brief to <span className="text-fg">/api/project-brief</span>. That API
-            is written to save a consent event, the brief, and, when a comparison record id is
-            present, a handoff row, then to email the brief through Resend (
+            saves a consent event, the brief, and, when a comparison record id is
+            present, a handoff row, then emails the brief through Resend (
             https://api.resend.com/emails ).
           </p>
           <p className="mt-4">
@@ -123,7 +123,7 @@ function PrivacyPage() {
             text-message checkbox value, to the configured webhook.
           </p>
           <p className="mt-4">
-            The project-brief API is written to check a Cloudflare Turnstile token at
+            The project-brief API checks a Cloudflare Turnstile token at
             https://challenges.cloudflare.com/turnstile/v0/siteverify before it accepts a brief.
           </p>
 
@@ -162,7 +162,7 @@ function PrivacyPage() {
             requests this website&apos;s homepage as a reference. Email addresses and telephone
             links visible on the reviewed pages are included in the copy emailed to {EMAIL} through
             Resend when the PDF is generated. The report itself is
-            carried in a signed token in the browser. This repository does not show a separate
+            carried in a signed token in the browser. This website does not use a separate
             database table for website-review reports. The record id and a short review brief can
             be stored in this browser&apos;s local storage.
           </p>
@@ -205,7 +205,7 @@ function PrivacyPage() {
               <span className="text-fg">__Host-grok-auth.dont_remember</span>, and{" "}
               <span className="text-fg">__Host-grok_gate_session</span>. Google and X sign-in are
               coded as optional providers through an auth broker. Email-and-password accounts in
-              that auth library are switched off in this repository.
+              that auth library are switched off on this website.
             </li>
             <li>
               A signed-in preview can store a bearer token in session storage under{" "}
@@ -222,7 +222,7 @@ function PrivacyPage() {
               https://fonts.gstatic.com. The browser contacts Google to load those files.
             </li>
             <li>
-              This repository does not include a Google Analytics tag, Google Tag Manager, a Meta
+              This website does not include a Google Analytics tag, Google Tag Manager, a Meta
               pixel, or a similar analytics script on the marketing pages.
             </li>
             <li>
@@ -254,45 +254,39 @@ function PrivacyPage() {
 
         <section>
           <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
-            Demore Lead Engine text messages
+            Text messages
           </h2>
           <p className="mt-4">
-            This section is only about text messages. It is separate from the website forms above.
+            Demore Technology Solutions LLC sends promotional and marketing text messages, such as
+            offers and service announcements, only to people who opt in.
           </p>
-          <p className="mt-4">
-            Demore Technology Solutions LLC sends Demore Lead Engine text messages through Sendivo.
-            Reply STOP to opt out. Reply HELP for help.
-          </p>
-          <p className="mt-4">On this website:</p>
           <ul className="mt-3 list-disc space-y-3 pl-5">
             <li>
-              The public site names the product Lead Engine. /lead-generation describes a private
-              workspace for customers, campaigns, conversations, and handoffs. Sign-in for an
-              existing account is coded to https://demore-lead-engine.vercel.app/login. The public
-              preview on this website is described as viewing-only.
-            </li>
-            <li>
-              That page&apos;s copy says email and text replies stay in one Demore Lead Engine inbox,
-              that AI-suggested replies are drafts a person decides whether to send, and that email
-              and SMS sending runs only after it is set up for the account and the team approves
-              the campaign. The site assistant instructions say messaging requires setup and that
-              sending is not automatically enabled.
-            </li>
-            <li>
-              The project brief includes an optional, unchecked checkbox with this text: &quot;I
-              agree to receive promotional and marketing text messages from Demore Technology
+              The project brief includes an optional checkbox that starts unchecked. It reads:{" "}
+              &quot;I agree to receive promotional and marketing text messages from Demore Technology
               Solutions, such as offers and service announcements. Message frequency varies. Message
               and data rates may apply. Reply HELP for help or STOP to opt out at any time. Consent
               is not required to submit this form or to make a purchase.&quot;
             </li>
             <li>
-              The project-brief API is written to store an <span className="text-fg">sms_opt_in</span>{" "}
-              event with the checkbox value, the disclosure shown for that choice, a timestamp, and
-              the site origin, in the same database write as the brief.
+              When you check the box, we store your phone number, the checkbox value, the
+              disclosure text you saw, the time, and the website address where you opted in, so we
+              have a record of your consent.
             </li>
             <li>
-              Sendivo is the provider that sends those text messages. Replying STOP opts out.
-              Replying HELP gets help.
+              Text messages are sent through our messaging provider, Telnyx, which receives your
+              phone number and the message content only to deliver the messages.
+            </li>
+            <li>
+              Reply STOP to opt out at any time. Reply HELP for help. Message frequency varies.
+              Message and data rates may apply.
+            </li>
+            <li>
+              <strong className="text-fg">
+                Mobile phone numbers and text-message opt-in consent are not shared with or sold to
+                third parties or affiliates for marketing or promotional purposes.
+              </strong>{" "}
+              Information is shared only with the service providers that deliver our messages.
             </li>
           </ul>
         </section>
@@ -305,7 +299,7 @@ function PrivacyPage() {
             We do not sell or share personal information for advertising.
           </p>
           <p className="mt-4">
-            Demore Lead Engine text messages are sent through Sendivo. The website code also sends
+            Text messages are sent through Telnyx. The website code also sends
             information to these services when the related feature runs:
           </p>
           <ul className="mt-3 list-disc space-y-3 pl-5">
@@ -314,7 +308,7 @@ function PrivacyPage() {
             <li>Google PageSpeed Insights, for a website comparison.</li>
             <li>DataForSEO, when comparison credentials are configured.</li>
             <li>Google Fonts, when the browser loads the site fonts.</li>
-            <li>Cloudflare Turnstile, if the project-brief check is actually invoked.</li>
+            <li>Cloudflare Turnstile, when the project-brief check runs.</li>
             <li>The configured database, and a CRM webhook only when that webhook is configured.</li>
             <li>
               OpenAI, Anthropic, or Google, only on the signed-in workspace paths named above, and
