@@ -1,14 +1,14 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
-import { EMAIL, EMAIL_MAILTO, SITE_NAME } from "@/lib/site";
+import { EMAIL, EMAIL_MAILTO, PHONE, SITE_NAME } from "@/lib/site";
 
 export const Route = createFileRoute("/terms")({
   head: () =>
     pageHead({
       title: `Terms & Conditions | ${SITE_NAME}`,
       description:
-        "Terms for the Demore Technology Solutions LLC website, project brief, and Demore Lead Engine text messages sent by Sendivo.",
+        "Terms for the Demore Technology Solutions LLC website, project brief, and Demore Lead Engine text messages.",
       path: "/terms",
     }),
   component: TermsPage,
@@ -42,7 +42,7 @@ function TermsPage() {
         <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight">
           Terms &amp; Conditions
         </h1>
-        <p className="mt-4 text-sm text-muted">Effective date: November 17, 2026</p>
+        <p className="mt-4 text-sm text-muted">Effective date: November 30, 2026</p>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           These terms cover use of the Demore Technology Solutions LLC website, including the
           project brief, website review, website comparison, lead-generation follow-up form, and Ask
@@ -136,45 +136,52 @@ function TermsPage() {
 
         <section>
           <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
-            Demore Lead Engine text messages
+            Text message terms
           </h2>
           <p className="mt-4">
-            This section is the text-message terms. It does not, by itself, make the rest of these
-            terms an SMS-program contract. The previous page said these terms governed a text
-            messaging program for the whole business. This draft limits that subject to Demore Lead
-            Engine and to the optional checkbox on the project brief.
-          </p>
-          <p className="mt-4">
-            Demore Technology Solutions LLC sends Demore Lead Engine text messages through Sendivo.
-            Reply STOP to opt out. Reply HELP for help.
+            These terms apply to text messages sent by Demore Technology Solutions LLC to people who
+            opt in. Messages are promotional and marketing texts, such as offers and service
+            announcements about our website, automation, and Demore Lead Engine services.
           </p>
           <ul className="mt-4 list-disc space-y-3 pl-5">
             <li>
-              <strong className="text-fg">Where the checkbox appears:</strong> the project brief.
-              The box starts unchecked. The form can be submitted without it. The checkbox says
-              consent is not required to submit the form or to make a purchase.
+              <strong className="text-fg">How to opt in:</strong> the project brief at{" "}
+              <Link to="/contact" className="underline">/contact</Link> has an optional checkbox
+              that starts unchecked. It reads: &quot;I agree to receive promotional and marketing text messages from Demore Technology
+              Solutions, such as offers and service announcements. Message frequency varies. Message
+              and data rates may apply. Reply HELP for help or STOP to opt out at any time. Consent
+              is not required to submit this form or to make a purchase.&quot; You can submit the form without checking
+              it.
             </li>
             <li>
-              <strong className="text-fg">Checkbox text shown on the form:</strong> &quot;I agree to
-              receive promotional and marketing text messages from Demore Technology Solutions, such
-              as offers and service announcements. Message frequency varies. Message and data rates
-              may apply. Reply HELP for help or STOP to opt out at any time. Consent is not required
-              to submit this form or to make a purchase.&quot;
+              <strong className="text-fg">Message frequency:</strong> message frequency varies.
             </li>
             <li>
-              <strong className="text-fg">What this repository does with that box:</strong> the
-              project-brief API is written to store the checkbox value with the brief as an
-              sms_opt_in consent event, together with the disclosure for that choice.
+              <strong className="text-fg">Cost:</strong> message and data rates may apply,
+              depending on your mobile plan.
             </li>
             <li>
-              <strong className="text-fg">Sending:</strong> Sendivo sends Demore Lead Engine text
-              messages. Replying STOP opts out. Replying HELP gets help. Message frequency varies.
+              <strong className="text-fg">Opt out:</strong> reply STOP at any time to stop
+              receiving messages. UNSUBSCRIBE, CANCEL, END, and QUIT also work. You will receive
+              one confirmation message and no further messages after that.
             </li>
             <li>
-              Public Lead Engine copy on /lead-generation says email and text replies stay in one
-              inbox, that AI-suggested replies are drafts a person decides whether to send, and that
-              email and SMS sending runs only after it is set up for the account and the team
-              approves the campaign.
+              <strong className="text-fg">Help:</strong> reply HELP, call {PHONE}, or email{" "}
+              <a href={EMAIL_MAILTO} className="underline">{EMAIL}</a>.
+            </li>
+            <li>
+              <strong className="text-fg">Delivery:</strong> mobile carriers are not liable for
+              delayed or undelivered messages.
+            </li>
+            <li>
+              <strong className="text-fg">Messaging provider:</strong> text messages are sent
+              through Telnyx.
+            </li>
+            <li>
+              <strong className="text-fg">Privacy:</strong> see our{" "}
+              <Link to="/privacy" className="underline">Privacy Policy</Link>. Mobile phone numbers
+              and text-message opt-in consent are not shared with or sold to third parties or
+              affiliates for marketing or promotional purposes.
             </li>
           </ul>
         </section>
