@@ -3,7 +3,6 @@ import { BlogBody } from "@/components/blog-body";
 import { JsonLd } from "@/components/json-ld";
 import { blogPostingJsonLd, getBlogPost, withArticleMeta } from "@/lib/blog";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
 
 const post = getBlogPost("you-dont-need-everything-on-day-one")!;
 const path = `/blog/${post.slug}`;
@@ -12,7 +11,7 @@ export const Route = createFileRoute("/blog/you-dont-need-everything-on-day-one"
   head: () =>
     withArticleMeta(
       pageHead({
-        title: `${post.title} | ${SITE_NAME}`,
+        title: `${post.title} | Demore Tech`,
         description: post.description,
         path,
       }),

@@ -18,7 +18,7 @@ const faqs = [
 
 export const Route = createFileRoute("/compare")({
   head: () => pageHead({
-    title: "Compare Website Options vs a Growth Platform | Demore Technology Solutions",
+    title: "Compare Website Options vs a Growth Platform | Demore Tech",
     description: "Compare DIY builders, template packs, brochure agency sites, and a connected Demore growth platform. Review a public website against a live reference. No fake stats. No guaranteed rankings.",
     path: "/compare",
   }),
