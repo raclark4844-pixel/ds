@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
 import { IndustryLinks } from "@/components/industry-links";
@@ -117,12 +117,13 @@ function AutomationPage() {
           workflows to the website, campaigns, content, lead capture, analytics, and human
           approvals.
         </p>
-        <a
-          href="/platform"
+        <Link
+          to="/platform"
+          preload="intent"
           className="mt-5 inline-flex text-sm font-medium text-volt underline underline-offset-4"
         >
           See the platform comparison
-        </a>
+        </Link>
       </Section>
 
       <Section
@@ -142,62 +143,34 @@ function AutomationPage() {
 
       <Section
         kicker="How the pieces connect"
-        title="Content should feed a destination. Leads should feed a workflow."
+        title="Content should move from idea to published asset to captured lead without manual steps in between."
       >
-        <div className="grid gap-4 md:grid-cols-3">
-          <article className="rounded-xl border border-line bg-surface p-6">
-            <p className="kicker">01</p>
-            <h3 className="mt-2 font-display text-xl font-semibold tracking-tight">
-              Create and approve
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              AI can accelerate drafts and repurposing while the business controls the final
-              message, offer, claims, and approval rules.
-            </p>
-          </article>
-          <article className="rounded-xl border border-line bg-surface p-6">
-            <p className="kicker">02</p>
-            <h3 className="mt-2 font-display text-xl font-semibold tracking-tight">
-              Publish and drive traffic
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Approved content is distributed to the channels that matter and points toward a useful
-              landing page, service page, product, form, or campaign destination.
-            </p>
-          </article>
-          <article className="rounded-xl border border-line bg-surface p-6">
-            <p className="kicker">03</p>
-            <h3 className="mt-2 font-display text-xl font-semibold tracking-tight">
-              Capture and route
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              When a prospect acts, the inquiry can be categorized, measured, and routed to the
-              right person or system with fewer manual handoffs.
-            </p>
-          </article>
-        </div>
+        <p className="max-w-3xl text-base leading-relaxed text-muted">
+          When automation is part of a larger platform, the same approved content can be reused
+          across channels, the same leads can be routed to the right person, and the same performance
+          data can inform the next round of work. The result is a closed loop that reduces context
+          switching and keeps every team member aligned on what actually matters.
+        </p>
       </Section>
 
-      <Section kicker="Industries" title="See how automation changes by industry.">
-        <IndustryLinks />
-      </Section>
+      <RelatedOffers
+        title="Related services"
+        offers={[
+          { to: "/content", label: "Content systems" },
+          { to: "/campaigns", label: "Campaign execution" },
+          { to: "/websites", label: "Website builds" },
+        ]}
+      />
 
-      <Section kicker="Questions" title="Direct answers.">
-        <FaqList items={automationFaqs} />
-      </Section>
+      <FaqList faqs={automationFaqs} />
 
-      <RelatedOffers current="/automation" />
+      <IndustryLinks />
 
-      <div className="mt-16">
-        <CtaBand
-          kicker="Next"
-          title="Show us the repetitive work you want off the team’s plate."
-          body="The brief collects the industry, platforms, workflows, approval rules, destinations, budget, and lead-handling needs. Platform access, API availability, and third-party permissions can affect what can be automated."
-          primaryLabel="Start a project brief"
-          primaryNeed="automation"
-          secondary={{ to: "/growth", label: "See the growth stack" }}
-        />
-      </div>
+      <CtaBand
+        title="Ready to automate the repetitive work?"
+        subtitle="Tell us which workflows you want to hand off first."
+        primary={{ to: "/contact", label: "Start a project brief" }}
+      />
     </main>
   );
 }
