@@ -1,72 +1,43 @@
 import { Link } from "@tanstack/react-router";
-import { IndustryMultiselect } from "@/components/industry-multiselect";
-import { selectedIndustries } from "@/lib/industry-selection";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Check, Copy } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { NEED_MAP, STORAGE_KEY, industryOptions, wantBuilt } from "@/lib/intake";
 import {
-  applyNeed,
-  emptyBrief,
-  formatBrief,
-  growthPriorities,
-  MIN_BUDGET,
-  platforms,
-  siteFeatures,
-  STEPS,
-  STORAGE_KEY,
-  wantBuilt,
-  type Brief,
-} from "@/lib/intake";
-import { EMAIL, EMAIL_MAILTO } from "@/lib/site";
+  BRIEF_ERROR,
+  PROJECT_BRIEF_ENDPOINT,
+  fieldsFromStored,
+  honeypotFilled,
+  initialIndustries,
+  initialWants,
+  validateProjectBrief,
+  type FieldName,
+  type ShortBriefFields,
+} from "@/lib/project-brief-payload";
 import { cn } from "@/lib/utils";
-
-function Field({
-  label,
-  hint,
-  htmlFor,
-  required,
-  children,
-}: {
-  label: string;
-  hint?: string;
-  htmlFor?: string;
-  required?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-fg">
-        {label}
-        {required ? (
-          <span className="text-hot" aria-hidden="true">
-            {" "}
-            *
-          </span>
-        ) : null}
-      </label>
-      {children}
-      {hint ? <p className="text-xs text-faint">{hint}</p> : null}
-    </div>
-  );
-}
 
 const control =
   "w-full min-h-12 rounded-lg border border-line bg-elevated px-4 text-fg placeholder:text-faint";
-const textarea = cn(control, "min-h-24 py-3");
 
-function toggle(list: string[], id: string) {
-  return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
+function emptyFields(need?: string, industry?: string): ShortBriefFields {
+  return {
+    industries: initialIndustries(industry),
+    name: "",
+    email: "",
+    businessName: "",
+    phone: "",
+    smsOptIn: false,
+    website: "",
+    city: "",
+    serviceArea: "",
+    wants: initialWants(need, NEED_MAP),
+    budget: "",
+    goal: "",
+    consent: false,
+  };
 }
 
-function scrollBriefIntoView() {
-  const el = document.getElementById("project-brief");
-  const header = document.querySelector("header.sticky") as HTMLElement | null;
-  const headerHeight = header?.offsetHeight ?? 64;
-  const gap = 12;
-  const top = el
-    ? el.getBoundingClientRect().top + window.scrollY - headerHeight - gap
-    : Math.max(0, window.scrollY - headerHeight);
-  window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+function toggle(list: readonly string[], value: string) {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 }
 
 export function IntakeForm({
@@ -80,627 +51,467 @@ export function IntakeForm({
   reportId?: string;
   handoffToken?: string;
 }) {
-  const [step, setStep] = useState(1);
-  const [brief, setBrief] = useState<Brief>(emptyBrief);
-  const [hydrated, setHydrated] = useState(false);
-  const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [fields, setFields] = useState(() => emptyFields(need, industry));
+  const [routeIds, setRouteIds] = useState({
+    reportId: reportId ?? "",
+    handoffToken: handoffToken ?? "",
+  });
+  const [errors, setErrors] = useState<string[]>([]);
+  const [invalid, setInvalid] = useState<FieldName[]>([]);
   const [submitting, setSubmitting] = useState(false);
-  const skipInitialScroll = useRef(true);
-  const submission = useRef<{ signature: string; id: string; submittedAt: string } | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [canPersist, setCanPersist] = useState(false);
+  const finished = useRef(false);
 
   useEffect(() => {
-    let next = emptyBrief();
+    let stored: unknown = null;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) next = { ...emptyBrief(), ...JSON.parse(raw) };
+      if (raw) stored = JSON.parse(raw);
     } catch {
-      next = emptyBrief();
+      stored = null;
     }
-    next = applyNeed(next, need);
-    if (industry) next.industry = industry;
-    if (reportId) next.reportId = reportId;
-    if (handoffToken) next.handoffToken = handoffToken;
-    if (!Array.isArray(next.wants)) next.wants = [];
-    if (!Array.isArray(next.features)) next.features = [];
-    if (!Array.isArray(next.platforms)) next.platforms = [];
-    if (typeof next.smsOptIn !== "boolean") next.smsOptIn = false;
-    setBrief(next);
-    setHydrated(true);
+    setFields((current) => {
+      const restored = fieldsFromStored(stored, current);
+      const wants = need
+        ? [...new Set([...restored.wants, ...initialWants(need, NEED_MAP)])]
+        : restored.wants;
+      return {
+        ...restored,
+        industries: industry ? initialIndustries(industry) : restored.industries,
+        wants,
+      };
+    });
+    if (stored && typeof stored === "object") {
+      const raw = stored as Record<string, unknown>;
+      setRouteIds((current) => ({
+        reportId:
+          reportId || current.reportId || (typeof raw.reportId === "string" ? raw.reportId : ""),
+        handoffToken:
+          handoffToken ||
+          current.handoffToken ||
+          (typeof raw.handoffToken === "string" ? raw.handoffToken : ""),
+      }));
+    }
+    setCanPersist(true);
   }, [need, industry, reportId, handoffToken]);
 
   useEffect(() => {
-    if (hydrated) localStorage.setItem(STORAGE_KEY, JSON.stringify(brief));
-  }, [brief, hydrated]);
+    if (!canPersist || finished.current) return;
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        ...fields,
+        reportId: routeIds.reportId,
+        handoffToken: routeIds.handoffToken,
+      }),
+    );
+  }, [canPersist, fields, routeIds]);
 
-  useEffect(() => {
-    if (!hydrated) return;
-    if (skipInitialScroll.current) {
-      skipInitialScroll.current = false;
-      return;
-    }
-    scrollBriefIntoView();
-  }, [step, brief.submittedAt, hydrated]);
-
-  function patch(partial: Partial<Brief>) {
-    setBrief((current) => ({ ...current, ...partial }));
-    setError("");
+  function patch(partial: Partial<ShortBriefFields>) {
+    setFields((current) => ({ ...current, ...partial }));
+    setErrors([]);
+    setInvalid([]);
   }
 
-  function next() {
-    if (
-      step === 1 &&
-      (!selectedIndustries(brief.industry).length || !brief.name.trim() || !brief.email.trim())
-    ) {
-      setError("At least one industry, name, and email are required to continue.");
-      return;
-    }
-    if (step === 2) {
-      const budget = Number(brief.budget);
-      if (brief.wants.length === 0) {
-        setError("Select at least one thing you are looking for.");
-        return;
-      }
-      if (!Number.isFinite(budget) || budget < MIN_BUDGET) {
-        setError(`Project budget must be at least $${MIN_BUDGET.toLocaleString()}.`);
-        return;
-      }
-    }
-    setStep((current) => Math.min(5, current + 1));
+  function bad(name: FieldName) {
+    return invalid.includes(name);
   }
 
-  async function submit() {
-    if (submitting) return;
-    if (!brief.consent) {
-      setError("Consent is required to submit the brief.");
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting || finished.current) return;
+    const trap = String(new FormData(event.currentTarget).get("company_website") ?? "");
+    if (honeypotFilled(trap)) {
+      finished.current = true;
+      setSubmitted(true);
+      return;
+    }
+    const result = validateProjectBrief({
+      ...fields,
+      reportId: routeIds.reportId,
+      handoffToken: routeIds.handoffToken,
+    });
+    if (!result.ok) {
+      setErrors(result.errors);
+      setInvalid(result.invalid);
       return;
     }
     setSubmitting(true);
-    setError("");
-    const signature = JSON.stringify(brief);
-    if (!submission.current || submission.current.signature !== signature) {
-      submission.current = {
-        signature,
-        id: crypto.randomUUID(),
-        submittedAt: new Date().toISOString(),
-      };
-    }
-    const completed = {
-      ...brief,
-      industries: selectedIndustries(brief.industry),
-      submissionId: submission.current.id,
-      submittedAt: submission.current.submittedAt,
-    };
+    setErrors([]);
+    setInvalid([]);
     try {
-      const response = await fetch("/api/project-brief", {
+      const response = await fetch(PROJECT_BRIEF_ENDPOINT, {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(completed),
+        headers: { accept: "application/json", "content-type": "application/json" },
+        body: JSON.stringify(result.payload),
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data?.error || "Submission failed.");
-      setBrief(completed);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Submission failed. Please try again.");
+      if (!response.ok) throw new Error("Submission failed.");
+      finished.current = true;
+      localStorage.removeItem(STORAGE_KEY);
+      setSubmitted(true);
+    } catch {
+      setErrors([BRIEF_ERROR.submit]);
     } finally {
       setSubmitting(false);
     }
   }
 
-  function reset() {
-    const next = applyNeed(emptyBrief(), need);
-    if (industry) next.industry = industry;
-    if (reportId) next.reportId = reportId;
-    if (handoffToken) next.handoffToken = handoffToken;
-    setBrief(next);
-    setStep(1);
-    setCopied(false);
-    localStorage.removeItem(STORAGE_KEY);
-  }
+  return (
+    <div>
+      <form
+        id="project-brief"
+        method="post"
+        action={PROJECT_BRIEF_ENDPOINT}
+        noValidate
+        hidden={submitted}
+        aria-describedby="brief-intro brief-disclaimer"
+        className="rounded-xl border border-line bg-surface p-5 sm:p-8"
+        onSubmit={(event) => void onSubmit(event)}
+      >
+        <p id="brief-intro">
+          Select all applicable industries first, choose the complete platform or individual
+          services, set your project budget, then tell us about your goals. Minimum project budget:
+          $400.
+        </p>
+        <p id="brief-disclaimer" className="mt-4 text-sm text-muted">
+          Submitting this brief is not a contract and does not guarantee rankings, AI citations,
+          traffic, lead volume, engagement, or conversion lifts.
+        </p>
 
-  async function copy() {
-    await navigator.clipboard.writeText(formatBrief(brief));
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
-  }
+        <div className="visually-hidden" aria-hidden="true">
+          <label htmlFor="company_website">Company website</label>
+          <input
+            type="text"
+            id="company_website"
+            name="company_website"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
 
-  const progress = useMemo(
-    () => (brief.submittedAt ? 100 : (step / 5) * 100),
-    [step, brief.submittedAt],
-  );
-  const emailHref = `${EMAIL_MAILTO}?subject=${encodeURIComponent("Project brief follow-up")}&body=${encodeURIComponent(formatBrief(brief))}`;
+        <input type="hidden" name="reportId" value={routeIds.reportId} />
+        <input type="hidden" name="handoffToken" value={routeIds.handoffToken} />
 
-  if (!hydrated)
-    return (
-      <div className="rounded-xl border border-line bg-surface p-6 text-muted">Loading brief…</div>
-    );
+        {routeIds.reportId ? (
+          <p className="mt-4 rounded-lg border border-volt/40 bg-volt-dim px-4 py-3 text-sm text-volt">
+            Continuing Demore Report ID <strong>{routeIds.reportId}</strong>. This same ID stays
+            with the project brief, admin queue, CRM handoff and follow-up.
+          </p>
+        ) : null}
 
-  if (brief.submittedAt) {
-    return (
-      <div id="project-brief" className="rounded-xl border border-line bg-surface p-5 sm:p-8">
+        <fieldset className="mt-8">
+          <legend className="text-sm font-medium text-fg">
+            Industries <span aria-hidden="true">*</span>
+          </legend>
+          <p id="industry-hint" className="hint mt-1 text-xs text-faint">
+            Select all that apply; choose at least one.
+          </p>
+          <div
+            role="group"
+            aria-describedby={bad("industries") ? "industry-hint brief-errors" : "industry-hint"}
+            aria-invalid={bad("industries") || undefined}
+            className="mt-3 grid gap-2 sm:grid-cols-2"
+          >
+            {industryOptions.map((item) => (
+              <label
+                key={item}
+                className="flex min-h-12 cursor-pointer items-start gap-3 rounded-lg border border-line bg-elevated px-4 py-3"
+              >
+                <input
+                  type="checkbox"
+                  name="industry[]"
+                  value={item}
+                  className="mt-1 size-5 accent-hot"
+                  checked={fields.industries.includes(item)}
+                  onChange={() => patch({ industries: toggle(fields.industries, item) })}
+                />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <p className="mt-5 flex flex-col gap-2">
+          <label htmlFor="name" className="text-sm font-medium text-fg">
+            Full name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            aria-required="true"
+            maxLength={120}
+            className={control}
+            value={fields.name}
+            aria-invalid={bad("name") || undefined}
+            aria-describedby={bad("name") ? "brief-errors" : undefined}
+            onChange={(event) => patch({ name: event.target.value })}
+          />
+        </p>
+
+        <p className="mt-5 flex flex-col gap-2">
+          <label htmlFor="email" className="text-sm font-medium text-fg">
+            Email <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            aria-required="true"
+            maxLength={254}
+            className={control}
+            value={fields.email}
+            aria-invalid={bad("email") || undefined}
+            aria-describedby={bad("email") ? "brief-errors" : undefined}
+            onChange={(event) => patch({ email: event.target.value })}
+          />
+        </p>
+
+        <p className="mt-5 flex flex-col gap-2">
+          <label htmlFor="businessName" className="text-sm font-medium text-fg">
+            Business name
+          </label>
+          <input
+            id="businessName"
+            name="businessName"
+            type="text"
+            autoComplete="organization"
+            maxLength={160}
+            className={control}
+            value={fields.businessName}
+            onChange={(event) => patch({ businessName: event.target.value })}
+          />
+        </p>
+
+        <p className="mt-5 flex flex-col gap-2">
+          <label htmlFor="phone" className="text-sm font-medium text-fg">
+            Phone
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            maxLength={60}
+            className={control}
+            value={fields.phone}
+            onChange={(event) => patch({ phone: event.target.value })}
+          />
+        </p>
+
+        <div className="mt-5 rounded-lg border border-line bg-elevated px-4 py-3">
+          <label htmlFor="smsOptIn" className="flex cursor-pointer items-start gap-3">
+            <input
+              id="smsOptIn"
+              name="smsOptIn"
+              type="checkbox"
+              value="yes"
+              className="mt-1 size-5 accent-hot"
+              checked={fields.smsOptIn}
+              onChange={(event) => patch({ smsOptIn: event.target.checked })}
+            />
+            <span className="text-sm leading-relaxed">
+              I agree to receive promotional and marketing text messages from Demore Technology
+              Solutions, such as offers and service announcements. Message frequency varies. Message
+              and data rates may apply. Reply HELP for help or STOP to opt out at any time. Consent
+              is not required to submit this form or to make a purchase.
+            </span>
+          </label>
+          <p className="mt-3 pl-8 text-sm leading-relaxed">
+            <Link
+              to="/privacy"
+              className="underline decoration-line underline-offset-4 hover:text-volt"
+            >
+              Privacy Policy
+            </Link>
+            <span className="mx-2 text-faint" aria-hidden="true">
+              ·
+            </span>
+            <Link
+              to="/terms"
+              className="underline decoration-line underline-offset-4 hover:text-volt"
+            >
+              Terms & Conditions
+            </Link>
+          </p>
+        </div>
+
+        <p className="mt-5 flex flex-col gap-2">
+          <label htmlFor="website" className="text-sm font-medium text-fg">
+            Current website
+          </label>
+          <input
+            id="website"
+            name="website"
+            type="url"
+            inputMode="url"
+            autoComplete="url"
+            placeholder="https://"
+            className={control}
+            value={fields.website}
+            onChange={(event) => patch({ website: event.target.value })}
+          />
+        </p>
+
+        <p className="mt-5 flex flex-col gap-2">
+          <label htmlFor="city" className="text-sm font-medium text-fg">
+            City / market
+          </label>
+          <input
+            id="city"
+            name="city"
+            type="text"
+            autoComplete="address-level2"
+            className={control}
+            value={fields.city}
+            onChange={(event) => patch({ city: event.target.value })}
+          />
+        </p>
+
+        <p className="mt-5 flex flex-col gap-2">
+          <label htmlFor="serviceArea" className="text-sm font-medium text-fg">
+            Service area
+          </label>
+          <input
+            id="serviceArea"
+            name="serviceArea"
+            type="text"
+            className={control}
+            value={fields.serviceArea}
+            onChange={(event) => patch({ serviceArea: event.target.value })}
+          />
+        </p>
+
+        <fieldset className="mt-8">
+          <legend className="text-sm font-medium text-fg">
+            What are you looking for? <span aria-hidden="true">*</span>
+          </legend>
+          <p id="wants-hint" className="hint mt-1 text-xs text-faint">
+            Select at least one.
+          </p>
+          <div
+            role="group"
+            aria-describedby={bad("wants") ? "wants-hint brief-errors" : "wants-hint"}
+            aria-invalid={bad("wants") || undefined}
+            className="mt-3 grid gap-2"
+          >
+            {wantBuilt.map((item) => (
+              <label
+                key={item.id}
+                className="flex min-h-12 cursor-pointer items-start gap-3 rounded-lg border border-line bg-elevated px-4 py-3"
+              >
+                <input
+                  type="checkbox"
+                  name="wants[]"
+                  value={item.id}
+                  className="mt-1 size-5 accent-hot"
+                  checked={fields.wants.includes(item.id)}
+                  onChange={() => patch({ wants: toggle(fields.wants, item.id) })}
+                />
+                <span>{item.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <p className="mt-5 flex flex-col gap-2">
+          <label htmlFor="budget" className="text-sm font-medium text-fg">
+            Project budget <span aria-hidden="true">*</span>
+          </label>
+          <input
+            id="budget"
+            name="budget"
+            type="number"
+            inputMode="numeric"
+            min={400}
+            step={50}
+            required
+            aria-required="true"
+            aria-describedby={bad("budget") ? "budget-hint brief-errors" : "budget-hint"}
+            aria-invalid={bad("budget") || undefined}
+            placeholder="400"
+            className={control}
+            value={fields.budget}
+            onChange={(event) => patch({ budget: event.target.value })}
+          />
+          <span id="budget-hint" className="hint text-xs text-faint">
+            Minimum project budget is $400.
+          </span>
+        </p>
+
+        <p className="mt-5 flex flex-col gap-2">
+          <label htmlFor="goal" className="text-sm font-medium text-fg">
+            Primary goal / anything else we should know
+          </label>
+          <textarea
+            id="goal"
+            name="goal"
+            rows={5}
+            aria-describedby="goal-hint"
+            className={cn(control, "min-h-32 py-3")}
+            value={fields.goal}
+            onChange={(event) => patch({ goal: event.target.value })}
+          />
+          <span id="goal-hint" className="hint text-xs text-faint">
+            What should be measurably better after this is built?
+          </span>
+        </p>
+
+        <p className="mt-5">
+          <label htmlFor="consent" className="flex cursor-pointer items-start gap-3">
+            <input
+              id="consent"
+              name="consent"
+              type="checkbox"
+              value="yes"
+              required
+              aria-required="true"
+              className="mt-1 size-5 accent-hot"
+              checked={fields.consent}
+              aria-invalid={bad("consent") || undefined}
+              aria-describedby={bad("consent") ? "brief-errors" : undefined}
+              onChange={(event) => patch({ consent: event.target.checked })}
+            />
+            <span className="text-sm leading-relaxed">
+              I understand this is a project brief, not a contract, and results such as rankings, AI
+              citations, traffic, lead volume, engagement, or conversion lifts are not guaranteed.{" "}
+              <span aria-hidden="true">*</span>
+            </span>
+          </label>
+        </p>
+
+        <div id="brief-errors" role="alert" aria-live="assertive" className="mt-6 text-sm text-hot">
+          {errors.join(" ")}
+        </div>
+
+        <p className="mt-6">
+          <Button type="submit" disabled={submitting}>
+            {submitting ? "Sending…" : "Submit project brief"}
+          </Button>
+        </p>
+      </form>
+
+      <div
+        id="brief-success"
+        hidden={!submitted}
+        aria-live="polite"
+        className="rounded-xl border border-line bg-surface p-5 sm:p-8"
+      >
         <p className="kicker">Brief submitted</p>
         <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight">
           Your project brief was sent.
         </h2>
         <p className="mt-3 max-w-2xl text-muted">
-          A copy remains saved in this browser. This is a project brief, not a contract, and it does
-          not guarantee rankings, AI citations, traffic, lead volume, engagement, or conversion
-          lifts.
+          Thanks. We will review your brief and follow up at the email you provided. This is a
+          project brief, not a contract, and it does not guarantee rankings, AI citations, traffic,
+          lead volume, engagement, or conversion lifts.
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Button type="button" onClick={copy}>
-            {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-            {copied ? "Copied" : "Copy brief"}
-          </Button>
-          <Button type="button" variant="outline" asChild>
-            <a href={emailHref}>Email this brief</a>
-          </Button>
-          <Button type="button" variant="outline" onClick={reset}>
-            Start a new brief
-          </Button>
-        </div>
-        <p className="mt-4 text-sm text-muted">Shop address: {EMAIL}</p>
-        <pre className="mt-8 overflow-x-auto whitespace-pre-wrap rounded-lg bg-bg p-4 text-sm leading-relaxed text-fg">
-          {formatBrief(brief)}
-        </pre>
       </div>
-    );
-  }
-
-  return (
-    <form
-      id="project-brief"
-      className="rounded-xl border border-line bg-surface p-5 sm:p-8"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (step < 5) next();
-        else void submit();
-      }}
-    >
-      <div className="flex items-center justify-between gap-4">
-        <p className="kicker">
-          Step {step} of 5 — {STEPS[step - 1]?.label}
-        </p>
-        <p className="text-xs text-faint">Saved locally while you complete it</p>
-      </div>
-      {brief.reportId ? (
-        <p className="mt-4 rounded-lg border border-volt/40 bg-volt-dim px-4 py-3 text-sm text-volt">
-          Continuing Demore Report ID <strong>{brief.reportId}</strong>. This same ID stays with the
-          project brief, admin queue, CRM handoff and follow-up.
-        </p>
-      ) : null}
-      <div
-        className="mt-4 h-1 overflow-hidden rounded-pill bg-elevated"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progress)}
-        aria-label="Brief progress"
-      >
-        <div
-          className="h-full bg-hot transition-[width] duration-300"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-
-      <div className="mt-8 grid gap-5">
-        {step === 1 ? (
-          <>
-            <IndustryMultiselect
-              value={selectedIndustries(brief.industry)}
-              onChange={(items) => patch({ industry: items.join(" | ") })}
-            />
-            <Field label="Full name" htmlFor="name" required>
-              <input
-                id="name"
-                className={control}
-                autoComplete="name"
-                value={brief.name}
-                onChange={(e) => patch({ name: e.target.value })}
-                required
-              />
-            </Field>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Role" htmlFor="role">
-                <input
-                  id="role"
-                  className={control}
-                  value={brief.role}
-                  onChange={(e) => patch({ role: e.target.value })}
-                  placeholder="Owner, operator, marketing lead…"
-                />
-              </Field>
-              <Field label="Business name" htmlFor="businessName">
-                <input
-                  id="businessName"
-                  className={control}
-                  value={brief.businessName}
-                  onChange={(e) => patch({ businessName: e.target.value })}
-                />
-              </Field>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Phone" htmlFor="phone">
-                <input
-                  id="phone"
-                  className={control}
-                  type="tel"
-                  autoComplete="tel"
-                  value={brief.phone}
-                  onChange={(e) => patch({ phone: e.target.value })}
-                />
-              </Field>
-              <Field label="Email" htmlFor="email" required>
-                <input
-                  id="email"
-                  className={control}
-                  type="email"
-                  autoComplete="email"
-                  value={brief.email}
-                  onChange={(e) => patch({ email: e.target.value })}
-                  required
-                />
-              </Field>
-            </div>
-
-            <div className="rounded-lg border border-line bg-elevated px-4 py-3">
-              <label className="flex cursor-pointer items-start gap-3">
-                <input
-                  type="checkbox"
-                  className="mt-1 size-5 accent-hot"
-                  checked={brief.smsOptIn}
-                  onChange={(e) => patch({ smsOptIn: e.target.checked })}
-                />
-                <span className="text-sm leading-relaxed">
-                  I agree to receive promotional and marketing text messages from Demore Technology
-                  Solutions, such as offers and service announcements. Message frequency varies.
-                  Message and data rates may apply. Reply HELP for help or STOP to opt out at any
-                  time. Consent is not required to submit this form or to make a purchase.
-                </span>
-              </label>
-              <p className="mt-3 pl-8 text-sm leading-relaxed">
-                <Link
-                  to="/privacy"
-                  className="underline decoration-line underline-offset-4 hover:text-volt"
-                >
-                  Privacy Policy
-                </Link>
-                <span className="mx-2 text-faint" aria-hidden="true">
-                  ·
-                </span>
-                <Link
-                  to="/terms"
-                  className="underline decoration-line underline-offset-4 hover:text-volt"
-                >
-                  Terms & Conditions
-                </Link>
-              </p>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="City / market" htmlFor="city">
-                <input
-                  id="city"
-                  className={control}
-                  value={brief.city}
-                  onChange={(e) => patch({ city: e.target.value })}
-                />
-              </Field>
-              <Field label="Service area" htmlFor="serviceArea">
-                <input
-                  id="serviceArea"
-                  className={control}
-                  value={brief.serviceArea}
-                  onChange={(e) => patch({ serviceArea: e.target.value })}
-                />
-              </Field>
-            </div>
-            <Field label="Current website" htmlFor="website">
-              <input
-                id="website"
-                className={control}
-                type="url"
-                inputMode="url"
-                placeholder="https://"
-                value={brief.website}
-                onChange={(e) => patch({ website: e.target.value })}
-              />
-            </Field>
-          </>
-        ) : null}
-
-        {step === 2 ? (
-          <>
-            <fieldset>
-              <legend className="text-sm font-medium text-fg">
-                What are you looking for? <span className="text-hot">*</span>
-              </legend>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                {wantBuilt.map((item) => (
-                  <label
-                    key={item.id}
-                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line bg-elevated px-4"
-                  >
-                    <input
-                      type="checkbox"
-                      className="size-5 accent-hot"
-                      checked={brief.wants.includes(item.id)}
-                      onChange={() => patch({ wants: toggle(brief.wants, item.id) })}
-                    />
-                    <span>{item.label}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            <Field
-              label="Project budget"
-              htmlFor="budget"
-              required
-              hint={`Minimum project budget is $${MIN_BUDGET.toLocaleString()}.`}
-            >
-              <div className="relative">
-                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted">
-                  $
-                </span>
-                <input
-                  id="budget"
-                  className={cn(control, "pl-8")}
-                  type="number"
-                  min={MIN_BUDGET}
-                  step="100"
-                  inputMode="numeric"
-                  value={brief.budget}
-                  onChange={(e) => patch({ budget: e.target.value })}
-                  placeholder={String(MIN_BUDGET)}
-                  required
-                />
-              </div>
-            </Field>
-            <Field
-              label="Primary business goal"
-              htmlFor="goal"
-              hint="What should be measurably better after this is built?"
-            >
-              <textarea
-                id="goal"
-                className={textarea}
-                value={brief.goal}
-                onChange={(e) => patch({ goal: e.target.value })}
-              />
-            </Field>
-            <Field label="Timeline" htmlFor="timeline">
-              <input
-                id="timeline"
-                className={control}
-                value={brief.timeline}
-                onChange={(e) => patch({ timeline: e.target.value })}
-                placeholder="Target launch date or business deadline"
-              />
-            </Field>
-          </>
-        ) : null}
-
-        {step === 3 ? (
-          <>
-            <fieldset>
-              <legend className="text-sm font-medium text-fg">Website / platform features</legend>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                {siteFeatures.map((item) => (
-                  <label
-                    key={item.id}
-                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line bg-elevated px-4"
-                  >
-                    <input
-                      type="checkbox"
-                      className="size-5 accent-hot"
-                      checked={brief.features.includes(item.id)}
-                      onChange={() => patch({ features: toggle(brief.features, item.id) })}
-                    />
-                    <span>{item.label}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            <Field label="Must-have pages or functions" htmlFor="mustHavePages">
-              <textarea
-                id="mustHavePages"
-                className={textarea}
-                value={brief.mustHavePages}
-                onChange={(e) => patch({ mustHavePages: e.target.value })}
-              />
-            </Field>
-            <Field label="Brand notes" htmlFor="brand">
-              <textarea
-                id="brand"
-                className={textarea}
-                value={brief.brand}
-                onChange={(e) => patch({ brand: e.target.value })}
-              />
-            </Field>
-            <Field label="Sites you like and why" htmlFor="likedSites">
-              <textarea
-                id="likedSites"
-                className={textarea}
-                value={brief.likedSites}
-                onChange={(e) => patch({ likedSites: e.target.value })}
-              />
-            </Field>
-            <Field label="Competitors" htmlFor="competitors">
-              <textarea
-                id="competitors"
-                className={textarea}
-                value={brief.competitors}
-                onChange={(e) => patch({ competitors: e.target.value })}
-              />
-            </Field>
-            <Field label="Ideal customer / buyer" htmlFor="buyer">
-              <textarea
-                id="buyer"
-                className={textarea}
-                value={brief.buyer}
-                onChange={(e) => patch({ buyer: e.target.value })}
-              />
-            </Field>
-          </>
-        ) : null}
-
-        {step === 4 ? (
-          <>
-            <fieldset>
-              <legend className="text-sm font-medium text-fg">
-                Platforms you use or want to use
-              </legend>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                {platforms.map((item) => (
-                  <label
-                    key={item}
-                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line bg-elevated px-4"
-                  >
-                    <input
-                      type="checkbox"
-                      className="size-5 accent-hot"
-                      checked={brief.platforms.includes(item)}
-                      onChange={() => patch({ platforms: toggle(brief.platforms, item) })}
-                    />
-                    <span>{item}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            <Field label="Desired posting frequency" htmlFor="frequency">
-              <input
-                id="frequency"
-                className={control}
-                value={brief.frequency}
-                onChange={(e) => patch({ frequency: e.target.value })}
-              />
-            </Field>
-            <Field label="Who approves content?" htmlFor="approver">
-              <input
-                id="approver"
-                className={control}
-                value={brief.approver}
-                onChange={(e) => patch({ approver: e.target.value })}
-              />
-            </Field>
-            <Field label="Existing content / assets" htmlFor="existingContent">
-              <textarea
-                id="existingContent"
-                className={textarea}
-                value={brief.existingContent}
-                onChange={(e) => patch({ existingContent: e.target.value })}
-              />
-            </Field>
-            <Field label="Current SEO / AI visibility" htmlFor="seoNow">
-              <textarea
-                id="seoNow"
-                className={textarea}
-                value={brief.seoNow}
-                onChange={(e) => patch({ seoNow: e.target.value })}
-              />
-            </Field>
-            <fieldset>
-              <legend className="text-sm font-medium text-fg">Growth priority</legend>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                {growthPriorities.map((item) => (
-                  <label
-                    key={item}
-                    className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line bg-elevated px-4"
-                  >
-                    <input
-                      type="radio"
-                      className="size-5 accent-hot"
-                      name="growthPriority"
-                      checked={brief.growthPriority === item}
-                      onChange={() => patch({ growthPriority: item })}
-                    />
-                    <span>{item}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </>
-        ) : null}
-
-        {step === 5 ? (
-          <>
-            <Field label="Current lead process" htmlFor="leadProcess">
-              <textarea
-                id="leadProcess"
-                className={textarea}
-                value={brief.leadProcess}
-                onChange={(e) => patch({ leadProcess: e.target.value })}
-                placeholder="How do leads come in today?"
-              />
-            </Field>
-            <Field label="Current analytics / tracking" htmlFor="analyticsNow">
-              <textarea
-                id="analyticsNow"
-                className={textarea}
-                value={brief.analyticsNow}
-                onChange={(e) => patch({ analyticsNow: e.target.value })}
-                placeholder="Google Analytics, Search Console, Meta Pixel, CRM tracking…"
-              />
-            </Field>
-            <Field label="What repetitive work should be automated?" htmlFor="automationNeeds">
-              <textarea
-                id="automationNeeds"
-                className={textarea}
-                value={brief.automationNeeds}
-                onChange={(e) => patch({ automationNeeds: e.target.value })}
-              />
-            </Field>
-            <Field label="CRM and business tools you use" htmlFor="crmTools">
-              <textarea
-                id="crmTools"
-                className={textarea}
-                value={brief.crmTools}
-                onChange={(e) => patch({ crmTools: e.target.value })}
-              />
-            </Field>
-            <Field label="Anything else we should know" htmlFor="anythingElse">
-              <textarea
-                id="anythingElse"
-                className={textarea}
-                value={brief.anythingElse}
-                onChange={(e) => patch({ anythingElse: e.target.value })}
-              />
-            </Field>
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-elevated px-4 py-3">
-              <input
-                type="checkbox"
-                className="mt-1 size-5 accent-hot"
-                checked={brief.consent}
-                onChange={(e) => patch({ consent: e.target.checked })}
-              />
-              <span className="text-sm leading-relaxed">
-                I understand this is a project brief, not a contract, and results such as rankings,
-                AI citations, traffic, lead volume, engagement, or conversion lifts are not
-                guaranteed.
-              </span>
-            </label>
-          </>
-        ) : null}
-      </div>
-
-      {error ? (
-        <p className="mt-6 text-sm text-hot" role="alert">
-          {error}
-        </p>
-      ) : null}
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-between">
-        <Button
-          type="button"
-          variant="outline"
-          disabled={step === 1 || submitting}
-          onClick={() => setStep((current) => Math.max(1, current - 1))}
-        >
-          Back
-        </Button>
-        <Button type="submit" disabled={submitting}>
-          {submitting ? "Sending…" : step < 5 ? "Continue" : "Submit project brief"}
-        </Button>
-      </div>
-    </form>
+    </div>
   );
 }
