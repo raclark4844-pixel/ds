@@ -6,6 +6,6 @@ import { pageHead } from "@/lib/seo";
 const industry = getIndustry("stores-ecommerce");
 
 export const Route = createFileRoute("/industries/stores-ecommerce")({
-  head: () => pageHead({ title: "Digital Marketing for Retail and Ecommerce | Demore Technology Solutions", description: industry.description, path: "/industries/stores-ecommerce" }),
+  head: () => pageHead({ title: "Digital Marketing for Retail and Ecommerce | Demore Tech", description: industry.description, path: "/industries/stores-ecommerce" }),
   component: () => <IndustryPage industry={industry} />,
 });
