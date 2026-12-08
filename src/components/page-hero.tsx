@@ -1,35 +1,11 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { heroImageSizes, heroSources } from "@/lib/hero-lcp";
 import { cn } from "@/lib/utils";
 
 type ContactNeed = { need?: string };
 type SecondaryTo = "/contact" | "/platform" | "/growth" | "/websites" | "/automation";
-
-const heroImageSizes = "(min-width: 72rem) 72rem, 100vw";
-
-const heroSources: Record<string, readonly { type: string; srcSet: string }[]> = {
-  "/media/digital-grid.jpg": [
-    {
-      type: "image/avif",
-      srcSet: "/media/digital-grid-800.avif 800w, /media/digital-grid-1600.avif 1600w",
-    },
-    {
-      type: "image/webp",
-      srcSet: "/media/digital-grid-800.webp 800w, /media/digital-grid-1600.webp 1600w",
-    },
-  ],
-  "/media/growth-rays.jpg": [
-    {
-      type: "image/avif",
-      srcSet: "/media/growth-rays-896.avif 896w, /media/growth-rays-1792.avif 1792w",
-    },
-    {
-      type: "image/webp",
-      srcSet: "/media/growth-rays-896.webp 896w, /media/growth-rays-1792.webp 1792w",
-    },
-  ],
-};
 
 export function PageHero({
   kicker,
@@ -44,7 +20,12 @@ export function PageHero({
   kicker: string;
   title: string;
   lede: ReactNode;
-  primary?: { to: "/contact"; label: string; search?: ContactNeed; variant?: "primary" | "volt" | "outline" };
+  primary?: {
+    to: "/contact";
+    label: string;
+    search?: ContactNeed;
+    variant?: "primary" | "volt" | "outline";
+  };
   secondary?: {
     to: SecondaryTo;
     label: string;
@@ -52,7 +33,7 @@ export function PageHero({
     variant?: "volt" | "outline";
   };
   extraAction?: ReactNode;
-  media?: { src: string; alt: string };
+  media?: { src: string; alt: string; priority?: boolean };
   className?: string;
 }) {
   return (
@@ -116,7 +97,8 @@ export function PageHero({
               alt={media.alt}
               width={1600}
               height={900}
-              loading="lazy"
+              loading={media.priority ? "eager" : "lazy"}
+              {...(media.priority ? { fetchPriority: "high" as const } : {})}
               decoding="async"
               className="h-auto w-full object-cover"
             />

@@ -8,17 +8,23 @@ import { PlatformComparison } from "@/components/platform-comparison";
 import { RelatedOffers } from "@/components/related-offers";
 import { DirectAnswer, GeoQuote, Section } from "@/components/section";
 import { growthGeoQuote, seoGeoAeoAnswer } from "@/lib/answers";
+import { heroLcpPreload } from "@/lib/hero-lcp";
 import { growthFaqs } from "@/lib/site";
 import { faqJsonLd, pageHead, serviceJsonLd } from "@/lib/seo";
 
+const growthHeroSrc = "/media/growth-rays.jpg";
+
 export const Route = createFileRoute("/growth")({
-  head: () =>
-    pageHead({
+  head: () => {
+    const head = pageHead({
       title: "SEO, GEO, AEO & CRO Growth Services | Demore Tech",
       description:
         "AI-assisted SEO, GEO, AEO, CRO, and analytics that move qualified visitors toward a call, form, or project brief. Serving clients nationwide.",
       path: "/growth",
-    }),
+    });
+    const preload = heroLcpPreload(growthHeroSrc);
+    return preload ? { ...head, links: [...head.links, preload] } : head;
+  },
   component: GrowthPage,
 });
 
@@ -161,8 +167,9 @@ function GrowthPage() {
         primary={{ to: "/contact", label: "Start a project brief", search: { need: "growth" } }}
         secondary={{ to: "/platform", label: "See the complete platform" }}
         media={{
-          src: "/media/growth-rays.jpg",
+          src: growthHeroSrc,
           alt: "Radial geometric burst representing search visibility, lead generation, and growth optimization.",
+          priority: true,
         }}
       />
 
