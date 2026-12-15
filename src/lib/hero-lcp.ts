@@ -1,6 +1,16 @@
 export const heroImageSizes = "(min-width: 72rem) 72rem, 100vw";
 
 export const heroSources: Record<string, readonly { type: string; srcSet: string }[]> = {
+  "/media/automation-pulse.jpg": [
+    {
+      type: "image/avif",
+      srcSet: "/media/automation-pulse-800.avif 800w, /media/automation-pulse-1600.avif 1600w",
+    },
+    {
+      type: "image/webp",
+      srcSet: "/media/automation-pulse-800.webp 800w, /media/automation-pulse-1600.webp 1600w",
+    },
+  ],
   "/media/digital-grid.jpg": [
     {
       type: "image/avif",
