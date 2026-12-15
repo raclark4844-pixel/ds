@@ -25,6 +25,7 @@ npm run dev
 ## Production integrations
 
 - `DATABASE_URL` — durable Postgres/Neon comparison and handoff queue.
+- `CONTACT_DATABASE_URL` — optional pooled Postgres/Neon connection for the `/contact` project brief (`/api/project-brief`). Falls back to `DATABASE_URL` when unset.
 - `COMPARISON_SIGNING_SECRET` — signs private report and handoff access. Keep stable after launch.
 - `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` — live Google competitor discovery and licensed organic-traffic estimates.
 - `PAGESPEED_API_KEY` — recommended Google PageSpeed Insights quota key. PageSpeed may work at low volume without it.

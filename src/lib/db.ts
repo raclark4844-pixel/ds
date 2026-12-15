@@ -224,6 +224,51 @@ export function getSql(): Promise<Sql> {
   return sqlPromise;
 }
 
+const rawContactDatabaseUrl =
+  typeof process !== "undefined" ? process.env.CONTACT_DATABASE_URL : undefined;
+const contactDatabaseUrl =
+  rawContactDatabaseUrl && rawContactDatabaseUrl.trim()
+    ? rawContactDatabaseUrl
+    : undefined;
+
+let contactSqlPromise: Promise<Sql> | null = null;
+
+function createContactNeonSql(connectionString: string): Promise<Sql> {
+  // Separate pool for the /contact project brief, so it can use its own
+  // database (CONTACT_DATABASE_URL) without touching the shared DATABASE_URL pool.
+  return (async () => {
+    const { Pool, types } = await import("pg");
+    types.setTypeParser(OID_INT8, Number);
+    types.setTypeParser(OID_DATE, identity);
+    types.setTypeParser(OID_INTERVAL, identity);
+    const pool = new Pool({ connectionString });
+    return toSql(async <T>(text: string, params: unknown[]) => {
+      const res = await pool.query(text, params);
+      return res.rows as T[];
+    });
+  })();
+}
+
+/**
+ * SQL client for the /contact project brief (rate limits, consent events,
+ * briefs, handoffs). Uses `CONTACT_DATABASE_URL` when set, otherwise falls back
+ * to the shared `getSql()` client (`DATABASE_URL`, or PGLite when unset).
+ * Unlike `getSql()`, this does not auto-apply `migrations/*.sql`: the contact
+ * database schema comes from `migrations/0015_project_briefs.sql`, applied
+ * separately. Memoized; safe to call per request.
+ */
+export function getContactSql(): Promise<Sql> {
+  if (typeof window !== "undefined") {
+    throw new Error("@/lib/db is server-only — never call getContactSql() from client code.");
+  }
+  if (!contactDatabaseUrl || contactDatabaseUrl === databaseUrl) return getSql();
+  contactSqlPromise ??= createContactNeonSql(contactDatabaseUrl).catch((err) => {
+    contactSqlPromise = null;
+    throw err;
+  });
+  return contactSqlPromise;
+}
+
 /**
  * The shared PGLite instance (preview only), with `migrations/*.sql` applied.
  * Lets Better Auth persist to the SAME embedded DB as app data in preview (via a
