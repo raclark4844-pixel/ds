@@ -7,25 +7,44 @@ import { DirectAnswer, GeoQuote, Section } from "@/components/section";
 import { intakeStartAnswer } from "@/lib/answers";
 import { contactFaqs, PHONE, PHONE_TEL } from "@/lib/site";
 import { faqJsonLd, pageHead, serviceJsonLd } from "@/lib/seo";
+import { TURNSTILE_SCRIPT_SRC, turnstileSiteKey } from "@/lib/turnstile";
 
-type ContactSearch = { need?: string; industry?: string; reportId?: string; handoffToken?: string; source?: string; rid?: string };
+type ContactSearch = {
+  need?: string;
+  industry?: string;
+  reportId?: string;
+  handoffToken?: string;
+  source?: string;
+  rid?: string;
+};
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): ContactSearch => ({
     need: typeof search.need === "string" ? search.need : undefined,
     industry: typeof search.industry === "string" ? search.industry : undefined,
-    reportId: typeof search.reportId === "string" ? search.reportId : typeof search.rid === "string" ? search.rid : undefined,
+    reportId:
+      typeof search.reportId === "string"
+        ? search.reportId
+        : typeof search.rid === "string"
+          ? search.rid
+          : undefined,
     handoffToken: typeof search.handoffToken === "string" ? search.handoffToken : undefined,
     source: typeof search.source === "string" ? search.source : undefined,
     rid: typeof search.rid === "string" ? search.rid : undefined,
   }),
-  head: () =>
-    pageHead({
+  head: () => {
+    const head = pageHead({
       title: "Start a Digital Project | Demore Technology Solutions",
       description:
         "Start a project brief for a website, ecommerce, AI-assisted lead generation, SEO, GEO, AEO, CRO, or business automation.",
       path: "/contact",
-    }),
+    });
+    if (!turnstileSiteKey()) return head;
+    return {
+      ...head,
+      scripts: [...(head.scripts ?? []), { src: TURNSTILE_SCRIPT_SRC, async: true, defer: true }],
+    };
+  },
   component: ContactPage,
 });
 
@@ -90,7 +109,12 @@ function ContactPage() {
       </DirectAnswer>
 
       <div className="mt-10">
-        <IntakeForm need={need} industry={industry} reportId={reportId || rid} handoffToken={handoffToken} />
+        <IntakeForm
+          need={need}
+          industry={industry}
+          reportId={reportId || rid}
+          handoffToken={handoffToken}
+        />
       </div>
 
       <Section kicker="Also on this site" title="Which service is this brief for?">
