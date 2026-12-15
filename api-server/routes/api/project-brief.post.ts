@@ -1,6 +1,6 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { selectedIndustries } from "../../../src/lib/industry-selection";
-import { getSql } from "../../../src/lib/db";
+import { getContactSql as getSql } from "../../../src/lib/db";
 import { verifyHandoffToken } from "../../../src/lib/comparison-store";
 
 /*
