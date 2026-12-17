@@ -10,6 +10,9 @@ import { organizationJsonLd } from "@/lib/seo";
 import { SITE_NAME, THEME_COLOR } from "@/lib/site";
 import appCss from "../styles.css?url";
 
+/** Public GA4 measurement ID. Included on every route through the root document head. */
+const GA_MEASUREMENT_ID = "G-YML80BE28C";
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -31,6 +34,18 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+    ],
+    scripts: [
+      {
+        async: true,
+        src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
+      },
+      {
+        children: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`,
+      },
     ],
   }),
   component: RootDocument,
