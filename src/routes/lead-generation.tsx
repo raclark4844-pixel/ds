@@ -105,7 +105,7 @@ function LeadGeneration() {
             Demore Lead Engine brings your website, customer records, campaigns, conversations, and
             qualified handoffs into one connected growth system.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button asChild size="lg">
               <Link to="/contact" search={{ need: "leadgen" }}>
                 Plan my lead-generation system
@@ -114,6 +114,12 @@ function LeadGeneration() {
             <Button asChild size="lg" variant="outline">
               <a href="#preview">
                 Preview lead generation <ArrowDown className="ml-2 size-4" aria-hidden="true" />
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="volt" className="sm:w-full">
+              <a href="https://www.demoreleadengine.com/">
+                Visit Demore Lead Engine
+                <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             </Button>
           </div>
