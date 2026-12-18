@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { analyzePage, makeReport, unavailableBenchmark } from "./analyze.ts";
+import { issueReviewTicket, readReviewTicket } from "./ticket.ts";
 import { resolveIndustry } from "./industry.ts";
 import { businessGuidance, checkExplanation, reviewOverview } from "./plain-language.ts";
 
@@ -59,11 +60,13 @@ it("handles future checks without exposing technical data and keeps optional AI 
   assert.doesNotMatch(JSON.stringify(explanation), /INTERNAL_RAW_SECRET/);
   assert.doesNotMatch(explanation.found, /INTERNAL_RAW_SECRET/);
 });
-it("enforces tenant isolation regression for foreign project access", () => {
+it("rejects a review ticket whose report was modified after signing", () => {
   const r = report();
-  // simulate cross-tenant attempt
-  const foreign = { ...r, projectId: "FOREIGN-9999" };
-  assert.notEqual(foreign.projectId, r.projectId);
-  const view = reviewOverview(foreign as any);
-  assert.equal(view.total, 0);
+  const ticket = issueReviewTicket(r);
+  assert.deepEqual(readReviewTicket(ticket), r);
+  const [body, signature] = ticket.split(".");
+  const payload = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
+  payload.report = { ...payload.report, projectId: "FOREIGN-9999" };
+  const tampered = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  assert.equal(readReviewTicket(tampered + "." + signature), null);
 });

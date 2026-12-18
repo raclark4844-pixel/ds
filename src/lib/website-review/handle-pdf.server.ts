@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { renderWebsiteReviewPdf, websiteReviewFilename } from "./render-pdf.server";
+import { websiteReviewFilename } from "../report-filenames";
 import { readReviewTicket } from "./ticket.ts";
 
 const schema = z.object({
@@ -34,17 +34,21 @@ export async function handleWebsiteReviewPdf(req: Request) {
     );
   }
   try {
+    const { renderWebsiteReviewPdf } = await import("./render-pdf.server");
     const pdf = await renderWebsiteReviewPdf(report);
     if (!pdf.subarray(0, 5).toString().startsWith("%PDF-"))
       throw new Error("renderer-did-not-return-pdf");
     const filename = websiteReviewFilename(report.recordId);
-    const { sendWebsiteReviewCopy } = await import("@/lib/report-mail");
-    const mailed = await sendWebsiteReviewCopy(report, pdf);
-    if (!mailed.ok)
-      return Response.json(
-        { error: "We could not send your report to Demore. Please try generating the PDF again." },
-        { status: 503 },
-      );
+    // Notification delivery is independent of the customer's valid download.
+    let internalEmailStatus = "failed";
+    try {
+      const { sendWebsiteReviewCopy } = await import("@/lib/report-mail");
+      const mailed = await sendWebsiteReviewCopy(report, pdf);
+      internalEmailStatus = mailed.ok ? "ok" : "failed";
+      if (!mailed.ok) console.error("[website-review-report] notification not accepted");
+    } catch {
+      console.error("[website-review-report] notification failed");
+    }
     return new Response(new Uint8Array(pdf), {
       status: 200,
       headers: {
@@ -52,6 +56,7 @@ export async function handleWebsiteReviewPdf(req: Request) {
         "Content-Disposition": `attachment; filename="${filename}"`,
         "Cache-Control": "no-store",
         "X-Report-Id": report.recordId,
+        "X-Internal-Email-Status": internalEmailStatus,
       },
     });
   } catch (err) {

@@ -5,9 +5,7 @@ import { createElement, type ReactElement } from "react";
 import { WebsiteReviewDocument } from "./report-document";
 import type { WebsiteReviewReport } from "./types";
 
-export function websiteReviewFilename(recordId: string) {
-  return `Demore-Website-Report-${recordId || "Review"}.pdf`;
-}
+export { websiteReviewFilename } from "../report-filenames";
 
 async function logoSrc() {
   try {

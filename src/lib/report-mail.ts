@@ -1,8 +1,7 @@
 import type { ComparisonReport } from "@/lib/report-pdf/report-types";
 import { issueHandoffToken } from "@/lib/comparison-store";
-import { reportFilename } from "@/lib/report-pdf/render-report.server";
+import { reportFilename, websiteReviewFilename } from "@/lib/report-filenames";
 import { unifiedIds } from "@/lib/unified-ids";
-import { websiteReviewFilename } from "@/lib/website-review/render-pdf.server";
 import type { WebsiteReviewReport } from "@/lib/website-review/types";
 import {
   DISCLAIMER,
@@ -42,8 +41,8 @@ async function sendResend(
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {
-      const detail = await res.text();
-      console.error("[report-mail] Resend error", res.status, detail.slice(0, 400));
+      await res.body?.cancel();
+      console.error("[report-mail] Resend rejected message", res.status);
       return { ok: false, error: "Email provider rejected the message." };
     }
     return { ok: true };
@@ -79,7 +78,7 @@ export async function sendWebsiteReviewCopy(
   return sendResend(
     {
       from: `Demore Technology Solutions <${cfg.from}>`,
-      to: ["ryan@demoretechnologysolutions.com"],
+      to: cfg.internal,
       reply_to: report.contact?.email,
       subject: websiteReviewCopySubject(report),
       text: websiteReviewCopyText(report),
@@ -153,7 +152,7 @@ export async function sendAdminPasswordReset(url: string): Promise<MailResult> {
   const cfg = mailConfig();
   return sendResend({
     from: `Demore Technology Solutions <${cfg.from}>`,
-    to: ["ryan@demoretechnologysolutions.com"],
+    to: cfg.internal,
     subject: "Reset your Demore website administrator password",
     text: `Use this one-time link to choose a new password:\n\n${url}\n\nThe link expires in 15 minutes. Your current password stays valid until you finish the reset. If you did not request this, ignore this email. This resets the Demore website administrator login, not the separate Lead Engine account.`,
   });
@@ -167,7 +166,7 @@ export async function sendLeadFollowup(
   return sendResend(
     {
       from: `Demore Technology Solutions <${cfg.from}>`,
-      to: ["ryan@demoretechnologysolutions.com"],
+      to: cfg.internal,
       reply_to: input.email,
       subject: input.name.startsWith("TEST")
         ? "[TEST] Demore Lead Generation — follow-up request"

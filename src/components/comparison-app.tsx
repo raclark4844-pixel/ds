@@ -1,5 +1,5 @@
 import {CompetitorComparison} from "./competitor-comparison";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import type { ComparisonReport } from "@/lib/report-pdf/report-types";
@@ -19,6 +19,10 @@ export function ComparisonApp() {
   const [busy, setBusy] = useState<"off" | "analyze" | "pdf" | "email">("off");
   const [error, setError] = useState("");
   const [emailNote, setEmailNote] = useState("");
+  const [pdfDownload, setPdfDownload] = useState<{ href: string; filename: string } | null>(null);
+  useEffect(() => () => {
+    if (pdfDownload) URL.revokeObjectURL(pdfDownload.href);
+  }, [pdfDownload]);
   const [reportId, setReportId] = useState("");
   const [token, setToken] = useState("");
   const [handoffToken, setHandoffToken] = useState("");
@@ -29,6 +33,7 @@ export function ComparisonApp() {
     if (busy !== "off") return;
     setError("");
     setEmailNote("");
+    setPdfDownload(null);
     const form = new FormData(event.currentTarget);
     const competitors = String(form.get("competitors") || "").split(/\n|,/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
     setBusy("analyze");
@@ -101,8 +106,10 @@ export function ComparisonApp() {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
-      setEmailNote("PDF downloaded. Emails are marked sent only if Resend accepted them.");
+      setPdfDownload({ href: url, filename: name });
+      const customer = res.headers.get("X-Customer-Email-Status") === "ok";
+      const internal = res.headers.get("X-Internal-Email-Status") === "ok";
+      setEmailNote(`PDF ready. Customer email ${customer ? "accepted" : "not accepted"}; Demore notification ${internal ? "accepted" : "not accepted"}.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "PDF download failed.");
     } finally {
@@ -201,6 +208,7 @@ export function ComparisonApp() {
           ) : null}
           <p>Recommended path: <strong>{report.path}</strong>. Confidence {report.confidence}%. Rankings and lifts are not guaranteed.</p>
           <div className="flex flex-wrap gap-2">
+            {pdfDownload ? <Button asChild variant="outline"><a href={pdfDownload.href} download={pdfDownload.filename}>Download PDF again</a></Button> : null}
             <Button type="button" onClick={downloadPdf} disabled={busy !== "off"}>{busy === "pdf" ? "Generating PDF…" : "Download My Comparison Report"}</Button>
             <Button type="button" variant="outline" onClick={retryEmail} disabled={busy !== "off"}>{busy === "email" ? "Retrying email…" : "Retry email delivery"}</Button>
             <Button asChild variant="outline"><Link to="/contact" search={{ need: "platform", reportId, handoffToken }}>Start a project</Link></Button>
