@@ -34,7 +34,9 @@ export default defineConfig(({ command, isPreview }) => ({
             },
             // Keep PDFKit inside its package scope so its Node package-import
             // aliases (for built-in fonts such as Helvetica) resolve at runtime.
-            traceDeps: ["pdfkit*"],
+            // unicode-properties reads data.trie relative to its module at runtime.
+            // PGLite also opens packaged .data/.wasm resources when using the local database.
+            traceDeps: ["pdfkit*", "unicode-properties*", "@electric-sql/pglite*"],
           }),
         ]
       : []),

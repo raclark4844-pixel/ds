@@ -1,4 +1,4 @@
-import { registerReview, downloadReview, activeReview } from "@/lib/review-download";
+import { registerReview, downloadReview, activeReview, type ReviewDownload } from "@/lib/review-download";
 import { ReviewContactFields } from "@/components/review-contact-fields";
 import { useReviewContact } from "@/lib/use-review-contact";
 import { useEffect, useState } from "react";
@@ -90,6 +90,7 @@ function CapabilityDetail({ item }: { item: IndustryCapability }) {
 
 function ReviewResult({ report, token }: { report: WebsiteReviewReport; token: string }) {
   const [busy, setBusy] = useState(false);
+  const [file, setFile] = useState<ReviewDownload | null>(null);
   const [error, setError] = useState("");
   const measurement = report.current.checks.filter((item) => item.category === "Measurement");
   const visibility = report.current.checks.filter(
@@ -107,10 +108,13 @@ function ReviewResult({ report, token }: { report: WebsiteReviewReport; token: s
           ? current
           : { recordId: report.recordId, token, brief: report.assistantBrief, revision: 1 },
       );
+      setFile(file);
       const a = document.createElement("a");
       a.href = file.href;
       a.download = file.filename;
+      document.body.appendChild(a);
       a.click();
+      a.remove();
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "The PDF could not be created. Please try again.",
@@ -346,6 +350,14 @@ function ReviewResult({ report, token }: { report: WebsiteReviewReport; token: s
           </Link>
         </Button>
       </div>
+      {file?.recordId === report.recordId ? (
+        <div role="status" className="space-y-2 text-sm">
+          <a href={file.href} download={file.filename} className="text-volt underline">Download your PDF again</a>
+          {file.internalEmailStatus === "failed" ? (
+            <p className="text-muted">Your PDF is ready, but the notification to Demore was not accepted. <a href="mailto:ryan@demoretechnologysolutions.com" className="underline">Contact Ryan directly</a> if you need a follow-up.</p>
+          ) : null}
+        </div>
+      ) : null}
       {error ? (
         <p role="alert" className="rounded-md border border-hot/40 bg-hot-dim px-3 py-2 text-sm">
           {error}

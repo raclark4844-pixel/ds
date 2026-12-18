@@ -20,36 +20,45 @@ export default async function comparisonReport(event: { req: Request }) {
     const { renderComparisonPdf, reportFilename } = await import("../../../src/lib/report-pdf/render-report.server");
     const pdf = await renderComparisonPdf(record.report);
     if (!pdf.subarray(0, 5).toString().startsWith("%PDF-")) throw new Error("renderer-did-not-return-pdf");
-    await patchStatus(record.id, { pdfStatus: "ok" });
+    // Keep a valid PDF downloadable even if status storage or notification fails.
+    await patchStatus(record.id, { pdfStatus: "ok" }).catch(() => {
+      console.error("[comparison-report] unable to persist PDF status");
+    });
+    let customerEmailStatus = record.customerEmailStatus;
+    let internalEmailStatus = record.internalEmailStatus;
     try {
       if (parsed.data.email) {
         const { sendReportEmails } = await import("../../../src/lib/report-mail");
         const mailed = await sendReportEmails(record.report, pdf);
-        await patchStatus(record.id, {
-          customerEmailStatus: mailed.customer.ok ? "ok" : "failed",
-          internalEmailStatus: mailed.internal.ok ? "ok" : "failed",
-        });
+        customerEmailStatus = mailed.customer.ok ? "ok" : "failed";
+        internalEmailStatus = mailed.internal.ok ? "ok" : "failed";
+        await patchStatus(record.id, { customerEmailStatus, internalEmailStatus });
       } else if (record.internalEmailStatus !== "ok") {
         const { sendInternalComparisonCopy } = await import("../../../src/lib/report-mail");
         const mailed = await sendInternalComparisonCopy(record.report, pdf);
-        await patchStatus(record.id, { internalEmailStatus: mailed.ok ? "ok" : "failed" });
+        internalEmailStatus = mailed.ok ? "ok" : "failed";
+        await patchStatus(record.id, { internalEmailStatus });
       }
     } catch (err) {
-      console.error("[comparison-report] internal copy failed", err instanceof Error ? err.message : "unknown");
+      console.error("[comparison-report] notification or status update failed", err instanceof Error ? err.name : "unknown");
+      if (customerEmailStatus === "idle" && parsed.data.email) customerEmailStatus = "failed";
+      if (internalEmailStatus === "idle") internalEmailStatus = "failed";
     }
     const filename = reportFilename(record.report);
-    return new Response(pdf, {
+    return new Response(new Uint8Array(pdf), {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${filename}"`,
         "Cache-Control": "no-store",
         "X-Report-Id": record.id,
+        "X-Customer-Email-Status": customerEmailStatus,
+        "X-Internal-Email-Status": internalEmailStatus,
       },
     });
   } catch (err) {
     console.error("[comparison-report] pdf failed", err instanceof Error ? err.message : "unknown");
-    await patchStatus(record.id, { pdfStatus: "failed" });
+    await patchStatus(record.id, { pdfStatus: "failed" }).catch(() => {});
     return Response.json({ error: "The PDF could not be generated. Retry without losing the comparison." }, { status: 500 });
   }
 }

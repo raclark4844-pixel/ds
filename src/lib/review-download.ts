@@ -1,5 +1,5 @@
 export type ActiveReview = { recordId: string; token: string; brief: string; revision: number };
-export type ReviewDownload = { href: string; filename: string; recordId: string; revision: number };
+export type ReviewDownload = { href: string; filename: string; recordId: string; revision: number; internalEmailStatus?: "ok" | "failed" };
 let current: ActiveReview | null = null;
 let download: ReviewDownload | null = null;
 export function activeReview() {
@@ -28,6 +28,7 @@ export async function downloadReview(review: ActiveReview) {
   download = {
     href: URL.createObjectURL(blob),
     filename: `Demore-${review.recordId}-v${review.revision}.pdf`,
+    internalEmailStatus: response.headers.get("X-Internal-Email-Status") === "ok" ? "ok" : "failed",
     recordId: review.recordId,
     revision: review.revision,
   };

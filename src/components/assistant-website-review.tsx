@@ -149,6 +149,7 @@ export function AssistantWebsiteReview({ industries = [], onWebsiteChange, conve
             Download your improvement PDF (v{download.revision})
           </a>
           <p className="text-muted">Your review is also ready to discuss in this chat.</p>
+          {download.internalEmailStatus === "failed" ? <p className="mt-1 text-muted">Your PDF is ready, but the notification to Demore was not accepted. <a href="mailto:ryan@demoretechnologysolutions.com" className="underline">Contact Ryan directly</a> if you need a follow-up.</p> : null}
         </div>
       ) : null}
     </form>
