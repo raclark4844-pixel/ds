@@ -66,20 +66,20 @@ const serviceAreas = [
     accent: "bg-sun",
     to: "/lead-generation",
     label: "Explore Demore Lead Engine",
-    body: "The private campaign workspace that connects your website, campaigns, conversations, and qualified handoffs. Plan campaigns by industry and territory, review the leads that come in, manage replies, and hand opportunities to your team.",
+    body: "Contractor lead sourcing and campaign workspace. Find properties by trade and territory, manage conversations, schedule estimates and track sales opportunities.",
     details: [
-      "Customer records and campaign planning with territories and qualification questions",
-      "Lead review, a shared SMS and email inbox, and AI reply drafts your team reviews",
-      "Campaign history, cost views, and team controls in one workspace",
+      "Property sourcing by county, ZIP code and trade; campaign folders",
+      "Lead review, two-way SMS, AI reply drafts and estimate booking",
+      "Deals, campaign reports and team controls in one workspace",
     ],
     outcome: "A clear path from campaign draft to a qualified opportunity your team can act on.",
   },
   {
     number: "03b",
-    title: "Storm Scope",
+    title: "StormScope",
     accent: "bg-volt",
-    to: "/platform",
-    label: "Explore Storm Scope",
+    to: "/stormscope",
+    label: "Explore StormScope",
     body: "StormScope by Demore is the storm, hail, and job-site intelligence platform for roofing and exterior contractors. Track live radar, hail and wind history, weather alerts, canvassing lists, quotes, and crew scheduling in one place.",
     details: [
       "Live radar, hail swaths, and address-level hail/wind history reports",
@@ -271,7 +271,7 @@ function Home() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="https://storm-scope.com/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.storm-scope.com/" target="_blank" rel="noopener noreferrer">
                 Visit Storm Scope
               </a>
             </Button>
@@ -316,25 +316,13 @@ function Home() {
               <p className="mb-6 mt-6 border-t border-line pt-4 text-sm leading-relaxed text-muted">
                 {service.outcome}
               </p>
-              {service.title === "Storm Scope" ? (
-                <a
-                  href="https://storm-scope.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex items-center gap-2 self-start text-sm font-medium text-volt underline underline-offset-4"
-                >
-                  {service.label}
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </a>
-              ) : (
-                <Link
-                  to={service.to}
-                  className="mt-auto inline-flex items-center gap-2 self-start text-sm font-medium text-volt underline underline-offset-4"
-                >
-                  {service.label}
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </Link>
-              )}
+              <Link
+                to={service.to}
+                className="mt-auto inline-flex items-center gap-2 self-start text-sm font-medium text-volt underline underline-offset-4"
+              >
+                {service.label}
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
             </li>
           ))}
         </ul>

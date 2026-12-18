@@ -92,12 +92,12 @@ export function SiteFooter() {
               </li>
               <li>
                 <a
-                  href="https://storm-scope.com/"
+                  href="https://www.storm-scope.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-fg hover:text-volt"
                 >
-                  Storm Scope
+                  StormScope
                 </a>
               </li>
             </ul>

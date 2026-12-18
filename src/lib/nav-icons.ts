@@ -1,5 +1,7 @@
 import {
   Bot,
+  Radar,
+  Users,
   Briefcase,
   Building2,
   ClipboardList,
@@ -19,7 +21,8 @@ export const navIcons: Record<AppPath, LucideIcon> = {
   "/platform": Sparkles,
   "/websites": Globe,
   "/growth": TrendingUp,
-  "/lead-generation": TrendingUp,
+  "/lead-generation": Users,
+  "/stormscope": Radar,
   "/automation": Bot,
   "/industries": Building2,
   "/contact": ClipboardList,
