@@ -6,6 +6,7 @@ import { selectedIndustries } from "@/lib/industry-selection";
 import { useEffect, useState } from "react";
 import { AssistantWebsiteReview } from "@/components/assistant-website-review";
 import { Button } from "@/components/ui/button";
+import { PdfSaveActions } from "@/components/pdf-save-actions";
 import { ChatCopy } from "@/lib/chat-copy";
 import {
   readStoredReportId,
@@ -81,7 +82,7 @@ export function SiteAssistant() {
         ...current,
         {
           role: "assistant",
-          content: `Your PDF version ${data.revision} is ready. A copy has been sent to Ryan.`,
+          content: `Your PDF version ${data.revision} is ready. ${data.internalEmailStatus === "ok" ? "A copy was accepted for delivery to Ryan." : "The notification to Ryan was not accepted."}`,
           pdf: data,
         },
       ]);
@@ -220,13 +221,9 @@ export function SiteAssistant() {
                 <div key={index} className={item.role === "user" ? "text-fg" : "text-muted"}>
                   <ChatCopy text={item.content} />
                   {item.pdf ? (
-                    <a
-                      className="mt-2 inline-block rounded-md border border-volt/30 px-3 py-2 text-volt underline"
-                      href={item.pdf.href}
-                      download={item.pdf.filename}
-                    >
-                      Download PDF · Version {item.pdf.revision}
-                    </a>
+                    <div className="mt-2">
+                      <PdfSaveActions download={item.pdf} />
+                    </div>
                   ) : null}
                   {item.citations?.length ? (
                     <ul className="mt-1 list-disc pl-4 text-xs">

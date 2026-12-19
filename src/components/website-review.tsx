@@ -4,6 +4,7 @@ import { useReviewContact } from "@/lib/use-review-contact";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { PdfSaveActions } from "@/components/pdf-save-actions";
 import { storeReportId, storeReviewBrief } from "@/lib/site-assistant-ids";
 import { getRecordId } from "@/lib/website-review/record-id";
 import type {
@@ -98,7 +99,7 @@ function ReviewResult({ report, token }: { report: WebsiteReviewReport; token: s
   );
 
   async function download() {
-    if (busy) return;
+    if (busy || file?.recordId === report.recordId) return;
     setBusy(true);
     setError("");
     try {
@@ -109,12 +110,6 @@ function ReviewResult({ report, token }: { report: WebsiteReviewReport; token: s
           : { recordId: report.recordId, token, brief: report.assistantBrief, revision: 1 },
       );
       setFile(file);
-      const a = document.createElement("a");
-      a.href = file.href;
-      a.download = file.filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "The PDF could not be created. Please try again.",
@@ -338,9 +333,11 @@ function ReviewResult({ report, token }: { report: WebsiteReviewReport; token: s
         Rankings, AI citations, and conversion lifts are not guaranteed.
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" variant="volt" onClick={download} disabled={busy}>
-          {busy ? "Preparing PDF…" : "Download branded PDF"}
-        </Button>
+        {file?.recordId !== report.recordId ? (
+          <Button type="button" variant="volt" onClick={download} disabled={busy}>
+            {busy ? "Preparing PDF…" : "Prepare branded PDF"}
+          </Button>
+        ) : null}
         <Button type="button" variant="outline" onClick={askDemore}>
           Ask Demore about this review
         </Button>
@@ -351,8 +348,8 @@ function ReviewResult({ report, token }: { report: WebsiteReviewReport; token: s
         </Button>
       </div>
       {file?.recordId === report.recordId ? (
-        <div role="status" className="space-y-2 text-sm">
-          <a href={file.href} download={file.filename} className="text-volt underline">Download your PDF again</a>
+        <div className="space-y-2 text-sm">
+          <PdfSaveActions key={file.href} download={file} />
           {file.internalEmailStatus === "failed" ? (
             <p className="text-muted">Your PDF is ready, but the notification to Demore was not accepted. <a href="mailto:ryan@demoretechnologysolutions.com" className="underline">Contact Ryan directly</a> if you need a follow-up.</p>
           ) : null}
@@ -503,7 +500,7 @@ export function WebsiteReview() {
           {error}
         </p>
       ) : null}
-      {report && token ? <ReviewResult report={report} token={token} /> : null}
+      {report && token ? <ReviewResult key={report.recordId} report={report} token={token} /> : null}
     </section>
   );
 }

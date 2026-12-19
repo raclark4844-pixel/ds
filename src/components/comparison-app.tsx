@@ -4,6 +4,8 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import type { ComparisonReport } from "@/lib/report-pdf/report-types";
 import { storeReportId } from "@/lib/site-assistant-ids";
+import { preparePdfDownload, type PdfDownload } from "@/lib/pdf-download";
+import { PdfSaveActions } from "@/components/pdf-save-actions";
 
 const industries = [
   ["contractors", "Contractors & home services"],
@@ -19,7 +21,7 @@ export function ComparisonApp() {
   const [busy, setBusy] = useState<"off" | "analyze" | "pdf" | "email">("off");
   const [error, setError] = useState("");
   const [emailNote, setEmailNote] = useState("");
-  const [pdfDownload, setPdfDownload] = useState<{ href: string; filename: string } | null>(null);
+  const [pdfDownload, setPdfDownload] = useState<PdfDownload | null>(null);
   useEffect(() => () => {
     if (pdfDownload) URL.revokeObjectURL(pdfDownload.href);
   }, [pdfDownload]);
@@ -78,7 +80,7 @@ export function ComparisonApp() {
   }
 
   async function downloadPdf() {
-    if (!reportId || !token || busy !== "off") return;
+    if (!reportId || !token || pdfDownload || busy !== "off") return;
     setBusy("pdf");
     setError("");
     try {
@@ -94,19 +96,9 @@ export function ComparisonApp() {
         throw new Error(message);
       }
       const blob = await res.blob();
-      const head = new Uint8Array(await blob.slice(0, 5).arrayBuffer());
-      if (String.fromCharCode(...head) !== "%PDF-") throw new Error("Server did not return a PDF file.");
       const name = res.headers.get("content-disposition")?.match(/filename="([^"]+)"/)?.[1]
         || `demore-website-comparison-${(report?.companyName || "company").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.pdf`;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = name;
-      a.rel = "noopener";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setPdfDownload({ href: url, filename: name });
+      setPdfDownload(await preparePdfDownload(blob, name));
       const customer = res.headers.get("X-Customer-Email-Status") === "ok";
       const internal = res.headers.get("X-Internal-Email-Status") === "ok";
       setEmailNote(`PDF ready. Customer email ${customer ? "accepted" : "not accepted"}; Demore notification ${internal ? "accepted" : "not accepted"}.`);
@@ -169,7 +161,6 @@ export function ComparisonApp() {
         <Button type="submit" disabled={busy !== "off"}>{busy === "analyze" ? "Scoring public pages…" : "Run comparison"}</Button>
       </form>
       {error ? <p className="rounded-md border border-hot/40 bg-hot-dim px-3 py-2 text-sm">{error}</p> : null}
-      {emailNote ? <p className="text-sm text-muted">{emailNote}</p> : null}
       {report ? (
         <section data-report-id={report.reportNumber} className="space-y-4 rounded-xl border border-line bg-surface p-5">
           <p className="kicker">Result {report.reportNumber}</p>
@@ -207,14 +198,15 @@ export function ComparisonApp() {
             </div>
           ) : null}
           <p>Recommended path: <strong>{report.path}</strong>. Confidence {report.confidence}%. Rankings and lifts are not guaranteed.</p>
+          {pdfDownload ? <PdfSaveActions key={pdfDownload.href} download={pdfDownload} /> : null}
+          {emailNote ? <p role="status" className="text-sm text-muted">{emailNote}</p> : null}
           <div className="flex flex-wrap gap-2">
-            {pdfDownload ? <Button asChild variant="outline"><a href={pdfDownload.href} download={pdfDownload.filename}>Download PDF again</a></Button> : null}
-            <Button type="button" onClick={downloadPdf} disabled={busy !== "off"}>{busy === "pdf" ? "Generating PDF…" : "Download My Comparison Report"}</Button>
+            {!pdfDownload ? <Button type="button" onClick={downloadPdf} disabled={busy !== "off"}>{busy === "pdf" ? "Generating PDF…" : "Prepare comparison PDF"}</Button> : null}
             <Button type="button" variant="outline" onClick={retryEmail} disabled={busy !== "off"}>{busy === "email" ? "Retrying email…" : "Retry email delivery"}</Button>
             <Button asChild variant="outline"><Link to="/contact" search={{ need: "platform", reportId, handoffToken }}>Start a project</Link></Button>
             <Button type="button" variant="outline" onClick={() => window.print()}>Print this page</Button>
           </div>
-          <p className="text-xs text-faint">Download My Comparison Report requests a real application/pdf file from the server. It does not open the print dialog. Print this page is a separate browser print option.</p>
+          {!pdfDownload ? <p className="text-xs text-faint">Prepare the PDF, then choose how to save it. Print this page is a separate browser print option.</p> : null}
         </section>
       ) : null}
     </div>
