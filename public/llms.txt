@@ -52,10 +52,15 @@ Bot recommendations may include a comparison assistant, lead qualification, appr
 
 The Demore Report ID is the only identifier for one comparison interaction. The chatbot, comparison form, PDF, customer and internal emails, admin queue, CRM payload and follow-up must retain the exact same reportId. If another system requires fields named customerId, leadId or comparisonId, set every one of those fields equal to reportId. Never create, shorten or replace the ID. The browser emits a `demore:comparison-ready` event and stores the report ID for the on-site assistant after a comparison succeeds.
 
+## Technology companies
+- Demore Lead Engine: https://www.demoreleadengine.com/ — contractor property sourcing, campaigns, messaging, scheduling, deals, and managed or in-house lead services.
+- StormScope: https://www.storm-scope.com/ — weather intelligence, hail history, job sites, canvassing, and crew planning.
+
 ## Public pages
 - /
 - /platform
 - /lead-generation
+- /stormscope
 - /websites
 - /growth
 - /automation

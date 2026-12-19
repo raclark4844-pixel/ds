@@ -20,7 +20,7 @@ export function GalaxySection() {
             One system. Three connected products.
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-muted">
-            Demore Technology Solutions is the parent platform. Lead Engine and Storm Scope are the
+            Demore Technology Solutions is the parent platform. Lead Engine and StormScope are the
             specialized tools that sit inside the same connected growth system.
           </p>
         </div>
@@ -40,25 +40,37 @@ export function GalaxySection() {
             <p className="kicker">Daughter</p>
             <h3 className="mt-2 font-display text-xl font-semibold">Demore Lead Engine</h3>
             <p className="mt-2 text-sm text-muted">
-              Campaign workspace, lead review, conversations, and handoffs for contractors.
+              Property sourcing, SMS campaigns, estimate scheduling and deals for contractors.
             </p>
             <Button asChild variant="outline" className="mt-4" size="sm">
               <a href="https://www.demoreleadengine.com/" target="_blank" rel="noopener noreferrer">
                 Visit Lead Engine
               </a>
             </Button>
+            <Link
+              to="/lead-generation"
+              className="mt-3 block text-sm text-volt underline underline-offset-4"
+            >
+              Product details
+            </Link>
           </div>
           <div className="rounded-xl border border-line bg-surface/80 p-5 backdrop-blur">
             <p className="kicker">Daughter</p>
-            <h3 className="mt-2 font-display text-xl font-semibold">Storm Scope</h3>
+            <h3 className="mt-2 font-display text-xl font-semibold">StormScope</h3>
             <p className="mt-2 text-sm text-muted">
               Storm radar, hail history, job-site weather, canvassing, and crew scheduling.
             </p>
             <Button asChild variant="outline" className="mt-4" size="sm">
-              <a href="https://storm-scope.com/" target="_blank" rel="noopener noreferrer">
-                Visit Storm Scope
+              <a href="https://www.storm-scope.com/" target="_blank" rel="noopener noreferrer">
+                Visit StormScope
               </a>
             </Button>
+            <Link
+              to="/stormscope"
+              className="mt-3 block text-sm text-volt underline underline-offset-4"
+            >
+              Product details
+            </Link>
           </div>
         </div>
       </div>

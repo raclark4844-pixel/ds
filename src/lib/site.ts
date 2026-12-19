@@ -37,6 +37,7 @@ export const primaryNav = [
   { to: "/websites", label: "Websites" },
   { to: "/growth", label: "Growth" },
   { to: "/lead-generation", label: "Lead Engine" },
+  { to: "/stormscope", label: "StormScope" },
   { to: "/automation", label: "Automation" },
   { to: "/compare", label: "Compare options" },
 ] as const;

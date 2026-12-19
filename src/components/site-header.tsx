@@ -1,15 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { Building2, Menu, X } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { navIcons } from "@/lib/nav-icons";
 import { primaryNav } from "@/lib/site";
 import { authClient, authEnabled, signOut } from "@/lib/auth/client";
 import { cn } from "@/lib/utils";
+import { allMainPages, pathMatches } from "@/lib/nav";
+import { CompanyLinks } from "@/components/company-links";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => setOpen(false), [pathname]);
   const [signedIn, setSignedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [canSkipContact, setCanSkipContact] = useState(false);
@@ -68,13 +72,6 @@ export function SiteHeader() {
   }
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
-  useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setOpen(false);
@@ -88,10 +85,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-bg/75 backdrop-blur-xl">
       {signedIn ? (
-        <nav
-          aria-label="Workspace shortcuts"
-          className="border-b border-line bg-surface"
-        >
+        <nav aria-label="Workspace shortcuts" className="border-b border-line bg-surface">
           <div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4 py-2 sm:px-6">
             <a
               href="/workspace"
@@ -157,14 +151,17 @@ export function SiteHeader() {
       ) : null}
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Logo size="header" className="shrink-0" />
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav
+          className="hidden min-w-0 flex-wrap items-center justify-center gap-0.5 xl:flex"
+          aria-label="Primary"
+        >
           {primaryNav.map((item) => {
             const Icon = navIcons[item.to];
             return (
               <Link
                 key={item.to}
                 to={item.to}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-elevated hover:text-fg"
+                className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 py-2 text-xs text-muted transition hover:bg-elevated hover:text-fg"
               >
                 {Icon ? <Icon className="size-4" aria-hidden="true" /> : null}
                 {item.label}
@@ -193,9 +190,10 @@ export function SiteHeader() {
           </Button>
           <button
             type="button"
-            className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm md:hidden"
+            className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -203,6 +201,45 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+      <CompanyLinks />
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile menu"
+          className="max-h-[65dvh] overflow-y-auto border-t border-line bg-bg px-4 py-3 xl:hidden"
+        >
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2 sm:grid-cols-3">
+            {allMainPages.map((item) => {
+              const Icon = navIcons[item.to];
+              const active = pathMatches(item.to, pathname);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "flex min-h-12 items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm",
+                    active ? "bg-volt-dim text-volt" : "text-fg hover:bg-elevated",
+                  )}
+                >
+                  <Icon className="size-4 shrink-0" aria-hidden="true" />
+                  {item.label}
+                </Link>
+              );
+            })}
+            {!signedIn && (
+              <Link
+                to="/login"
+                onClick={() => setOpen(false)}
+                className="flex min-h-12 items-center rounded-lg border border-line px-3 text-sm"
+              >
+                Log in
+              </Link>
+            )}
+          </div>
+        </nav>
+      )}
       {authError ? (
         <p className="border-t border-line px-4 py-2 text-sm text-hot sm:px-6" role="alert">
           {authError}

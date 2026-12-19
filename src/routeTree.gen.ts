@@ -25,6 +25,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
+import { Route as StormscopeRouteImport } from './routes/stormscope'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WebsitesRouteImport } from './routes/websites'
 import { Route as WorkRouteImport } from './routes/work'
@@ -120,6 +121,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ProcessRoute = ProcessRouteImport.update({
   id: '/process',
   path: '/process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StormscopeRoute = StormscopeRouteImport.update({
+  id: '/stormscope',
+  path: '/stormscope',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -224,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/platform': typeof PlatformRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/stormscope': typeof StormscopeRoute
   '/terms': typeof TermsRoute
   '/websites': typeof WebsitesRoute
   '/work': typeof WorkRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/platform': typeof PlatformRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/stormscope': typeof StormscopeRoute
   '/terms': typeof TermsRoute
   '/websites': typeof WebsitesRoute
   '/work': typeof WorkRoute
@@ -291,6 +299,7 @@ export interface FileRoutesById {
   '/platform': typeof PlatformRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/stormscope': typeof StormscopeRoute
   '/terms': typeof TermsRoute
   '/websites': typeof WebsitesRoute
   '/work': typeof WorkRoute
@@ -327,6 +336,7 @@ export interface FileRouteTypes {
     | '/platform'
     | '/privacy'
     | '/process'
+    | '/stormscope'
     | '/terms'
     | '/websites'
     | '/work'
@@ -359,6 +369,7 @@ export interface FileRouteTypes {
     | '/platform'
     | '/privacy'
     | '/process'
+    | '/stormscope'
     | '/terms'
     | '/websites'
     | '/work'
@@ -393,6 +404,7 @@ export interface FileRouteTypes {
     | '/platform'
     | '/privacy'
     | '/process'
+    | '/stormscope'
     | '/terms'
     | '/websites'
     | '/work'
@@ -428,6 +440,7 @@ export interface RootRouteChildren {
   PlatformRoute: typeof PlatformRoute
   PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
+  StormscopeRoute: typeof StormscopeRoute
   TermsRoute: typeof TermsRoute
   WebsitesRoute: typeof WebsitesRoute
   WorkRoute: typeof WorkRoute
@@ -546,6 +559,13 @@ declare module '@tanstack/react-router' {
       path: '/process'
       fullPath: '/process'
       preLoaderRoute: typeof ProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stormscope': {
+      id: '/stormscope'
+      path: '/stormscope'
+      fullPath: '/stormscope'
+      preLoaderRoute: typeof StormscopeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -723,6 +743,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlatformRoute: PlatformRoute,
   PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
+  StormscopeRoute: StormscopeRoute,
   TermsRoute: TermsRoute,
   WebsitesRoute: WebsitesRoute,
   WorkRoute: WorkRoute,

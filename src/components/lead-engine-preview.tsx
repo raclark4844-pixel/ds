@@ -3,24 +3,24 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 const examples = [
   {
-    name: "Restaurant catering inquiries",
-    industry: "Restaurants",
+    name: "Roofing estimate requests",
+    industry: "Roofing",
     status: "Current",
-    offer: "Office lunches and private dining",
-    next: "Review catering requests and confirm dates with the restaurant team.",
+    offer: "Roof replacement estimates",
+    next: "Review homeowner replies and confirm estimate appointments.",
   },
   {
-    name: "Pub private-event bookings",
-    industry: "Pubs",
+    name: "Siding replacement inquiries",
+    industry: "Siding",
     status: "Draft",
-    offer: "Private parties and group events",
+    offer: "Siding replacement estimates",
     next: "Set the service area, qualification questions, and campaign schedule.",
   },
   {
-    name: "Pizza shop group orders",
-    industry: "Pizza Shops",
+    name: "Window replacement opportunities",
+    industry: "Windows",
     status: "Past",
-    offer: "Team lunches and event catering",
+    offer: "Window replacement quotes",
     next: "Review the campaign history and use the findings to plan the next offer.",
   },
 ];
@@ -67,8 +67,8 @@ export function LeadEnginePreview() {
       </div>
       <LeadFollowupForm />
       <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
-        <Button asChild>
-          <a href="https://demore-lead-engine.vercel.app/api/website-signin/start">
+        <Button asChild className="whitespace-normal text-center">
+          <a href="https://www.demoreleadengine.com/app">
             Authorized users: log in to Demore Lead Engine
           </a>
         </Button>

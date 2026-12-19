@@ -4,6 +4,7 @@ export type AppPath =
   | "/platform"
   | "/websites"
   | "/lead-generation"
+  | "/stormscope"
   | "/growth"
   | "/automation"
   | "/industries"
@@ -23,6 +24,7 @@ export const featuredPills: readonly NavItem[] = [
   { to: "/websites", label: "Websites & ecommerce", short: "Sites" },
   { to: "/growth", label: "Growth", short: "Growth" },
   { to: "/lead-generation", label: "Lead Engine", short: "Leads" },
+  { to: "/stormscope", label: "StormScope", short: "StormScope" },
   { to: "/automation", label: "AI & automation", short: "AI" },
 ];
 
@@ -34,6 +36,7 @@ export const dockTabs: readonly NavItem[] = [
   { to: "/websites", label: "Websites", short: "Sites" },
   { to: "/growth", label: "Growth", short: "Growth" },
   { to: "/lead-generation", label: "Lead Engine", short: "Leads" },
+  { to: "/stormscope", label: "StormScope", short: "StormScope" },
   { to: "/automation", label: "Automation", short: "AI" },
   { to: "/compare", label: "Compare options", short: "Compare" },
   { to: "/industries", label: "Industries", short: "Industries" },
@@ -47,6 +50,7 @@ export const allMainPages: readonly NavItem[] = [
   { to: "/websites", label: "Websites & Ecommerce" },
   { to: "/growth", label: "Growth" },
   { to: "/lead-generation", label: "Lead Engine" },
+  { to: "/stormscope", label: "StormScope" },
   { to: "/automation", label: "AI & Automation" },
   { to: "/industries", label: "Industries" },
   { to: "/work", label: "Work" },
