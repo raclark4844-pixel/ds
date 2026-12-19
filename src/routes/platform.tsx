@@ -5,6 +5,12 @@ import { IndustryLinks } from "@/components/industry-links";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { PlatformComparison } from "@/components/platform-comparison";
+import {
+  CoordinatedBotsSection,
+  FamilyTreeAiSection,
+  IRadarSection,
+  ProductFamilySection,
+} from "@/components/product-showcase";
 import { RelatedOffers } from "@/components/related-offers";
 import { DirectAnswer, Section } from "@/components/section";
 import { pageHead, serviceJsonLd } from "@/lib/seo";
@@ -118,6 +124,15 @@ function PlatformPage() {
           and sales decisions.
         </p>
       </DirectAnswer>
+
+      <ProductFamilySection
+        kicker="Demore products"
+        title="The connected platform sits beside the products Demore builds and operates."
+        lede="Lead Engine, StormScope, and the AI Control Center remain the live and preview products. Family Tree AI is new. iRadar is in development. Scheduled AI bot teams keep research and records current with privacy controls and human approval."
+      />
+      <FamilyTreeAiSection />
+      <IRadarSection />
+      <CoordinatedBotsSection />
 
       <Section
         kicker="The difference"

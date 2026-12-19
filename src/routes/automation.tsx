@@ -4,6 +4,7 @@ import { FaqList } from "@/components/faq-list";
 import { IndustryLinks } from "@/components/industry-links";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
+import { CoordinatedBotsSection, FamilyTreeAiSection } from "@/components/product-showcase";
 import { RelatedOffers } from "@/components/related-offers";
 import { DirectAnswer, GeoQuote, Section } from "@/components/section";
 import { automationGeoQuote } from "@/lib/answers";
@@ -106,6 +107,9 @@ function AutomationPage() {
           business.
         </p>
       </DirectAnswer>
+
+      <CoordinatedBotsSection kicker="Research, monitoring, and updates" />
+      <FamilyTreeAiSection />
 
       <Section
         kicker="Automation or full platform"
