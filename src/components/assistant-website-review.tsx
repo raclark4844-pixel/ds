@@ -8,6 +8,7 @@ import { ReviewContactFields } from "@/components/review-contact-fields";
 import { useReviewContact } from "@/lib/use-review-contact";
 import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { PdfSaveActions } from "@/components/pdf-save-actions";
 
 export function AssistantWebsiteReview({ industries = [], onWebsiteChange, conversation = [], chatBusy = false }: { conversation?: Array<{role: "user" | "assistant"; content: string}>; chatBusy?: boolean; industries?: string[]; onWebsiteChange?: (website: string) => void } = {}) {
   const contactState = useReviewContact();
@@ -140,14 +141,9 @@ export function AssistantWebsiteReview({ industries = [], onWebsiteChange, conve
         </p>
       ) : null}
       {download ? (
-        <div role="status" className="text-xs">
-          <a
-            href={download.href}
-            download={download.filename}
-            className="inline-block py-2 font-medium text-volt underline underline-offset-4"
-          >
-            Download your improvement PDF (v{download.revision})
-          </a>
+        <div className="space-y-2 text-xs">
+          <p className="text-muted">Improvement PDF · Version {download.revision}</p>
+          <PdfSaveActions key={download.href} download={download} />
           <p className="text-muted">Your review is also ready to discuss in this chat.</p>
           {download.internalEmailStatus === "failed" ? <p className="mt-1 text-muted">Your PDF is ready, but the notification to Demore was not accepted. <a href="mailto:ryan@demoretechnologysolutions.com" className="underline">Contact Ryan directly</a> if you need a follow-up.</p> : null}
         </div>
