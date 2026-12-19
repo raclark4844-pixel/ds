@@ -12,6 +12,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { IRadarSection } from "@/components/product-showcase";
 import { Section } from "@/components/section";
 import { JsonLd } from "@/components/json-ld";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
@@ -132,7 +133,8 @@ function StormScope() {
             className="mx-auto max-h-[430px] w-auto max-w-full rounded-lg object-contain"
           />
           <p className="mt-3 text-sm text-muted">
-            Sample product screen · explore the storm map <ArrowUpRight className="inline size-4" aria-hidden="true" />
+            Sample product screen · explore the storm map{" "}
+            <ArrowUpRight className="inline size-4" aria-hidden="true" />
           </p>
         </a>
       </section>
@@ -180,6 +182,7 @@ function StormScope() {
           </Button>
         </div>
       </Section>
+      <IRadarSection />
       <Section title="Part of the Demore technology family">
         <div className="grid gap-4 sm:grid-cols-2">
           <Link

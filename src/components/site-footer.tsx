@@ -100,6 +100,30 @@ export function SiteFooter() {
                   StormScope
                 </a>
               </li>
+              <li>
+                <Link
+                  to="/control-center"
+                  className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-fg hover:text-volt"
+                >
+                  AI Control Center
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-fg hover:text-volt"
+                >
+                  Family Tree AI
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-fg hover:text-volt"
+                >
+                  iRadar · in development
+                </Link>
+              </li>
             </ul>
           </div>
           <div>

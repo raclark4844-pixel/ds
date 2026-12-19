@@ -81,6 +81,15 @@ Email: ryan@demoretechnologysolutions.com
 Phone: 440-920-6133
 Site: https://www.demoretechnologysolutions.com
 
+## Product family
+Demore Technology Solutions is the parent company. Live products include Demore Lead Engine (https://www.demoreleadengine.com/ and /lead-generation) and StormScope (https://www.storm-scope.com/ and /stormscope). The AI Control Center at /control-center is a guided capability preview.
+
+Family Tree AI, powered by Demore Solutions, is a new interactive family tree web app. It includes five display views, Google and Apple Sign-In, private isolated accounts, revocable family share links, GEDCOM/JSON/CSV and photo chart uploads, one-click earlier-generation adds, a Chief of Staff review chat, and a Learning AI Tree Assistant. Twice-weekly AI bot sweeps research confirmed deceased lines, update the tree with verified citations, and notify users when new verified records are found. Living family members stay strictly private. There is no public production domain yet; request access at /contact.
+
+iRadar is in progress / in development. It is property and storm intelligence combining county parcel data, permit coverage, NOAA storm history, roof-age confidence, and A–D property grading, built to connect with StormScope and Demore contractor workflows. Request a development update at /contact.
+
+Demore builds and operates scheduled AI bot teams that continuously research, monitor, and update information across websites, records, and customer workflows, with privacy controls and human approval gates.
+
 ## Lead generation workspace
 /lead-generation explains the Demore Technology Solutions workspace for customer records, campaign planning, lead review, conversations, qualified handoffs, and costs. Sign in at https://demore-lead-engine.vercel.app/login. Provider and communication services require configuration.
 

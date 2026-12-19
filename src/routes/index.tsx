@@ -6,6 +6,12 @@ import { AssistantWebsiteReview } from "@/components/assistant-website-review";
 import { GalaxySection } from "@/components/galaxy-section";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
+import {
+  CoordinatedBotsSection,
+  FamilyTreeAiSection,
+  IRadarSection,
+  ProductFamilySection,
+} from "@/components/product-showcase";
 import { Section } from "@/components/section";
 import { EMAIL } from "@/lib/site";
 import { faqJsonLd, pageHead } from "@/lib/seo";
@@ -282,6 +288,11 @@ function Home() {
 
       <GalaxySection />
 
+      <ProductFamilySection />
+      <FamilyTreeAiSection />
+      <IRadarSection />
+      <CoordinatedBotsSection />
+
       <Section
         id="services"
         title="Choose the service. Shape the system."
@@ -301,8 +312,8 @@ function Home() {
               <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">
                 {service.title}
               </h3>
-              <p className="mt-4 text-sm leading-relaxed text-muted">{service.body}</p>
-              <ul className="mt-5 space-y-3 text-sm leading-relaxed">
+              <p className="mt-4 text-base leading-relaxed text-muted">{service.body}</p>
+              <ul className="mt-5 space-y-3 text-base leading-relaxed">
                 {service.details.map((detail) => (
                   <li key={detail} className="flex gap-3">
                     <span
@@ -313,12 +324,12 @@ function Home() {
                   </li>
                 ))}
               </ul>
-              <p className="mb-6 mt-6 border-t border-line pt-4 text-sm leading-relaxed text-muted">
+              <p className="mb-6 mt-6 border-t border-line pt-4 text-base leading-relaxed text-muted">
                 {service.outcome}
               </p>
               <Link
                 to={service.to}
-                className="mt-auto inline-flex items-center gap-2 self-start text-sm font-medium text-volt underline underline-offset-4"
+                className="mt-auto inline-flex items-center gap-2 self-start text-base font-medium text-volt underline underline-offset-4"
               >
                 {service.label}
                 <ArrowUpRight aria-hidden="true" className="size-4" />
