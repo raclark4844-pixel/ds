@@ -10,7 +10,7 @@ const companies = [
   {
     name: "StormScope",
     href: stormLink("/", "company_bar"),
-    role: "Storm intelligence",
+    role: "Storm tracking and contractor CRM",
   },
   {
     name: "Demore Lead Engine",

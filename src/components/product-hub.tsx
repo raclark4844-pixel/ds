@@ -17,13 +17,15 @@ export function ProductHubSection({ placement = "home_products" }: { placement?:
           <p className="kicker text-volt">Live · free plan available</p>
           <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight">StormScope</h3>
           <p className="mt-4 text-base leading-relaxed text-muted">
-            Storm intelligence for roofing and exterior contractors. See live radar and reported
-            hail and wind, keep an eye on your job sites, and get crew weather alerts.
+            More than a storm app. StormScope is also a contractor CRM: it keeps your leads, job
+            sites, claims, quotes, and crews in one place for roofing and exterior contractors.
           </p>
           <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-relaxed">
-            <li>Hail and wind history for any U.S. address, with no account</li>
-            <li>Dated storm evidence sheets with sources and your photos</li>
-            <li>Alerts for hail, wind, lightning, and rain near your job sites</li>
+            <li>Live radar, storm alerts, and hail and wind history by address</li>
+            <li>Contacts, claim details, photos, and reports kept with each job site</li>
+            <li>Door-to-door leads tracked from first knock to signed</li>
+            <li>Quotes customers sign online, then turn into invoices</li>
+            <li>Sales territories, routes of up to 25 stops, and crew scheduling</li>
           </ul>
           <div className="mt-auto flex flex-col gap-3 pt-7">
             <Button asChild size="lg">

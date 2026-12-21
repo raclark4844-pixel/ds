@@ -15,14 +15,15 @@ import { Button } from "@/components/ui/button";
 import { Section } from "@/components/section";
 import { JsonLd } from "@/components/json-ld";
 import { stormLink } from "@/lib/product-links";
+import { cn } from "@/lib/utils";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 
 const description =
-  "StormScope by Demore gives roofing and exterior contractors live radar, hail and wind history by address, job-site weather, crew alerts and storm evidence sheets.";
+  "StormScope is storm tracking and a contractor CRM in one: hail and wind history, leads, job sites, claims, quotes, invoices, routes and crew weather.";
 export const Route = createFileRoute("/stormscope")({
   head: () =>
     pageHead({
-      title: "StormScope | Weather, Hail & Contractor Intelligence",
+      title: "StormScope | Storm Tracking & CRM for Contractors",
       description,
       path: "/stormscope",
     }),
@@ -86,6 +87,66 @@ const features = [
   },
 ];
 
+/** The CRM side, each with its own screen from the app. The screens are filled with sample records. */
+const crm = [
+  {
+    image: "sites",
+    alt: "StormScope job site list on a phone, with contacts, insurance label, conditions and biggest storm days for each site",
+    title: "Every customer and job in one record",
+    text: "Each address keeps its contact, claim, photos and storm history together, so the office and the field see the same details.",
+    points: [
+      "Contacts, insurance carrier and claim contact",
+      "Job photos and storm reports attached to the right address",
+      "A status for each job, from interested to signed",
+      "Import a list from a spreadsheet, or export yours any time",
+    ],
+    slug: "job-sites-and-photos",
+    link: "Explore job sites & claims",
+  },
+  {
+    image: "leads",
+    alt: "StormScope canvassing map on a phone with houses marked interested, inspection set and signed, and one sample lead open",
+    title: "Leads tracked from first knock to signed",
+    text: "Start with the homes under a storm, log each visit on the map, and see what every lead needs next.",
+    points: [
+      "Log not home, interested, inspection set, quote sent or signed in a tap",
+      "Call, text, email, get directions or start a quote from the lead",
+      "Give each rep a territory and see results by rep",
+      "Plan up to 25 follow-up stops, with the weather at each one",
+    ],
+    slug: "canvassing",
+    link: "Explore canvassing & leads",
+  },
+  {
+    image: "quote",
+    alt: "Sample StormScope roofing quote on a phone with line items, a total, a deposit and the customer's acceptance",
+    title: "Quotes signed online, then invoiced",
+    text: "Write the quote from the lead or job site, then send a link the customer can sign on their phone.",
+    points: [
+      "Customer and address filled in from the job",
+      "Your logo, company details and terms on the page",
+      "A signed quote marks the job signed and becomes an invoice in one tap",
+      "Add your own payment link from Stripe, Square, PayPal or QuickBooks",
+    ],
+    slug: "quotes-and-invoices",
+    link: "Explore quotes & invoices",
+  },
+  {
+    image: "conditions",
+    alt: "StormScope job site conditions on a phone with gusts, rain chance, a 12-hour gust chart and crew limits",
+    title: "Crews planned around the weather",
+    text: "See live conditions at each job site next to the limits for the work, and move jobs to a better day.",
+    points: [
+      "Clear, caution or stop calls, with the reason shown",
+      "A weather score for every scheduled task",
+      "Suggested better days from the 7-day forecast",
+      "A log of hours lost to weather and what they cost",
+    ],
+    slug: "crew-scheduling",
+    link: "Explore crew scheduling",
+  },
+];
+
 function StormScope() {
   return (
     <main id="main" className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
@@ -99,12 +160,15 @@ function StormScope() {
         <div>
           <p className="kicker text-volt">A Demore Technology Solutions company</p>
           <h1 className="mt-4 font-display text-[2.4rem] font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            StormScope: <span className="text-volt">know the storm. Know your sites.</span>
+            StormScope: <span className="text-volt">know the storm. Run the job.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            Storm intelligence, job sites and crew weather alerts for roofing, siding, gutter,
-            window and other exterior contractors. Look up reported hail and wind near any U.S.
-            address, no account needed.
+            More than a storm app. StormScope tracks the weather, then keeps your leads, job sites,
+            claims, quotes, invoices and crews together. Built for roofing, siding, gutter, window
+            and other exterior contractors.
+          </p>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+            You can look up reported hail and wind near any U.S. address with no account.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -140,8 +204,62 @@ function StormScope() {
         </a>
       </section>
       <Section
-        title="Storm intelligence first, with the tools to act on it"
-        lede="Start with the map, the history and the alerts. The rest is there when your team needs it."
+        title="A contractor CRM, with the storm built in"
+        lede="Follow one address from the storm to the signed job without typing it twice."
+      >
+        <div className="space-y-5">
+          {crm.map(({ image, alt, title, text, points, slug, link }, i) => (
+            <article
+              key={image}
+              className={cn(
+                "grid items-center gap-6 rounded-xl border border-line bg-surface p-5 sm:p-8 md:gap-12",
+                i % 2 === 1 ? "md:grid-cols-[260px_1fr]" : "md:grid-cols-[1fr_260px]",
+              )}
+            >
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-tight">{title}</h3>
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">{text}</p>
+                <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-relaxed">
+                  {points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <a
+                  href={stormLink("/features/" + slug, "stormscope_page")}
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 text-base font-medium text-volt underline underline-offset-4"
+                >
+                  {link}
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+              <img
+                src={`/media/stormscope-${image}.webp`}
+                alt={alt}
+                width={576}
+                height={1247}
+                loading="lazy"
+                className={cn(
+                  "mx-auto h-auto w-full max-w-[260px] rounded-lg border border-line",
+                  i % 2 === 1 && "md:order-first",
+                )}
+              />
+            </article>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-muted">
+          Screens show sample names and prices. Map imagery © Esri, Maxar, Earthstar Geographics.
+          Some tools need a paid plan.{" "}
+          <a
+            href={stormLink("/pricing", "stormscope_page")}
+            className="text-volt underline underline-offset-4"
+          >
+            Compare plans
+          </a>
+        </p>
+      </Section>
+      <Section
+        title="Everything in StormScope"
+        lede="Storm tools, job records, sales and crews in one app."
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ title, icon: Icon, text, slug }) => (
@@ -200,7 +318,8 @@ function StormScope() {
           >
             <h3 className="font-display text-xl font-semibold">Demore Lead Engine</h3>
             <p className="mt-2 text-sm text-muted">
-              Property sourcing, campaigns, messages, estimates and deals.
+              Property sourcing, campaigns, messages, estimates and deals. Press Hand off on a lead
+              to add it to StormScope when you use the same email on both.
             </p>
           </Link>
         </div>
