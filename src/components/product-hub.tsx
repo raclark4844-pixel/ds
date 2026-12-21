@@ -10,7 +10,7 @@ export function ProductHubSection({ placement = "home_products" }: { placement?:
       id="our-companies"
       kicker="What we do"
       title="Two contractor products, plus custom work for any business."
-      lede="Use StormScope or Demore Lead Engine on their own, or hire the team that builds and runs them to create something for you."
+      lede="Use StormScope and Demore Lead Engine together or on their own, or hire the team that builds and runs them to create something for you."
     >
       <div className="grid gap-5 lg:grid-cols-3">
         <article className="flex flex-col rounded-xl border border-volt/40 bg-surface p-6 sm:p-8">

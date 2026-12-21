@@ -168,7 +168,7 @@ const whoAnswer =
   "StormScope and Demore Lead Engine are for roofing and other exterior contractors. Custom services are open to contractors, service companies, online stores, professional practices, restaurants, and other growing businesses.";
 
 const relationshipAnswer =
-  "Demore Technology Solutions is the parent company of both. Each product has its own website, plans, sign-in, terms, and privacy policy, and you can use one without the other.";
+  "Demore Technology Solutions is the parent company of both, and the two work together. With the same confirmed email on each, homes you look up in Lead Engine are added to your Job Sites in StormScope. You can also use just one. Each has its own website, plans, sign-in, terms, and privacy policy.";
 
 const oneServiceAnswer =
   "Yes. Every service is available à la carte. You can also bring websites, growth, automation, and custom system work together when that better fits the business.";
