@@ -1,7 +1,9 @@
-import {AutomationPanel} from "@/components/control/AutomationPanel";
+import { AutomationPanel } from "@/components/control/AutomationPanel";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HostedBots } from "@/components/control/HostedBots";
+import { BotLibrary } from "@/components/control/BotLibrary";
+import { capabilities, type Capability } from "@/lib/control-capabilities";
 import { pageHead } from "@/lib/seo";
 type Registry = {
   mode: string;
@@ -14,7 +16,7 @@ type Registry = {
     platform: string;
     status: string;
   }[];
-  capabilities: { id: string; name: string; purpose: string; output: string }[];
+  capabilities: Capability[];
   providers: string[];
   gates: string[];
   nextSteps: string[];
@@ -39,6 +41,11 @@ function Admin() {
   const [data, setData] = useState<Registry | null>(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState("demore-technology");
+  const [bot, setBot] = useState<string>(capabilities[0].id);
+  const chooseBot = (id: string) => {
+    setBot(id);
+    document.getElementById("run-a-bot")?.scrollIntoView({ block: "start" });
+  };
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/admin/control-center", { credentials: "same-origin", signal: controller.signal })
@@ -61,7 +68,7 @@ function Admin() {
   return (
     <main id="main" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <p className="kicker">Administrator workspace</p>
-      <h1 className="mt-4 text-4xl font-semibold">Multi-site control center</h1>
+      <h1 className="mt-4 text-4xl font-semibold">Control center</h1>
       <Link
         to="/lead-inbox"
         className="mt-5 mr-6 inline-block rounded-lg bg-volt px-5 py-3 font-semibold text-black"
@@ -85,11 +92,23 @@ function Admin() {
         </p>
       ) : (
         <>
-          <p className="mt-6 text-muted">
-            {data.mode} · Configuration snapshot {data.updatedAt}. The automation panel below shows live worker status and recent scheduled work. Site profiles describe readiness; general website-writing connectors remain separate.
+          <p className="mt-6 max-w-3xl text-muted">
+            {data.mode}. Settings last reviewed {data.updatedAt}.
           </p>
+          <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            {[
+              ["#run-a-bot", "Run a bot"],
+              ["#bots", "Bot library"],
+              ["#approvals", "What needs approval"],
+              ["#next-steps", "Next steps"],
+            ].map(([href, label]) => (
+              <a key={href} href={href} className="py-2 text-volt underline underline-offset-4">
+                {label}
+              </a>
+            ))}
+          </nav>
           <AutomationPanel />
-          <HostedBots key={selected} site={selected} />
+          <HostedBots key={selected} site={selected} bot={bot} onBot={setBot} />
           <label className="mt-8 block">
             Site profile
             <select
@@ -117,13 +136,13 @@ function Admin() {
             </section>
           )}
           <section className="mt-8">
-            <h2 className="text-xl font-semibold">Provider architecture</h2>
+            <h2 className="text-xl font-semibold">AI services</h2>
             <p className="mt-3 text-muted">
               {data.providers.join(" · ")}. Credentials and provider balances are not exposed here.
             </p>
           </section>
-          <section className="mt-8">
-            <h2 className="text-xl font-semibold">Approval gates</h2>
+          <section id="approvals" className="mt-8 scroll-mt-36">
+            <h2 className="text-xl font-semibold">What needs approval</h2>
             <ul className="mt-4 space-y-3">
               {data.gates.map((g) => (
                 <li key={g} className="rounded-lg border border-line p-4">
@@ -132,26 +151,19 @@ function Admin() {
               ))}
             </ul>
           </section>
-          <section className="mt-8">
-            <h2 className="text-xl font-semibold">
-              Bot registry · {data.capabilities.length} capabilities
-            </h2>
-            <p className="mt-3 text-muted">
-              All listed capabilities are in scope for both sites. A registry entry is not an active
-              integration.
+          <section id="bots" className="mt-12 scroll-mt-36">
+            <h2 className="text-2xl font-semibold">Bot library</h2>
+            <p className="mb-6 mt-3 max-w-3xl text-muted">
+              {data.capabilities.length} bots, including{" "}
+              {data.capabilities.filter((b) => b.added).length} added in the December 2026 review.
+              Being listed doesn’t mean a bot is connected to your accounts. Runs from this page
+              only write drafts. Search “StormScope” or “Lead Engine” to see the new bots for that
+              site and app.
             </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {data.capabilities.map((b) => (
-                <article key={b.id} className="rounded-lg border border-line p-4">
-                  <h3 className="font-semibold">{b.name}</h3>
-                  <p className="mt-2 text-sm text-muted">{b.purpose}</p>
-                  <p className="mt-2 text-xs text-volt">Activation requires verified integration</p>
-                </article>
-              ))}
-            </div>
+            <BotLibrary bots={data.capabilities} onChoose={chooseBot} />
           </section>
-          <section className="mt-10">
-            <h2 className="text-xl font-semibold">Next integration checks</h2>
+          <section id="next-steps" className="mt-10 scroll-mt-36">
+            <h2 className="text-xl font-semibold">Next steps</h2>
             <ol className="mt-4 list-decimal space-y-3 pl-5 text-muted">
               {data.nextSteps.map((s) => (
                 <li key={s}>{s}</li>
