@@ -113,7 +113,7 @@ const products = [
     organizationId: `${STORMSCOPE_URL}/#organization`,
     appId: `${STORMSCOPE_URL}/#app`,
     description:
-      "Storm intelligence, job sites, and crew weather alerts for roofing and exterior contractors.",
+      "Storm tracking and a CRM for roofing and exterior contractors: leads, job sites, claims, quotes, invoices, and crew weather.",
   },
   {
     name: "Demore Lead Engine",
@@ -142,7 +142,7 @@ export function organizationJsonLd() {
         sameAs: ["https://www.google.com/maps?cid=11038014414842148303"],
         hasMap: "https://www.google.com/maps?cid=11038014414842148303",
         description:
-          "Demore Technology Solutions is the parent company of StormScope, storm intelligence for exterior contractors, and Demore Lead Engine, managed contractor lead generation. It also builds custom websites and business automation. Based in Mentor, Ohio and serving clients nationwide.",
+          "Demore Technology Solutions is the parent company of StormScope, a storm tracking app and CRM for exterior contractors, and Demore Lead Engine, managed contractor lead generation. It also builds custom websites and business automation. Based in Mentor, Ohio and serving clients nationwide.",
         subOrganization: products.map((item) => ({
           "@type": "Organization",
           "@id": item.organizationId,
@@ -152,6 +152,7 @@ export function organizationJsonLd() {
         knowsAbout: [
           "storm intelligence for contractors",
           "hail and wind history",
+          "CRM for roofing contractors",
           "contractor lead generation",
           "AI-assisted digital marketing",
           "lead generation",

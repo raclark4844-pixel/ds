@@ -162,13 +162,13 @@ const projectSteps = [
 ] as const;
 
 const buildAnswer =
-  "Demore Technology Solutions builds and runs two products for exterior contractors: StormScope, for storm intelligence and job sites, and Demore Lead Engine, for contractor lead generation. It also designs and builds custom websites, automation, search, and connected systems for other businesses. AI can help with research, drafting, and repeat work; people keep control of strategy, approvals, and final decisions.";
+  "Demore Technology Solutions builds and runs two products for exterior contractors: StormScope, a storm tracking app and CRM for leads, job sites, quotes and crews, and Demore Lead Engine, for contractor lead generation. It also designs and builds custom websites, automation, search, and connected systems for other businesses. AI can help with research, drafting, and repeat work; people keep control of strategy, approvals, and final decisions.";
 
 const whoAnswer =
   "StormScope and Demore Lead Engine are for roofing and other exterior contractors. Custom services are open to contractors, service companies, online stores, professional practices, restaurants, and other growing businesses.";
 
 const relationshipAnswer =
-  "Demore Technology Solutions is the parent company of both, and the two work together. With the same confirmed email on each, homes you look up in Lead Engine are added to your Job Sites in StormScope. You can also use just one. Each has its own website, plans, sign-in, terms, and privacy policy.";
+  "Demore Technology Solutions is the parent company of both, and the two work together. With the same confirmed email on each, pressing Hand off on a lead in Lead Engine texts the person receiving it and adds that lead to their Job Sites in StormScope. Everyone else in the campaign stays in Lead Engine. You can also use just one. Each has its own website, plans, sign-in, terms, and privacy policy.";
 
 const oneServiceAnswer =
   "Yes. Every service is available à la carte. You can also bring websites, growth, automation, and custom system work together when that better fits the business.";
@@ -229,9 +229,10 @@ function Home() {
         title="The technology company behind StormScope, Lead Engine, and custom websites and automation."
         lede={
           <p>
-            StormScope tracks hail, wind, and job site weather. Demore Lead Engine finds and follows
-            up on contractor leads. We also build custom websites, automation, and tools for any
-            business.
+            StormScope is a storm tracker and contractor CRM in one: hail and wind history, leads,
+            job sites, claims, quotes, invoices, and crew schedules. Demore Lead Engine finds and
+            follows up on contractor leads. We also build custom websites, automation, and tools for
+            any business.
           </p>
         }
         extraAction={

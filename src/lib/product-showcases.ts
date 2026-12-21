@@ -36,7 +36,7 @@ export const existingProducts = [
     name: "StormScope",
     status: "Live",
     summary:
-      "Storm intelligence, job sites, and crew weather alerts for roofing and exterior contractors, with hail and wind history for any U.S. address.",
+      "Storm tracking and a contractor CRM in one app: hail and wind history, leads, job sites, claims, quotes, invoices, and crew schedules.",
     href: "/stormscope" as const,
     label: "Explore StormScope",
   },

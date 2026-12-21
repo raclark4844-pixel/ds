@@ -46,9 +46,10 @@ function AboutPage() {
         <div className="max-w-3xl space-y-4 text-base leading-relaxed text-muted">
           <p>
             StormScope and Demore Lead Engine work on their own or together. Use the same email for
-            both, and once it is confirmed they know you are the same person. Homes you look up in
-            Lead Engine are then added to your Job Sites in StormScope, where you can see their
-            weather and storm history.
+            both, and once it is confirmed they know you are the same person. When a lead is ready
+            for a visit, press Hand off in Lead Engine: the person receiving it gets a text, and the
+            lead is added to their Job Sites in StormScope. Everyone else in the campaign stays in
+            Lead Engine.
           </p>
           <p>
             You can also use just one. Each has its own website, plans, sign-in, terms, and privacy
