@@ -45,8 +45,13 @@ function AboutPage() {
       <Section title="How the companies fit together">
         <div className="max-w-3xl space-y-4 text-base leading-relaxed text-muted">
           <p>
-            StormScope and Demore Lead Engine are separate products on their own websites. You can
-            use one without the other, and each has its own plans, sign-in, terms, and privacy
+            StormScope and Demore Lead Engine work on their own or together. Use the same email for
+            both, and once it is confirmed they know you are the same person. Homes you look up in
+            Lead Engine are then added to your Job Sites in StormScope, where you can see their
+            weather and storm history.
+          </p>
+          <p>
+            You can also use just one. Each has its own website, plans, sign-in, terms, and privacy
             policy.
           </p>
           <p>

@@ -6,6 +6,8 @@ Products:
 - StormScope (https://www.storm-scope.com/): storm intelligence, job sites, and crew weather alerts for roofing and exterior contractors. Anyone can look up reported hail and wind near a U.S. address at https://www.storm-scope.com/hail-history-by-address with no account. There is a Free plan and paid plans at https://www.storm-scope.com/pricing.
 - Demore Lead Engine (https://www.demoreleadengine.com/): managed lead generation for exterior and home-service contractors, open by request. Self-service accounts are not open to new customers. Check coverage at https://www.demoreleadengine.com/coverage.
 
+StormScope and Demore Lead Engine can be used together or separately. With the same confirmed email on both, homes looked up in Lead Engine are added to that person's Job Sites in StormScope.
+
 Storm information is a weather intelligence estimate. It is not a structural or engineering inspection and does not prove damage.
 
 The parent relationship is explained at https://www.demoretechnologysolutions.com/about.
