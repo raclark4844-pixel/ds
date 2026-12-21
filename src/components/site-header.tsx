@@ -185,8 +185,8 @@ export function SiteHeader() {
               <Link to="/login">Log in</Link>
             </Button>
           )}
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link to="/contact">Start a project</Link>
+          <Button asChild size="sm" variant="outline" className="hidden sm:inline-flex">
+            <Link to="/contact">Request a consultation</Link>
           </Button>
           <button
             type="button"

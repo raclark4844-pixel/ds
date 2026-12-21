@@ -14,11 +14,11 @@ import { Button } from "@/components/ui/button";
 import { Section } from "@/components/section";
 import { JsonLd } from "@/components/json-ld";
 import { LeadEnginePreview } from "@/components/lead-engine-preview";
+import { LEAD_ENGINE_URL, leadLink } from "@/lib/product-links";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 
-const LEAD = "https://www.demoreleadengine.com";
 const description =
-  "Demore Lead Engine helps contractors source properties, organize campaigns, manage two-way SMS, book estimates and track deals. Choose in-house or managed lead generation.";
+  "Demore Lead Engine is managed lead generation for exterior and home-service contractors. Preview your territory, then ask about the managed service.";
 export const Route = createFileRoute("/lead-generation")({
   head: () =>
     pageHead({
@@ -96,28 +96,27 @@ function LeadGeneration() {
             Demore Lead Engine: <span className="text-volt">from first lead to signed job.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            A contractor-focused lead sourcing and sales workspace. Find properties in your service
-            area, organize campaigns, follow up with interested homeowners and track estimates
-            through closing.
+            Lead generation for contractors, run by Demore. We find properties in your service area,
+            follow up with interested homeowners and hand booked estimates to your team.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <a href={LEAD + "/"}>
+              <a href={leadLink("/", "lead_page")}>
                 Visit Demore Lead Engine <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href={LEAD + "/contact"}>Request a demo</a>
+              <a href={leadLink("/contact", "lead_page")}>Ask about managed service</a>
             </Button>
             <Button asChild variant="volt">
-              <a href={LEAD + "/app"}>
+              <a href={LEAD_ENGINE_URL + "/app"}>
                 Open workspace <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             </Button>
           </div>
         </div>
         <a
-          href={LEAD + "/features/deals"}
+          href={leadLink("/features/deals", "lead_page")}
           className="block overflow-hidden rounded-xl border border-line bg-surface p-4 hover:border-volt"
         >
           <img
@@ -147,7 +146,7 @@ function LeadGeneration() {
               <h3 className="mt-4 font-display text-xl font-semibold">{title}</h3>
               <p className="my-3 text-sm leading-relaxed text-muted">{text}</p>
               <a
-                href={LEAD + path}
+                href={leadLink(path, "lead_page")}
                 className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-medium text-volt underline underline-offset-4"
               >
                 Explore {title.toLowerCase()}{" "}
@@ -161,32 +160,33 @@ function LeadGeneration() {
           before sending. County and contact coverage varies.
         </p>
         <Button asChild variant="outline" className="mt-4">
-          <a href={LEAD + "/industries"}>
+          <a href={leadLink("/industries", "lead_page")}>
             Browse the 22 contractor trades <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </Button>
       </Section>
-      <Section title="Choose how your campaigns run">
+      <Section title="How you can use Lead Engine today">
         <div className="grid gap-4 md:grid-cols-2">
-          <article className="rounded-xl border border-line bg-surface p-6">
-            <h3 className="font-display text-2xl font-semibold">In-house</h3>
-            <p className="mt-3 text-muted">
-              Your team sources properties, manages permissions and conversations, books estimates
-              and tracks deals.
-            </p>
-            <Button asChild variant="outline" className="mt-5">
-              <a href={LEAD + "/service-options"}>Explore in-house</a>
-            </Button>
-          </article>
-          <article className="rounded-xl border border-line bg-surface p-6">
-            <h3 className="font-display text-2xl font-semibold">Demore managed</h3>
+          <article className="rounded-xl border border-volt/40 bg-surface p-6">
+            <p className="kicker text-volt">By request</p>
+            <h3 className="mt-3 font-display text-2xl font-semibold">Demore managed</h3>
             <p className="mt-3 text-muted">
               Agree on your trade, service area, capacity and job criteria. Demore runs the
               campaign, qualifies interest and hands opportunities to your team to quote and close.
+              We take a small number of contractors, after a consent and compliance review.
             </p>
             <Button asChild variant="outline" className="mt-5">
-              <a href={LEAD + "/service-options"}>Explore managed service</a>
+              <a href={leadLink("/service-options", "lead_page")}>How managed service works</a>
             </Button>
+          </article>
+          <article className="rounded-xl border border-line bg-surface p-6">
+            <p className="kicker">Not open yet</p>
+            <h3 className="mt-3 font-display text-2xl font-semibold">Self-service accounts</h3>
+            <p className="mt-3 text-muted">
+              Running your own campaigns and sending your own messages is not open to new customers.
+              We are finishing the consent, opt-out and quiet-hours review first. Existing users can
+              still sign in.
+            </p>
           </article>
         </div>
       </Section>
@@ -213,7 +213,7 @@ function LeadGeneration() {
           </article>
         </div>
         <Button asChild variant="volt" className="mt-5">
-          <a href={LEAD + "/pricing"}>
+          <a href={leadLink("/pricing", "lead_page")}>
             See record usage and request pricing{" "}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>

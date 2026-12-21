@@ -4,6 +4,7 @@ import { FeaturedPills } from "@/components/site-dock";
 import { featuredPillsWide, allMainPages } from "@/lib/nav";
 import { AREA_LINE, CITY_LINE, EMAIL, EMAIL_MAILTO, PHONE, PHONE_TEL, SITE_NAME } from "@/lib/site";
 import { PageButtons } from "@/components/page-buttons";
+import { leadLink, stormLink } from "@/lib/product-links";
 import { isPlaceholder } from "@/lib/publish";
 
 export function SiteFooter() {
@@ -16,9 +17,8 @@ export function SiteFooter() {
         <div className="lg:col-span-5">
           <Logo size="footer" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            {SITE_NAME} builds custom AI-assisted digital marketing and lead-generation platforms
-            connecting websites, ecommerce, SEO, GEO, AEO, CRO, content, analytics, lead capture,
-            and automation. Every service is also available à la carte. Based in Mentor, Ohio and
+            {SITE_NAME} is the company behind StormScope and Demore Lead Engine. We also build a
+            limited number of custom websites and automation projects. Based in Mentor, Ohio and
             serving clients nationwide.
           </p>
           <dl className="mt-6 space-y-1 text-sm text-muted">
@@ -66,38 +66,38 @@ export function SiteFooter() {
             </a>
           </p>
           <p className="mt-4 text-sm text-muted">
-            Start with the{" "}
+            Need custom work?{" "}
             <Link
               to="/contact"
               className="underline decoration-line underline-offset-4 hover:text-volt"
             >
-              project brief
+              Request a consultation
             </Link>
             .
           </p>
         </div>
         <div className="grid gap-8 lg:col-span-7">
           <div>
-            <p className="kicker">Our technology companies</p>
+            <p className="kicker">Our companies</p>
             <ul className="mt-4 flex flex-wrap gap-3 text-sm">
               <li>
                 <a
-                  href="https://www.demoreleadengine.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-fg hover:text-volt"
-                >
-                  Demore Lead Engine
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.storm-scope.com/"
+                  href={stormLink("/", "footer")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-fg hover:text-volt"
                 >
                   StormScope
+                </a>
+              </li>
+              <li>
+                <a
+                  href={leadLink("/", "footer")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-fg hover:text-volt"
+                >
+                  Demore Lead Engine
                 </a>
               </li>
               <li>
@@ -114,14 +114,6 @@ export function SiteFooter() {
                   className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-fg hover:text-volt"
                 >
                   Family Tree AI
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/contact"
-                  className="inline-flex min-h-11 items-center rounded-pill border border-line px-4 text-fg hover:text-volt"
-                >
-                  iRadar · in development
                 </Link>
               </li>
             </ul>
@@ -141,6 +133,12 @@ export function SiteFooter() {
             engagement, and conversion lifts are not guaranteed.
           </p>
           <p className="flex flex-wrap gap-x-3 gap-y-1">
+            <Link
+              to="/security"
+              className="underline decoration-line underline-offset-4 hover:text-volt"
+            >
+              Security
+            </Link>
             <Link
               to="/privacy"
               className="underline decoration-line underline-offset-4 hover:text-volt"

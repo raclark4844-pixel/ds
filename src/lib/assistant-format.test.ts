@@ -71,6 +71,9 @@ describe("Ask Demore formatting", () => {
     assert.doesNotMatch(prompt, /ChatGPT|Claude|Gemini|OpenAI/i);
     assert.match(prompt, /DTS-41F6B18F/);
     assert.match(prompt, /lead-generation/);
+    assert.match(prompt, /company behind StormScope and Demore Lead Engine/);
+    assert.match(prompt, /Self-service accounts and self-service texting are not open/);
+    assert.match(prompt, /not a structural or engineering inspection/);
     assert.match(prompt, /Website design and ecommerce/);
     assert.match(prompt, /Bots and business automation/);
     assert.match(prompt, /Custom AI platforms/);

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AutomationRouteImport } from './routes/automation'
 import { Route as BlogRouteImport } from './routes/blog'
@@ -25,6 +26,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PlatformRouteImport } from './routes/platform'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
+import { Route as SecurityRouteImport } from './routes/security'
 import { Route as StormscopeRouteImport } from './routes/stormscope'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WebsitesRouteImport } from './routes/websites'
@@ -46,6 +48,11 @@ import { Route as IndustriesStoresEcommerceRouteImport } from './routes/industri
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -121,6 +128,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ProcessRoute = ProcessRouteImport.update({
   id: '/process',
   path: '/process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StormscopeRoute = StormscopeRouteImport.update({
@@ -215,6 +227,7 @@ const IndustriesStoresEcommerceRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/automation': typeof AutomationRoute
   '/blog': typeof BlogRouteWithChildren
@@ -230,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/platform': typeof PlatformRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/security': typeof SecurityRoute
   '/stormscope': typeof StormscopeRoute
   '/terms': typeof TermsRoute
   '/websites': typeof WebsitesRoute
@@ -250,6 +264,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/automation': typeof AutomationRoute
   '/compare': typeof CompareRoute
@@ -263,6 +278,7 @@ export interface FileRoutesByTo {
   '/platform': typeof PlatformRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/security': typeof SecurityRoute
   '/stormscope': typeof StormscopeRoute
   '/terms': typeof TermsRoute
   '/websites': typeof WebsitesRoute
@@ -284,6 +300,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/automation': typeof AutomationRoute
   '/blog': typeof BlogRouteWithChildren
@@ -299,6 +316,7 @@ export interface FileRoutesById {
   '/platform': typeof PlatformRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/security': typeof SecurityRoute
   '/stormscope': typeof StormscopeRoute
   '/terms': typeof TermsRoute
   '/websites': typeof WebsitesRoute
@@ -321,6 +339,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/admin'
     | '/automation'
     | '/blog'
@@ -336,6 +355,7 @@ export interface FileRouteTypes {
     | '/platform'
     | '/privacy'
     | '/process'
+    | '/security'
     | '/stormscope'
     | '/terms'
     | '/websites'
@@ -356,6 +376,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/admin'
     | '/automation'
     | '/compare'
@@ -369,6 +390,7 @@ export interface FileRouteTypes {
     | '/platform'
     | '/privacy'
     | '/process'
+    | '/security'
     | '/stormscope'
     | '/terms'
     | '/websites'
@@ -389,6 +411,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/admin'
     | '/automation'
     | '/blog'
@@ -404,6 +427,7 @@ export interface FileRouteTypes {
     | '/platform'
     | '/privacy'
     | '/process'
+    | '/security'
     | '/stormscope'
     | '/terms'
     | '/websites'
@@ -425,6 +449,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   AutomationRoute: typeof AutomationRoute
   BlogRoute: typeof BlogRouteWithChildren
@@ -440,6 +465,7 @@ export interface RootRouteChildren {
   PlatformRoute: typeof PlatformRoute
   PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
+  SecurityRoute: typeof SecurityRoute
   StormscopeRoute: typeof StormscopeRoute
   TermsRoute: typeof TermsRoute
   WebsitesRoute: typeof WebsitesRoute
@@ -454,6 +480,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -559,6 +592,13 @@ declare module '@tanstack/react-router' {
       path: '/process'
       fullPath: '/process'
       preLoaderRoute: typeof ProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stormscope': {
@@ -728,6 +768,7 @@ const IndustriesRouteWithChildren = IndustriesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AutomationRoute: AutomationRoute,
   BlogRoute: BlogRouteWithChildren,
@@ -743,6 +784,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlatformRoute: PlatformRoute,
   PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
+  SecurityRoute: SecurityRoute,
   StormscopeRoute: StormscopeRoute,
   TermsRoute: TermsRoute,
   WebsitesRoute: WebsitesRoute,

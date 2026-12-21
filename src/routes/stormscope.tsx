@@ -12,14 +12,13 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { IRadarSection } from "@/components/product-showcase";
 import { Section } from "@/components/section";
 import { JsonLd } from "@/components/json-ld";
+import { stormLink } from "@/lib/product-links";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 
-const STORM = "https://www.storm-scope.com";
 const description =
-  "StormScope by Demore brings live radar, hail history, job-site weather, storm alerts, canvassing, territories, routes, quotes and crew scheduling together for contractors.";
+  "StormScope by Demore gives roofing and exterior contractors live radar, hail and wind history by address, job-site weather, crew alerts and storm evidence sheets.";
 export const Route = createFileRoute("/stormscope")({
   head: () =>
     pageHead({
@@ -100,29 +99,31 @@ function StormScope() {
         <div>
           <p className="kicker text-volt">A Demore Technology Solutions company</p>
           <h1 className="mt-4 font-display text-[2.4rem] font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            StormScope: <span className="text-volt">track the storm. Run the job.</span>
+            StormScope: <span className="text-volt">know the storm. Know your sites.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            Weather intelligence and field operations for roofing, siding, gutter, window and other
-            exterior contractors — from storm detection and property evidence to canvassing, sales
-            and weather-aware crew planning.
+            Storm intelligence, job sites and crew weather alerts for roofing, siding, gutter,
+            window and other exterior contractors. Look up reported hail and wind near any U.S.
+            address, no account needed.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <a href={STORM + "/"}>
+              <a href={stormLink("/hail-history-by-address", "stormscope_page")}>
+                Check hail history free
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a href={stormLink("/", "stormscope_page")}>
                 Visit StormScope <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href={STORM + "/features"}>Explore features</a>
-            </Button>
-            <Button asChild variant="volt">
-              <a href={STORM + "/hail-history-by-address"}>Check hail history</a>
+              <a href={stormLink("/pricing", "stormscope_page")}>See plans</a>
             </Button>
           </div>
         </div>
         <a
-          href={STORM + "/features/storm-map"}
+          href={stormLink("/features/storm-map", "stormscope_page")}
           className="block rounded-xl border border-line bg-surface p-4 text-center hover:border-volt"
         >
           <img
@@ -139,8 +140,8 @@ function StormScope() {
         </a>
       </section>
       <Section
-        title="From the storm to the signed job"
-        lede="Explore StormScope’s weather, sales and operations features on the product website."
+        title="Storm intelligence first, with the tools to act on it"
+        lede="Start with the map, the history and the alerts. The rest is there when your team needs it."
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ title, icon: Icon, text, slug }) => (
@@ -152,7 +153,7 @@ function StormScope() {
               <h3 className="mt-4 font-display text-xl font-semibold">{title}</h3>
               <p className="my-3 text-sm leading-relaxed text-muted">{text}</p>
               <a
-                href={STORM + "/features/" + slug}
+                href={stormLink("/features/" + slug, "stormscope_page")}
                 className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-medium text-volt underline underline-offset-4"
               >
                 Explore {title.toLowerCase()}{" "}
@@ -162,8 +163,8 @@ function StormScope() {
           ))}
         </div>
         <p className="mt-5 text-sm text-muted">
-          Storm reports and radar estimates do not prove property damage. StormScope is a planning
-          tool, not a substitute for official warnings, inspections or on-site safety decisions.
+          Weather intelligence estimate, not a structural or engineering inspection. Storm reports
+          and radar do not prove property damage. Follow official warnings and your own site rules.
         </p>
       </Section>
       <Section
@@ -172,17 +173,16 @@ function StormScope() {
       >
         <div className="flex flex-wrap gap-3">
           <Button asChild>
-            <a href={STORM + "/pricing"}>See plans & add-ons</a>
+            <a href={stormLink("/pricing", "stormscope_page")}>See plans & add-ons</a>
           </Button>
           <Button asChild variant="outline">
-            <a href={STORM + "/mobile-app"}>Phone app details</a>
+            <a href={stormLink("/mobile-app", "stormscope_page")}>Phone app details</a>
           </Button>
           <Button asChild variant="outline">
-            <a href={STORM + "/contact"}>Contact StormScope</a>
+            <a href={stormLink("/contact", "stormscope_page")}>Contact StormScope</a>
           </Button>
         </div>
       </Section>
-      <IRadarSection />
       <Section title="Part of the Demore technology family">
         <div className="grid gap-4 sm:grid-cols-2">
           <Link

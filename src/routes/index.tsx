@@ -3,23 +3,19 @@ import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { AssistantWebsiteReview } from "@/components/assistant-website-review";
-import { GalaxySection } from "@/components/galaxy-section";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
-import {
-  CoordinatedBotsSection,
-  FamilyTreeAiSection,
-  IRadarSection,
-  ProductFamilySection,
-} from "@/components/product-showcase";
+import { ProductHubSection } from "@/components/product-hub";
 import { Section } from "@/components/section";
+import { ServicePackages } from "@/components/service-packages";
+import { leadLink, stormLink } from "@/lib/product-links";
 import { EMAIL } from "@/lib/site";
 import { faqJsonLd, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const TITLE = "Website Design, AI Bots, Lead Engine & Storm Scope | Demore Tech";
+const TITLE = "StormScope & Lead Engine | Demore Technology Solutions";
 const DESCRIPTION =
-  "Custom website design, ecommerce, AI bots, growth marketing, Demore Lead Engine, and Storm Scope storm intelligence. Based in Mentor, Ohio, serving clients nationwide.";
+  "The technology company behind StormScope storm intelligence and Demore Lead Engine, for roofing and exterior contractors. Based in Mentor, Ohio.";
 
 const LOCATION =
   "Based in Mentor, Ohio. We meet clients at their location or a convenient spot nearby, and work remotely nationwide.";
@@ -68,34 +64,6 @@ const serviceAreas = [
   },
   {
     number: "03",
-    title: "Demore Lead Engine",
-    accent: "bg-sun",
-    to: "/lead-generation",
-    label: "Explore Demore Lead Engine",
-    body: "Contractor lead sourcing and campaign workspace. Find properties by trade and territory, manage conversations, schedule estimates and track sales opportunities.",
-    details: [
-      "Property sourcing by county, ZIP code and trade; campaign folders",
-      "Lead review, two-way SMS, AI reply drafts and estimate booking",
-      "Deals, campaign reports and team controls in one workspace",
-    ],
-    outcome: "A clear path from campaign draft to a qualified opportunity your team can act on.",
-  },
-  {
-    number: "03b",
-    title: "StormScope",
-    accent: "bg-volt",
-    to: "/stormscope",
-    label: "Explore StormScope",
-    body: "StormScope by Demore is the storm, hail, and job-site intelligence platform for roofing and exterior contractors. Track live radar, hail and wind history, weather alerts, canvassing lists, quotes, and crew scheduling in one place.",
-    details: [
-      "Live radar, hail swaths, and address-level hail/wind history reports",
-      "Job-site weather, photos, claims, and safety alerts (wind, lightning, rain)",
-      "Canvassing, territories, routes, quotes, and weather-aware crew scheduling",
-    ],
-    outcome: "From storm detection to signed job, with weather intelligence built in.",
-  },
-  {
-    number: "04",
     title: "Growth and search",
     accent: "bg-volt",
     to: "/growth",
@@ -109,7 +77,7 @@ const serviceAreas = [
     outcome: "A measurable customer journey from discovery through follow-up.",
   },
   {
-    number: "05",
+    number: "04",
     title: "Custom tools and connected systems",
     accent: "bg-hot",
     to: "/platform",
@@ -194,10 +162,13 @@ const projectSteps = [
 ] as const;
 
 const buildAnswer =
-  "Custom websites and ecommerce, AI bots and business automation, growth and search work (SEO, GEO, AEO, and CRO), analytics, content and social workflows, and custom AI-assisted marketing and lead-generation systems, including the Demore Lead Engine campaign workspace and Storm Scope weather intelligence. You can start with one service or connect them so discovery, lead capture, follow-up, and measurement work as one system. AI can help with research, drafting, repurposing, analysis, and repetitive tasks; people keep control of strategy, approvals, brand, and final decisions.";
+  "Demore Technology Solutions builds and runs two products for exterior contractors: StormScope, for storm intelligence and job sites, and Demore Lead Engine, for contractor lead generation. It also takes a limited number of custom website, automation, search, and connected-system projects. AI can help with research, drafting, and repeat work; people keep control of strategy, approvals, and final decisions.";
 
 const whoAnswer =
-  "Contractors, service companies, ecommerce businesses, professional practices, restaurants, pubs, pizza shops, other hospitality businesses, landscaping and outdoor-service companies, and other growing companies that want a connected digital growth system instead of disconnected tactics.";
+  "StormScope and Demore Lead Engine are for roofing and other exterior contractors. Custom projects are open to contractors, service companies, online stores, professional practices, restaurants, and other growing businesses.";
+
+const relationshipAnswer =
+  "Demore Technology Solutions is the parent company of both. Each product has its own website, plans, sign-in, terms, and privacy policy, and you can use one without the other.";
 
 const oneServiceAnswer =
   "Yes. Every service is available à la carte. You can also bring websites, growth, automation, and custom system work together when that better fits the business.";
@@ -212,6 +183,10 @@ const resultsAnswer =
 const schemaFaqs = [
   { q: "What does Demore Technology Solutions build?", a: buildAnswer },
   { q: "Who is Demore Technology Solutions for?", a: whoAnswer },
+  {
+    q: "How are StormScope and Lead Engine related to Demore Technology Solutions?",
+    a: relationshipAnswer,
+  },
   { q: "Can I hire you for one service instead of a full connected system?", a: oneServiceAnswer },
   { q: "Where is Demore based, and do you work outside Ohio?", a: locationAnswer },
   { q: "Do you guarantee results or show case studies?", a: resultsAnswer },
@@ -251,52 +226,41 @@ function Home() {
       <JsonLd data={faqJsonLd(schemaFaqs)} />
       <PageHero
         kicker="Demore Technology Solutions"
-        title="Website design, AI bots, Demore Lead Engine, Storm Scope, and growth platforms that work as one system."
+        title="The technology company behind StormScope and Lead Engine."
         lede={
           <p>
-            Demore Technology Solutions designs custom websites, builds AI bots, improves search and
-            campaign visibility, and creates connected systems that tie marketing to everyday
-            operations, including Demore Lead Engine and Storm Scope. Start with one service, or
-            combine them into one system.
+            StormScope shows roofing and exterior contractors where hail and wind were reported and
+            what the weather means for their job sites. Demore Lead Engine finds and follows up on
+            contractor leads.
           </p>
         }
         extraAction={
           <div className="flex w-full max-w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
-            <Button asChild size="lg">
-              <Link to="/contact">Start a project brief</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="whitespace-normal text-center">
-              <Link to="/platform">See how a connected system works</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="whitespace-normal text-center">
-              <Link to="/compare">Compare your website</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href="https://www.demoreleadengine.com/" target="_blank" rel="noopener noreferrer">
-                Visit Lead Engine
+            <Button asChild size="lg" className="whitespace-normal text-center">
+              <a href={stormLink("/hail-history-by-address", "home_hero")}>
+                Check hail history free
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="https://www.storm-scope.com/" target="_blank" rel="noopener noreferrer">
-                Visit Storm Scope
-              </a>
+              <a href={stormLink("/", "home_hero")}>Explore StormScope</a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="whitespace-normal text-center">
+              <a href={leadLink("/coverage", "home_hero")}>Preview a Lead Engine territory</a>
             </Button>
           </div>
         }
       />
-      <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">{LOCATION}</p>
+      <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
+        No account is needed to look up an address. {LOCATION}
+      </p>
 
-      <GalaxySection />
-
-      <ProductFamilySection />
-      <FamilyTreeAiSection />
-      <IRadarSection />
-      <CoordinatedBotsSection />
+      <ProductHubSection />
 
       <Section
         id="services"
-        title="Choose the service. Shape the system."
-        lede="Website design, bots, Demore Lead Engine, Storm Scope, growth, and custom business tools each have a job. Use one of them, or connect the parts that fit your goals. Every service is available à la carte or as part of your connected system."
+        kicker="Custom services"
+        title="Need something built for your business?"
+        lede="Custom work is quoted in writing and kept to a limited number of projects at a time. Hire us for one service, or connect several."
       >
         <ul className="grid gap-5 md:grid-cols-2">
           {serviceAreas.map((service) => (
@@ -337,9 +301,16 @@ function Home() {
             </li>
           ))}
         </ul>
+        <h3 className="mb-6 mt-12 font-display text-2xl font-semibold tracking-tight">
+          Three ways to scope a project
+        </h3>
+        <ServicePackages />
+        <Button asChild size="lg" variant="outline" className="mt-6">
+          <Link to="/contact">Request a consultation</Link>
+        </Button>
       </Section>
 
-      <Section title="Who this is for">
+      <Section title="Who custom projects are for">
         <div className="max-w-3xl space-y-6 text-sm leading-relaxed text-muted">
           <p>
             Demore Technology Solutions works with contractors and home-service companies,
@@ -444,6 +415,9 @@ function Home() {
           <FaqItem question="Who is Demore Technology Solutions for?">
             <p>{whoAnswer}</p>
           </FaqItem>
+          <FaqItem question="How are StormScope and Lead Engine related to Demore Technology Solutions?">
+            <p>{relationshipAnswer}</p>
+          </FaqItem>
           <FaqItem question="Can I hire you for one service instead of a full connected system?">
             <p>{oneServiceAnswer}</p>
           </FaqItem>
@@ -484,7 +458,7 @@ function Home() {
           style={{ animationDelay: "-6s" }}
         />
         <h2 className="relative max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-5xl">
-          Start a project brief
+          Request a consultation
         </h2>
         <p className="relative mt-4 max-w-xl text-muted">
           Tell us what needs to be built, what needs to be measured, and what needs to be automated.

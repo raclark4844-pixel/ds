@@ -11,7 +11,9 @@ export type AppPath =
   | "/contact"
   | "/work"
   | "/process"
-  | "/compare";
+  | "/compare"
+  | "/about"
+  | "/security";
 
 export type NavItem = {
   to: AppPath;
@@ -20,11 +22,11 @@ export type NavItem = {
 };
 
 export const featuredPills: readonly NavItem[] = [
-  { to: "/platform", label: "Connected system", short: "Platform" },
+  { to: "/stormscope", label: "StormScope", short: "StormScope" },
+  { to: "/lead-generation", label: "Lead Engine", short: "Leads" },
+  { to: "/about", label: "Our companies", short: "About" },
   { to: "/websites", label: "Websites & ecommerce", short: "Sites" },
   { to: "/growth", label: "Growth", short: "Growth" },
-  { to: "/lead-generation", label: "Lead Engine", short: "Leads" },
-  { to: "/stormscope", label: "StormScope", short: "StormScope" },
   { to: "/automation", label: "AI & automation", short: "AI" },
 ];
 
@@ -32,31 +34,34 @@ export const featuredPillsWide = featuredPills;
 
 export const dockTabs: readonly NavItem[] = [
   { to: "/", label: "Home", short: "Home" },
-  { to: "/platform", label: "Connected system", short: "Platform" },
-  { to: "/websites", label: "Websites", short: "Sites" },
-  { to: "/growth", label: "Growth", short: "Growth" },
-  { to: "/lead-generation", label: "Lead Engine", short: "Leads" },
   { to: "/stormscope", label: "StormScope", short: "StormScope" },
+  { to: "/lead-generation", label: "Lead Engine", short: "Leads" },
+  { to: "/about", label: "Our companies", short: "About" },
+  { to: "/websites", label: "Websites", short: "Sites" },
   { to: "/automation", label: "Automation", short: "AI" },
+  { to: "/growth", label: "Growth", short: "Growth" },
+  { to: "/platform", label: "Connected system", short: "Platform" },
   { to: "/compare", label: "Compare options", short: "Compare" },
   { to: "/industries", label: "Industries", short: "Industries" },
-  { to: "/contact", label: "Start a Project", short: "Brief" },
+  { to: "/contact", label: "Request a consultation", short: "Consult" },
 ];
 
 export const allMainPages: readonly NavItem[] = [
-  { to: "/control-center", label: "AI Control Center" },
   { to: "/", label: "Home" },
-  { to: "/platform", label: "Connected system" },
+  { to: "/stormscope", label: "StormScope" },
+  { to: "/lead-generation", label: "Lead Engine" },
+  { to: "/about", label: "Our companies" },
   { to: "/websites", label: "Websites & Ecommerce" },
   { to: "/growth", label: "Growth" },
-  { to: "/lead-generation", label: "Lead Engine" },
-  { to: "/stormscope", label: "StormScope" },
   { to: "/automation", label: "AI & Automation" },
+  { to: "/platform", label: "Connected system" },
+  { to: "/control-center", label: "AI Control Center" },
   { to: "/industries", label: "Industries" },
   { to: "/work", label: "Work" },
   { to: "/process", label: "Process" },
-  { to: "/contact", label: "Start a Project" },
   { to: "/compare", label: "Compare options" },
+  { to: "/security", label: "Security" },
+  { to: "/contact", label: "Request a consultation" },
 ];
 
 export const laterPages: readonly NavItem[] = [

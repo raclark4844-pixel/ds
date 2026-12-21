@@ -8,6 +8,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site";
+import { LEAD_ENGINE_URL, STORMSCOPE_URL } from "@/lib/product-links";
 import { isPlaceholder } from "@/lib/publish";
 
 const postalAddress = isPlaceholder(CITY)
@@ -104,6 +105,25 @@ export function pageHead({
   };
 }
 
+/** Same ids the product sites use for themselves, so search engines can join the three. */
+const products = [
+  {
+    name: "StormScope",
+    url: STORMSCOPE_URL,
+    organizationId: `${STORMSCOPE_URL}/#organization`,
+    appId: `${STORMSCOPE_URL}/#app`,
+    description:
+      "Storm intelligence, job sites, and crew weather alerts for roofing and exterior contractors.",
+  },
+  {
+    name: "Demore Lead Engine",
+    url: LEAD_ENGINE_URL,
+    organizationId: `${LEAD_ENGINE_URL}/#organization`,
+    appId: `${LEAD_ENGINE_URL}/#software`,
+    description: "Managed lead generation for exterior and home-service contractors.",
+  },
+] as const;
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -122,8 +142,17 @@ export function organizationJsonLd() {
         sameAs: ["https://www.google.com/maps?cid=11038014414842148303"],
         hasMap: "https://www.google.com/maps?cid=11038014414842148303",
         description:
-          "Demore Technology Solutions builds custom websites, ecommerce, AI-assisted digital marketing, lead-generation systems, SEO, GEO, AEO, CRO, analytics, conversion tracking, social automation, content workflows, and custom business automation. Based in Mentor, Ohio and serving clients nationwide.",
+          "Demore Technology Solutions is the parent company of StormScope, storm intelligence for exterior contractors, and Demore Lead Engine, managed contractor lead generation. It also builds custom websites and business automation. Based in Mentor, Ohio and serving clients nationwide.",
+        subOrganization: products.map((item) => ({
+          "@type": "Organization",
+          "@id": item.organizationId,
+          name: item.name,
+          url: `${item.url}/`,
+        })),
         knowsAbout: [
+          "storm intelligence for contractors",
+          "hail and wind history",
+          "contractor lead generation",
           "AI-assisted digital marketing",
           "lead generation",
           "SEO",
@@ -159,6 +188,16 @@ export function organizationJsonLd() {
         about: { "@id": `${SITE_URL}/#organization` },
         inLanguage: "en-US",
       },
+      ...products.map((item) => ({
+        "@type": "SoftwareApplication",
+        "@id": item.appId,
+        name: item.name,
+        description: item.description,
+        url: `${item.url}/`,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        publisher: { "@id": item.organizationId },
+      })),
       {
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}/#service`,
