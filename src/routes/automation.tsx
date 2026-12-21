@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BotDashboardSection } from "@/components/bot-dashboard";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
 import { IndustryLinks } from "@/components/industry-links";
@@ -108,6 +109,7 @@ function AutomationPage() {
         </p>
       </DirectAnswer>
 
+      <BotDashboardSection />
       <CoordinatedBotsSection kicker="Research, monitoring, and updates" />
       <FamilyTreeAiSection />
 
