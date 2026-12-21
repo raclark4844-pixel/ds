@@ -17,9 +17,9 @@ export function SiteFooter() {
         <div className="lg:col-span-5">
           <Logo size="footer" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            {SITE_NAME} is the company behind StormScope and Demore Lead Engine. We also build a
-            limited number of custom websites and automation projects. Based in Mentor, Ohio and
-            serving clients nationwide.
+            {SITE_NAME} is the company behind StormScope and Demore Lead Engine. We also design
+            custom websites, automation, and business tools. Based in Mentor, Ohio and serving
+            clients nationwide.
           </p>
           <dl className="mt-6 space-y-1 text-sm text-muted">
             {!isPlaceholder(EMAIL) ? (

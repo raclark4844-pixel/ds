@@ -1,6 +1,6 @@
 # Demore Technology Solutions
 
-Demore Technology Solutions is the technology company behind StormScope and Demore Lead Engine. It also takes a limited number of custom website, automation, and connected-system projects for businesses nationwide.
+Demore Technology Solutions is the technology company behind StormScope and Demore Lead Engine. It also designs and builds custom websites, automation, and connected systems for businesses nationwide.
 
 Products:
 - StormScope (https://www.storm-scope.com/): storm intelligence, job sites, and crew weather alerts for roofing and exterior contractors. Anyone can look up reported hail and wind near a U.S. address at https://www.storm-scope.com/hail-history-by-address with no account. There is a Free plan and paid plans at https://www.storm-scope.com/pricing.
@@ -10,7 +10,7 @@ Storm information is a weather intelligence estimate. It is not a structural or 
 
 The parent relationship is explained at https://www.demoretechnologysolutions.com/about.
 
-Custom services (secondary, by consultation):
+Custom services (a main offering, open to any business, quoted in writing):
 - Custom websites and ecommerce
 - Custom AI-assisted digital marketing and lead-generation platforms
 - Lead-generation systems and landing pages

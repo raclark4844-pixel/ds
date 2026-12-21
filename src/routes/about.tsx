@@ -35,8 +35,8 @@ function AboutPage() {
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           Demore Technology Solutions LLC is based in Mentor, Ohio. We build and run software for
-          exterior contractors, and take on a limited number of custom website and automation
-          projects for businesses nationwide.
+          exterior contractors, and build custom websites, automation, and business tools for
+          companies nationwide.
         </p>
       </header>
 
