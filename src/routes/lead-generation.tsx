@@ -11,6 +11,7 @@ import {
   Handshake,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AloneOrTogether } from "@/components/alone-or-together";
 import { Section } from "@/components/section";
 import { JsonLd } from "@/components/json-ld";
 import { LeadEnginePreview } from "@/components/lead-engine-preview";
@@ -190,6 +191,7 @@ function LeadGeneration() {
           </article>
         </div>
       </Section>
+      <AloneOrTogether page="lead" />
       <Section
         title="Property records and pricing"
         lede="Plan your usage around the properties and contact details you need."
@@ -244,7 +246,7 @@ function LeadGeneration() {
           >
             <h3 className="font-display text-xl font-semibold">StormScope</h3>
             <p className="mt-2 text-sm text-muted">
-              Weather intelligence, storm evidence, canvassing and crew planning.
+              Storm tracking and a contractor CRM: leads, job sites, claims, quotes and crews.
             </p>
           </Link>
         </div>

@@ -12,6 +12,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AloneOrTogether } from "@/components/alone-or-together";
 import { Section } from "@/components/section";
 import { JsonLd } from "@/components/json-ld";
 import { stormLink } from "@/lib/product-links";
@@ -285,6 +286,7 @@ function StormScope() {
           and radar do not prove property damage. Follow official warnings and your own site rules.
         </p>
       </Section>
+      <AloneOrTogether page="stormscope" />
       <Section
         title="Get started with StormScope"
         lede="Use the website on your computer or phone. See current plans, add-ons and mobile app availability directly on StormScope."
@@ -318,8 +320,7 @@ function StormScope() {
           >
             <h3 className="font-display text-xl font-semibold">Demore Lead Engine</h3>
             <p className="mt-2 text-sm text-muted">
-              Property sourcing, campaigns, messages, estimates and deals. Press Hand off on a lead
-              to add it to StormScope when you use the same email on both.
+              Property sourcing, campaigns, messages, estimates and deals.
             </p>
           </Link>
         </div>
