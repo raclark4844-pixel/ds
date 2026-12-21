@@ -15,6 +15,7 @@ export function PageHero({
   secondary,
   extraAction,
   media,
+  visual,
   className,
 }: {
   kicker: string;
@@ -34,6 +35,8 @@ export function PageHero({
   };
   extraAction?: ReactNode;
   media?: { src: string; alt: string; priority?: boolean };
+  /** Shown in place of a picture. */
+  visual?: ReactNode;
   className?: string;
 }) {
   return (
@@ -81,6 +84,7 @@ export function PageHero({
           </div>
         )}
       </div>
+      {visual}
       {media ? (
         <figure className="relative mt-12 overflow-hidden rounded-xl border border-line">
           <picture>
