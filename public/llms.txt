@@ -60,6 +60,8 @@ Use provided access facts to explain two legitimate delivery paths: enhancing th
 
 Bot recommendations may include a comparison assistant, lead qualification, approved customer support, CRM routing, follow-up and ongoing site-improvement workflows. Describe the business advantage and human handoff for each. Never promise rankings, revenue or autonomous publication.
 
+After the bots are built, the customer chooses who runs them: Demore manages them, or Demore builds the customer a dashboard and they run the bots themselves. The dashboard shows each bot, its job, latest update, who it reports to and what is waiting on a decision. It is built separately for each customer and quoted in writing; AI subscriptions and usage are separate costs. The bots named on the site are examples, not a fixed list: others can be planned around tasks the business repeats, depending on the tools and accounts it connects.
+
 The Demore Report ID is the only identifier for one comparison interaction. The chatbot, comparison form, PDF, customer and internal emails, admin queue, CRM payload and follow-up must retain the exact same reportId. If another system requires fields named customerId, leadId or comparisonId, set every one of those fields equal to reportId. Never create, shorten or replace the ID. The browser emits a `demore:comparison-ready` event and stores the report ID for the on-site assistant after a comparison succeeds.
 
 ## Public pages

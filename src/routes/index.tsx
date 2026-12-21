@@ -56,9 +56,10 @@ const serviceAreas = [
     label: "Explore bots and automation",
     body: "Put useful assistants and repeatable workflows behind your website and daily operations. Connect customer questions, content preparation, lead intake, and follow-up to the tools your team already uses.",
     details: [
-      "Website Q&A assistants and internal knowledge bots",
+      "Website Q&A assistants, internal knowledge bots, and others built around your business",
       "Lead routing, CRM handoffs, alerts, and follow-up tasks",
       "Social scheduling, AI-generated content drafts, and approval workflows",
+      "Run by Demore, or by you from a dashboard built for your business",
     ],
     outcome: "Less repetitive work, with your team in control of what gets published and sent.",
   },
