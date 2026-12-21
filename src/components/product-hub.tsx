@@ -1,19 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/section";
 import { leadLink, stormLink } from "@/lib/product-links";
 
-/** The two products first, then one card for custom services. */
+/** What the company offers: its two products and custom services, given equal weight. */
 export function ProductHubSection({ placement = "home_products" }: { placement?: string }) {
   return (
     <Section
       id="our-companies"
-      kicker="Our companies"
-      title="Two products for exterior contractors, and one team behind them."
-      lede="StormScope and Demore Lead Engine each have their own website, plans, and sign-in. Demore Technology Solutions builds and runs both."
+      kicker="What we do"
+      title="Two contractor products, plus custom work for any business."
+      lede="Use StormScope or Demore Lead Engine on their own, or hire the team that builds and runs them to create something for you."
     >
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-3">
         <article className="flex flex-col rounded-xl border border-volt/40 bg-surface p-6 sm:p-8">
           <p className="kicker text-volt">Live · free plan available</p>
           <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight">StormScope</h3>
@@ -26,7 +25,7 @@ export function ProductHubSection({ placement = "home_products" }: { placement?:
             <li>Dated storm evidence sheets with sources and your photos</li>
             <li>Alerts for hail, wind, lightning, and rain near your job sites</li>
           </ul>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-auto flex flex-col gap-3 pt-7">
             <Button asChild size="lg">
               <a href={stormLink("/hail-history-by-address", placement)}>Check an address free</a>
             </Button>
@@ -55,7 +54,7 @@ export function ProductHubSection({ placement = "home_products" }: { placement?:
             <li>Tell us your service area, trade, and capacity</li>
             <li>Consent and opt-outs reviewed before any message is sent</li>
           </ul>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-auto flex flex-col gap-3 pt-7">
             <Button asChild size="lg" variant="outline">
               <a href={leadLink("/coverage", placement)}>Preview your territory</a>
             </Button>
@@ -67,23 +66,33 @@ export function ProductHubSection({ placement = "home_products" }: { placement?:
             More about Lead Engine
           </Link>
         </article>
-        <article className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-6 sm:p-8 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="kicker">Custom services</p>
-            <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">
-              Websites, automation, and connected systems
-            </h3>
-            <p className="mt-3 text-base leading-relaxed text-muted">
-              We also take a limited number of custom projects. Every project is quoted in writing,
-              with a $400 minimum.
-            </p>
+        <article
+          id="custom-services"
+          className="flex scroll-mt-40 flex-col rounded-xl border border-volt/40 bg-surface p-6 sm:p-8"
+        >
+          <p className="kicker text-volt">Any business · quoted in writing</p>
+          <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight">
+            Custom Services
+          </h3>
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            Websites, automation, and tools built around how your business works. Hire us for one
+            piece, or have us connect all of it.
+          </p>
+          <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-relaxed">
+            <li>New websites, redesigns, and online stores</li>
+            <li>Lead follow-up, assistants, and business automation</li>
+            <li>Search visibility, dashboards, and customer portals</li>
+          </ul>
+          <div className="mt-auto flex flex-col gap-3 pt-7">
+            <Button asChild size="lg">
+              <Link to="/contact">Start a custom project</Link>
+            </Button>
           </div>
           <a
             href="/#services"
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 text-base font-medium text-volt underline underline-offset-4"
+            className="mt-4 inline-flex min-h-11 items-center self-start text-base text-volt underline underline-offset-4"
           >
             See services and packages
-            <ArrowUpRight aria-hidden="true" className="size-4" />
           </a>
         </article>
       </div>

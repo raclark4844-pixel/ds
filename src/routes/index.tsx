@@ -13,9 +13,9 @@ import { EMAIL } from "@/lib/site";
 import { faqJsonLd, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const TITLE = "StormScope & Lead Engine | Demore Technology Solutions";
+const TITLE = "Custom Websites, StormScope & Lead Engine | Demore";
 const DESCRIPTION =
-  "The technology company behind StormScope storm intelligence and Demore Lead Engine, for roofing and exterior contractors. Based in Mentor, Ohio.";
+  "Custom websites and business automation, plus StormScope and Demore Lead Engine for exterior contractors. Based in Mentor, Ohio, serving clients nationwide.";
 
 const LOCATION =
   "Based in Mentor, Ohio. We meet clients at their location or a convenient spot nearby, and work remotely nationwide.";
@@ -162,10 +162,10 @@ const projectSteps = [
 ] as const;
 
 const buildAnswer =
-  "Demore Technology Solutions builds and runs two products for exterior contractors: StormScope, for storm intelligence and job sites, and Demore Lead Engine, for contractor lead generation. It also takes a limited number of custom website, automation, search, and connected-system projects. AI can help with research, drafting, and repeat work; people keep control of strategy, approvals, and final decisions.";
+  "Demore Technology Solutions builds and runs two products for exterior contractors: StormScope, for storm intelligence and job sites, and Demore Lead Engine, for contractor lead generation. It also designs and builds custom websites, automation, search, and connected systems for other businesses. AI can help with research, drafting, and repeat work; people keep control of strategy, approvals, and final decisions.";
 
 const whoAnswer =
-  "StormScope and Demore Lead Engine are for roofing and other exterior contractors. Custom projects are open to contractors, service companies, online stores, professional practices, restaurants, and other growing businesses.";
+  "StormScope and Demore Lead Engine are for roofing and other exterior contractors. Custom services are open to contractors, service companies, online stores, professional practices, restaurants, and other growing businesses.";
 
 const relationshipAnswer =
   "Demore Technology Solutions is the parent company of both. Each product has its own website, plans, sign-in, terms, and privacy policy, and you can use one without the other.";
@@ -226,12 +226,12 @@ function Home() {
       <JsonLd data={faqJsonLd(schemaFaqs)} />
       <PageHero
         kicker="Demore Technology Solutions"
-        title="The technology company behind StormScope and Lead Engine."
+        title="The technology company behind StormScope, Lead Engine, and custom websites and automation."
         lede={
           <p>
-            StormScope shows roofing and exterior contractors where hail and wind were reported and
-            what the weather means for their job sites. Demore Lead Engine finds and follows up on
-            contractor leads.
+            StormScope tracks hail, wind, and job site weather. Demore Lead Engine finds and follows
+            up on contractor leads. We also build custom websites, automation, and tools for any
+            business.
           </p>
         }
         extraAction={
@@ -241,8 +241,8 @@ function Home() {
                 Check hail history free
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href={stormLink("/", "home_hero")}>Explore StormScope</a>
+            <Button asChild size="lg" variant="volt">
+              <a href="#custom-services">Explore custom services</a>
             </Button>
             <Button asChild size="lg" variant="outline" className="whitespace-normal text-center">
               <a href={leadLink("/coverage", "home_hero")}>Preview a Lead Engine territory</a>
@@ -260,7 +260,7 @@ function Home() {
         id="services"
         kicker="Custom services"
         title="Need something built for your business?"
-        lede="Custom work is quoted in writing and kept to a limited number of projects at a time. Hire us for one service, or connect several."
+        lede="Every project is quoted in writing. Hire us for one service, or connect several."
       >
         <ul className="grid gap-5 md:grid-cols-2">
           {serviceAreas.map((service) => (
