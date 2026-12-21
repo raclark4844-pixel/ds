@@ -101,6 +101,7 @@ function Admin() {
               ["#bots", "Bot library"],
               ["#approvals", "What needs approval"],
               ["#next-steps", "Next steps"],
+              ["/updates-admin", "Updates and sign-ups"],
             ].map(([href, label]) => (
               <a key={href} href={href} className="py-2 text-volt underline underline-offset-4">
                 {label}

@@ -36,6 +36,8 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
     scripts: [
+      // The sign-up pop-up. StormScope and Lead Engine load this same file from this site.
+      { src: "/signup.js", defer: true },
       {
         async: true,
         src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,

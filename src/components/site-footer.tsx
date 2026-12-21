@@ -133,6 +133,12 @@ export function SiteFooter() {
             engagement, and conversion lifts are not guaranteed.
           </p>
           <p className="flex flex-wrap gap-x-3 gap-y-1">
+            <a
+              href="#get-20-off"
+              className="underline decoration-line underline-offset-4 hover:text-volt"
+            >
+              Get 20% off with updates
+            </a>
             <Link
               to="/security"
               className="underline decoration-line underline-offset-4 hover:text-volt"

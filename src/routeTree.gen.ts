@@ -29,6 +29,7 @@ import { Route as ProcessRouteImport } from './routes/process'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as StormscopeRouteImport } from './routes/stormscope'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UpdatesAdminRouteImport } from './routes/updates-admin'
 import { Route as WebsitesRouteImport } from './routes/websites'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
@@ -145,6 +146,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UpdatesAdminRoute = UpdatesAdminRouteImport.update({
+  id: '/updates-admin',
+  path: '/updates-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WebsitesRoute = WebsitesRouteImport.update({
   id: '/websites',
   path: '/websites',
@@ -246,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/security': typeof SecurityRoute
   '/stormscope': typeof StormscopeRoute
   '/terms': typeof TermsRoute
+  '/updates-admin': typeof UpdatesAdminRoute
   '/websites': typeof WebsitesRoute
   '/work': typeof WorkRoute
   '/workspace': typeof WorkspaceRoute
@@ -281,6 +288,7 @@ export interface FileRoutesByTo {
   '/security': typeof SecurityRoute
   '/stormscope': typeof StormscopeRoute
   '/terms': typeof TermsRoute
+  '/updates-admin': typeof UpdatesAdminRoute
   '/websites': typeof WebsitesRoute
   '/work': typeof WorkRoute
   '/workspace': typeof WorkspaceRoute
@@ -319,6 +327,7 @@ export interface FileRoutesById {
   '/security': typeof SecurityRoute
   '/stormscope': typeof StormscopeRoute
   '/terms': typeof TermsRoute
+  '/updates-admin': typeof UpdatesAdminRoute
   '/websites': typeof WebsitesRoute
   '/work': typeof WorkRoute
   '/workspace': typeof WorkspaceRoute
@@ -358,6 +367,7 @@ export interface FileRouteTypes {
     | '/security'
     | '/stormscope'
     | '/terms'
+    | '/updates-admin'
     | '/websites'
     | '/work'
     | '/workspace'
@@ -393,6 +403,7 @@ export interface FileRouteTypes {
     | '/security'
     | '/stormscope'
     | '/terms'
+    | '/updates-admin'
     | '/websites'
     | '/work'
     | '/workspace'
@@ -430,6 +441,7 @@ export interface FileRouteTypes {
     | '/security'
     | '/stormscope'
     | '/terms'
+    | '/updates-admin'
     | '/websites'
     | '/work'
     | '/workspace'
@@ -468,6 +480,7 @@ export interface RootRouteChildren {
   SecurityRoute: typeof SecurityRoute
   StormscopeRoute: typeof StormscopeRoute
   TermsRoute: typeof TermsRoute
+  UpdatesAdminRoute: typeof UpdatesAdminRoute
   WebsitesRoute: typeof WebsitesRoute
   WorkRoute: typeof WorkRoute
   WorkspaceRoute: typeof WorkspaceRoute
@@ -613,6 +626,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/updates-admin': {
+      id: '/updates-admin'
+      path: '/updates-admin'
+      fullPath: '/updates-admin'
+      preLoaderRoute: typeof UpdatesAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/websites': {
@@ -787,6 +807,7 @@ const rootRouteChildren: RootRouteChildren = {
   SecurityRoute: SecurityRoute,
   StormscopeRoute: StormscopeRoute,
   TermsRoute: TermsRoute,
+  UpdatesAdminRoute: UpdatesAdminRoute,
   WebsitesRoute: WebsitesRoute,
   WorkRoute: WorkRoute,
   WorkspaceRoute: WorkspaceRoute,

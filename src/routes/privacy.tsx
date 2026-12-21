@@ -42,7 +42,7 @@ function PrivacyPage() {
         <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight">
           Privacy Policy
         </h1>
-        <p className="mt-4 text-sm text-muted">Effective date: November 30, 2026</p>
+        <p className="mt-4 text-sm text-muted">Effective date: December 21, 2026</p>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           This policy describes information Demore Technology Solutions LLC collects on this
           website, including the project brief, website tools, and Demore Lead Engine text messages.
@@ -252,6 +252,35 @@ function PrivacyPage() {
           </ul>
         </section>
 
+        <section id="updates" className="scroll-mt-36">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
+            Updates and the 20% offer
+          </h2>
+          <p className="mt-4">
+            The sign-up pop-up on this site, storm-scope.com, and demoreleadengine.com asks for your
+            name, email, and, if you choose, your company and mobile phone. Demore Technology
+            Solutions LLC keeps one list for all three websites.
+          </p>
+          <ul className="mt-3 list-disc space-y-3 pl-5">
+            <li>
+              We use it to email your code and to send the news and offers you agreed to. We also
+              store which boxes you checked, the wording you saw, the time, and the page.
+            </li>
+            <li>
+              To limit repeat submissions, we keep a scrambled form of your internet address for
+              about a day.
+            </li>
+            <li>
+              Your browser remembers that you closed the pop-up or signed up, so it doesn&apos;t keep
+              appearing.
+            </li>
+            <li>
+              Every email has an unsubscribe link. Reply STOP to stop texts. Email {EMAIL} to stop
+              both or to ask us to delete your details.
+            </li>
+          </ul>
+        </section>
+
         <section>
           <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
             Text messages
@@ -262,7 +291,7 @@ function PrivacyPage() {
           </p>
           <ul className="mt-3 list-disc space-y-3 pl-5">
             <li>
-              The project brief includes an optional checkbox that starts unchecked. It reads:{" "}
+              The project brief and the sign-up pop-up each include an optional checkbox that starts unchecked. It reads:{" "}
               &quot;I agree to receive promotional and marketing text messages from Demore Technology
               Solutions, such as offers and service announcements. Message frequency varies. Message
               and data rates may apply. Reply HELP for help or STOP to opt out at any time. Consent
