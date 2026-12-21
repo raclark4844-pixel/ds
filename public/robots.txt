@@ -6,5 +6,6 @@ Disallow: /login
 Disallow: /admin
 Disallow: /control-center-admin
 Disallow: /lead-inbox
+Disallow: /updates-admin
 
 Sitemap: https://www.demoretechnologysolutions.com/sitemap.xml

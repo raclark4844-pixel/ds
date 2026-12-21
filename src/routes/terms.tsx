@@ -42,7 +42,7 @@ function TermsPage() {
         <h1 className="mt-4 font-display text-5xl font-semibold tracking-tight">
           Terms &amp; Conditions
         </h1>
-        <p className="mt-4 text-sm text-muted">Effective date: November 30, 2026</p>
+        <p className="mt-4 text-sm text-muted">Effective date: December 21, 2026</p>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           These terms cover use of the Demore Technology Solutions LLC website, including the
           project brief, website review, website comparison, lead-generation follow-up form, and Ask
@@ -134,6 +134,49 @@ function TermsPage() {
           </p>
         </section>
 
+        <section id="signup-offer" className="scroll-mt-36">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
+            20% sign-up offer
+          </h2>
+          <p className="mt-4">
+            New customers who sign up for email or text updates through the pop-up on this site,
+            storm-scope.com, or demoreleadengine.com get a 20% code by email. Each customer or
+            business gets one code. It works once, on one of these:
+          </p>
+          <ul className="mt-4 list-disc space-y-3 pl-5">
+            <li>
+              <strong className="text-fg">StormScope:</strong> 20% off the first month of a paid
+              plan. On a yearly plan, 20% comes off one month&apos;s share of the yearly price, not
+              the whole year. Property lookup packs are not included.
+            </li>
+            <li>
+              <strong className="text-fg">Custom services:</strong> 20% off Demore&apos;s own work on
+              a first website, automation, or software project.
+            </li>
+            <li>
+              <strong className="text-fg">Demore Lead Engine:</strong> 20% off Demore&apos;s own
+              setup or management fees on a first quote.
+            </li>
+            <li>
+              The discount does not apply to third-party fees, ad spend, purchased data, messaging
+              or calling charges, or taxes.
+            </li>
+            <li>
+              To use a code, send it to {EMAIL} before you pay or approve a quote. The StormScope
+              checkout page does not accept codes, so contact us first.
+            </li>
+            <li>
+              Except for StormScope&apos;s yearly price, it can&apos;t be combined with another
+              offer. It has no cash value and can&apos;t be transferred.
+            </li>
+            <li>
+              You can stop updates at any time and keep your code. Agreeing to texts is never
+              required; you can choose email only.
+            </li>
+            <li>We may end this offer at any time. Codes already sent will still be honored.</li>
+          </ul>
+        </section>
+
         <section>
           <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
             Text message terms
@@ -141,12 +184,13 @@ function TermsPage() {
           <p className="mt-4">
             These terms apply to text messages sent by Demore Technology Solutions LLC to people who
             opt in. Messages are promotional and marketing texts, such as offers and service
-            announcements about our website, automation, and Demore Lead Engine services.
+            announcements about our website, automation, StormScope, and Demore Lead Engine services.
           </p>
           <ul className="mt-4 list-disc space-y-3 pl-5">
             <li>
               <strong className="text-fg">How to opt in:</strong> the project brief at{" "}
-              <Link to="/contact" className="underline">/contact</Link> has an optional checkbox
+              <Link to="/contact" className="underline">/contact</Link>, and the sign-up pop-up on
+              this site, storm-scope.com, and demoreleadengine.com, each have an optional checkbox
               that starts unchecked. It reads: &quot;I agree to receive promotional and marketing text messages from Demore Technology
               Solutions, such as offers and service announcements. Message frequency varies. Message
               and data rates may apply. Reply HELP for help or STOP to opt out at any time. Consent
