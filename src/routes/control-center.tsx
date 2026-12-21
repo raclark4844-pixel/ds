@@ -2,13 +2,15 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck, Layers, Workflow } from "lucide-react";
 import { pageHead } from "@/lib/seo";
+import { BotLibrary } from "@/components/control/BotLibrary";
+import { Button } from "@/components/ui/button";
 import { capabilities } from "@/lib/control-capabilities";
 export const Route = createFileRoute("/control-center")({
   head: () =>
     pageHead({
       title: "AI Control Center | Demore Technology Solutions",
       description:
-        "Explore multi-site AI coordination, independent review, approval gates, lead workflows, monitoring and cost controls in a guided capability preview.",
+        "See the bots Demore can plan for finding customers, winning jobs, scheduling, invoicing, hiring and websites, with your approval on the decisions that matter.",
       path: "/control-center",
     }),
   component: ControlCenter,
@@ -35,6 +37,36 @@ const scenarios = [
     ],
   },
   {
+    name: "Get an invoice paid",
+    risk: "Medium risk: customer communication",
+    steps: [
+      "List invoices that are due soon or overdue.",
+      "Check for a payment, dispute or promise already on record.",
+      "Draft a polite reminder with the right amount and invoice number.",
+      "Ask the owner to approve it before anything is sent.",
+    ],
+  },
+  {
+    name: "Start a sold job",
+    risk: "Low risk: internal checklist",
+    steps: [
+      "Collect the address, scope, photos and customer contact.",
+      "List permits and association approvals to confirm.",
+      "Check material prices and lead times.",
+      "Show the crew lead what is ready and what is missing.",
+    ],
+  },
+  {
+    name: "Fill an open role",
+    risk: "High risk: decisions about people",
+    steps: [
+      "Draft a job post from the duties and pay you approve.",
+      "Prepare the same interview questions for every applicant.",
+      "Organize applications without ranking or rejecting anyone.",
+      "Leave every hiring decision to a person.",
+    ],
+  },
+  {
     name: "Release a site update",
     risk: "High risk: production changes",
     steps: [
@@ -45,74 +77,82 @@ const scenarios = [
     ],
   },
 ];
+const controls = [
+  {
+    Icon: Layers,
+    title: "Each business kept separate",
+    body: "Every business has its own profile, facts, accounts and permissions.",
+  },
+  {
+    Icon: Workflow,
+    title: "A second check",
+    body: "One specialist does the work. A separate reviewer looks for mistakes before it moves on.",
+  },
+  {
+    Icon: ShieldCheck,
+    title: "You make the big decisions",
+    body: "Customer messages, spending, hiring and live website changes wait for a person to approve.",
+  },
+];
+
 export function ControlCenter() {
   const [selected, setSelected] = useState(0);
-  const [query, setQuery] = useState("");
   const scenario = scenarios[selected];
-  const filtered = capabilities.filter((b) =>
-    (b.name + " " + b.purpose).toLowerCase().includes(query.toLowerCase()),
-  );
   return (
     <main id="main" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <p className="kicker">Demore AI Control Center</p>
       <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold sm:text-6xl">
-        One place to coordinate your websites and AI team.
+        One place to run your websites and your bot team.
       </h1>
-      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-        This is a guided capability preview. The demo does not run bots, send messages, spend
-        credits, or change a website.
-      </p>
       <p className="mt-6 max-w-3xl text-lg text-muted">
-        Connect site knowledge, specialist bots, review, approvals and measurement around your
-        business. Keep useful tools you already have, then add capabilities as each integration is
-        verified.
+        Bots can help with far more than marketing. Plan a team that also covers estimates,
+        scheduling, invoices, support and hiring. Demore can run it for you, or build a dashboard so
+        you can run it yourself.
       </p>
-      <div className="mt-7 flex flex-wrap gap-4">
-        <a href="#preview" className="rounded-lg bg-volt px-5 py-3 font-semibold text-black">
-          Explore the preview
-        </a>
-        <Link to="/contact" className="rounded-lg border border-line px-5 py-3">
-          Plan your system
-        </Link>
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <Button asChild size="lg">
+          <Link to="/contact" search={{ need: "automation" }}>
+            Plan your bot team
+          </Link>
+        </Button>
+        <Button asChild size="lg" variant="outline">
+          <a href="#library">Browse {capabilities.length} bots</a>
+        </Button>
         <Link to="/control-center-admin" className="px-2 py-3 text-volt">
           Administrator workspace →
         </Link>
       </div>
+      <p className="mt-5 max-w-3xl text-sm text-muted">
+        This page is a guided preview. Nothing here runs a bot, sends a message, spends money or
+        changes a website.
+      </p>
       <div className="mt-12 grid gap-5 md:grid-cols-3">
-        {[
-          {
-            Icon: Layers,
-            title: "Multiple sites, clear boundaries",
-            body: "Each business has its own profile, knowledge, provider choices and integration readiness.",
-          },
-          {
-            Icon: Workflow,
-            title: "Specialists with a second opinion",
-            body: "Route work to the right specialist and review the result independently before action.",
-          },
-          {
-            Icon: ShieldCheck,
-            title: "You control the release",
-            body: "Low, medium and high-risk gates separate analysis, customer communication and production changes.",
-          },
-        ].map(({ Icon, title, body }) => (
-          <article key={String(title)} className="rounded-2xl border border-line bg-surface p-6">
-            {typeof Icon !== "string" && <Icon className="size-6 text-volt" />}
-            <h2 className="mt-4 text-xl font-semibold">{String(title)}</h2>
-            <p className="mt-3 text-muted">{String(body)}</p>
+        {controls.map(({ Icon, title, body }) => (
+          <article key={title} className="rounded-2xl border border-line bg-surface p-6">
+            <Icon className="size-6 text-volt" aria-hidden="true" />
+            <h2 className="mt-4 text-xl font-semibold">{title}</h2>
+            <p className="mt-3 text-muted">{body}</p>
           </article>
         ))}
       </div>
+      <section id="library" className="mt-16 scroll-mt-36">
+        <h2 className="font-display text-3xl font-semibold">Choose the help you need</h2>
+        <p className="mb-6 mt-4 max-w-3xl text-muted">
+          These are examples to plan from, not a fixed list. Start with one or two, and ask for a
+          bot you don’t see. Each one needs setup, connected accounts and testing before it is
+          switched on.
+        </p>
+        <BotLibrary bots={capabilities} />
+      </section>
       <section
         id="preview"
-        className="mt-16 scroll-mt-24 rounded-2xl border border-line bg-surface p-5 sm:p-8"
+        className="mt-16 scroll-mt-36 rounded-2xl border border-line bg-surface p-5 sm:p-8"
       >
-        <p className="kicker">Interactive workflow preview · illustrative data</p>
-        <h2 className="mt-3 text-3xl font-semibold">See how a task moves toward action.</h2>
+        <h2 className="font-display text-3xl font-semibold">See how a task gets done</h2>
         <p className="mt-3 text-muted">
-          This demonstration does not run bots, send messages, spend credits or change a website.
+          Pick an example to see each step and where a person decides.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3" aria-label="Example workflows">
+        <div className="mt-6 flex flex-wrap gap-3" role="group" aria-label="Example tasks">
           {scenarios.map((s, i) => (
             <button
               key={s.name}
@@ -133,90 +173,51 @@ export function ControlCenter() {
           <ol className="mt-5 grid gap-4 md:grid-cols-2">
             {scenario.steps.map((s, i) => (
               <li key={s} className="rounded-xl border border-line p-5">
-                <span className="text-sm text-volt">0{i + 1}</span>
+                <span className="text-sm text-volt">Step {i + 1}</span>
                 <p className="mt-2">{s}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
-      <section className="mt-16">
-        <p className="kicker">Capability library</p>
-        <h2 className="mt-3 text-3xl font-semibold">A specialist for each part of the journey.</h2>
-        <p className="mt-4 max-w-3xl text-muted">
-          The framework covers search visibility (SEO), local SEO, generative engine optimization
-          (GEO) so AI systems can understand and potentially cite a business, clear extractable
-          answers (AEO), conversion optimization (CRO), content, reputation, social publishing, CRM,
-          and email or SMS after account setup and team approval. Phone calling is not a working
-          feature, and this preview does not place calls. Compliance review, knowledge sync,
-          analytics, costs, and uptime are also listed. Individual services require configuration
-          and validation before activation. Rankings, citations, and conversion lifts are not
-          guaranteed.
-        </p>
-        <label className="mt-6 block max-w-xl text-sm">
-          Find a capability
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            type="search"
-            className="mt-2 min-h-12 w-full rounded-lg border border-line bg-surface px-4"
-            placeholder="Try CRM, review, content or performance"
-          />
-        </label>
-        <p className="mt-3 text-sm text-muted" role="status">
-          {filtered.length} of {capabilities.length} capabilities
-        </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((b) => (
-            <article key={b.id} className="rounded-xl border border-line p-5">
-              <h3 className="font-semibold">{b.name}</h3>
-              <p className="mt-2 text-sm text-muted">{b.purpose}</p>
-              <p className="mt-3 text-xs text-volt">Deliverable: {b.output}</p>
-            </article>
-          ))}
-        </div>
-      </section>
       <section className="mt-16 grid gap-8 md:grid-cols-2">
         <div>
-          <h2 className="text-2xl font-semibold">Provider choice, with spending boundaries.</h2>
+          <h2 className="text-2xl font-semibold">Keep the tools you like</h2>
           <p className="mt-4 text-muted">
-            The architecture supports OpenAI, xAI Grok, Anthropic Claude and Base44 integrations.
-            Routing, independent review, usage records and budget reservations help make AI activity
-            accountable. Provider subscriptions and API usage are separate costs; budgets are agreed
-            per deployment.
+            We start with the website, calendar, accounting and customer tools you already use, then
+            connect and check one job at a time.
           </p>
         </div>
         <div>
-          <h2 className="text-2xl font-semibold">Build on your existing website.</h2>
+          <h2 className="text-2xl font-semibold">Know the cost first</h2>
           <p className="mt-4 text-muted">
-            Start with an audit and site profile, preserve existing content and working automations,
-            connect approved services, then verify one workflow at a time. Restaurants, pubs, pizza
-            shops, contractors and other businesses can tailor the knowledge and handoffs to their
-            operation.
+            Your written quote covers the setup. AI subscriptions and usage are separate costs, and
+            we agree on a spending limit before any bot is switched on.
           </p>
         </div>
       </section>
       <section className="mt-14 rounded-xl border border-line p-6">
-        <h2 className="text-xl font-semibold">Current rollout</h2>
+        <h2 className="text-xl font-semibold">What works today</h2>
         <p className="mt-3 text-muted">
-          Read-only analysis and independent review have been tested in the owner-operated control
-          center. This website provides a capability preview and an administrator readiness
-          workspace. Hosted bot execution, customer messaging and unattended publishing are not
-          activated by this page. The administrator lead inbox supports manual capture, separate
-          business pipelines, duplicate checks, owner assignment and routing history.
+          Demore uses this workspace for its own website checks and lead inbox. For customers, each
+          bot is planned, connected and tested separately. Phone calling is not a working feature.
+          Search rankings, leads and sales are not guaranteed.
         </p>
-        <div className="mt-5 flex flex-wrap gap-5">
-          <a className="text-volt underline" href="https://www.demoretechnologysolutions.com/">
-            Demore Technology Solutions
-          </a>
-        </div>
       </section>
-      <Link
-        to="/contact"
-        className="mt-10 inline-flex items-center gap-2 rounded-lg bg-volt px-5 py-3 font-semibold text-black"
-      >
-        Discuss your control center <ArrowRight className="size-4" />
-      </Link>
+      <div className="mt-10 flex flex-wrap items-center gap-5">
+        <Button asChild size="lg">
+          <Link to="/contact" search={{ need: "automation" }}>
+            Plan your bot team <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Button>
+        <Link
+          to="/automation"
+          hash="bot-dashboard"
+          className="py-3 text-volt underline underline-offset-4"
+        >
+          See a sample dashboard
+        </Link>
+      </div>
     </main>
   );
 }
