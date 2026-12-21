@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BotDashboardSection } from "@/components/bot-dashboard";
+import { BotGalaxy } from "@/components/bot-galaxy";
 import { CtaBand } from "@/components/cta-band";
 import { FaqList } from "@/components/faq-list";
 import { IndustryLinks } from "@/components/industry-links";
@@ -91,10 +92,7 @@ function AutomationPage() {
         }
         primary={{ to: "/contact", label: "Start a project brief", search: { need: "automation" } }}
         secondary={{ to: "/platform", label: "See the complete platform" }}
-        media={{
-          src: "/media/automation-pulse.jpg",
-          alt: "Pulsing geometric bars on a near-black field, used as the visual for auto-posting systems.",
-        }}
+        visual={<BotGalaxy />}
       />
 
       <GeoQuote>{automationGeoQuote}</GeoQuote>
