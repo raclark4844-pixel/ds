@@ -32,14 +32,12 @@ export const SITE_URL = `https://${DOMAIN}`;
 export const THEME_COLOR = "#050505";
 
 export const primaryNav = [
-  { to: "/", label: "Home" },
-  { to: "/platform", label: "Connected system" },
+  { to: "/stormscope", label: "StormScope" },
+  { to: "/lead-generation", label: "Lead Engine" },
+  { to: "/about", label: "Our companies" },
   { to: "/websites", label: "Websites" },
   { to: "/growth", label: "Growth" },
-  { to: "/lead-generation", label: "Lead Engine" },
-  { to: "/stormscope", label: "StormScope" },
   { to: "/automation", label: "Automation" },
-  { to: "/compare", label: "Compare options" },
 ] as const;
 
 export const laterNav = [

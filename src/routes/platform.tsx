@@ -8,7 +8,6 @@ import { PlatformComparison } from "@/components/platform-comparison";
 import {
   CoordinatedBotsSection,
   FamilyTreeAiSection,
-  IRadarSection,
   ProductFamilySection,
 } from "@/components/product-showcase";
 import { RelatedOffers } from "@/components/related-offers";
@@ -128,10 +127,9 @@ function PlatformPage() {
       <ProductFamilySection
         kicker="Demore products"
         title="The connected platform sits beside the products Demore builds and operates."
-        lede="Lead Engine, StormScope, and the AI Control Center remain the live and preview products. Family Tree AI is new. iRadar is in development. Scheduled AI bot teams keep research and records current with privacy controls and human approval."
+        lede="StormScope and Demore Lead Engine are the main products. The AI Control Center is a preview, and Family Tree AI is new. Scheduled AI bot teams keep research and records current with privacy controls and human approval."
       />
       <FamilyTreeAiSection />
-      <IRadarSection />
       <CoordinatedBotsSection />
 
       <Section

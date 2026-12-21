@@ -8,7 +8,9 @@ import {
   Globe,
   Home,
   ListOrdered,
+  Network,
   Scale,
+  ShieldCheck,
   Sparkles,
   TrendingUp,
   type LucideIcon,
@@ -29,4 +31,6 @@ export const navIcons: Record<AppPath, LucideIcon> = {
   "/work": Briefcase,
   "/process": ListOrdered,
   "/compare": Scale,
+  "/about": Network,
+  "/security": ShieldCheck,
 };

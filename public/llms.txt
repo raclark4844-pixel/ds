@@ -1,8 +1,16 @@
 # Demore Technology Solutions
 
-Demore Technology Solutions primarily builds custom AI-assisted digital marketing and lead-generation platforms for businesses nationwide. Each platform connects the website or ecommerce experience, visibility, content, campaigns, lead capture, analytics, follow-up, and automation around one business strategy. Every component is also available as an à la carte product or service.
+Demore Technology Solutions is the technology company behind StormScope and Demore Lead Engine. It also takes a limited number of custom website, automation, and connected-system projects for businesses nationwide.
 
-Core offerings:
+Products:
+- StormScope (https://www.storm-scope.com/): storm intelligence, job sites, and crew weather alerts for roofing and exterior contractors. Anyone can look up reported hail and wind near a U.S. address at https://www.storm-scope.com/hail-history-by-address with no account. There is a Free plan and paid plans at https://www.storm-scope.com/pricing.
+- Demore Lead Engine (https://www.demoreleadengine.com/): managed lead generation for exterior and home-service contractors, open by request. Self-service accounts are not open to new customers. Check coverage at https://www.demoreleadengine.com/coverage.
+
+Storm information is a weather intelligence estimate. It is not a structural or engineering inspection and does not prove damage.
+
+The parent relationship is explained at https://www.demoretechnologysolutions.com/about.
+
+Custom services (secondary, by consultation):
 - Custom websites and ecommerce
 - Custom AI-assisted digital marketing and lead-generation platforms
 - Lead-generation systems and landing pages
@@ -23,7 +31,7 @@ CRO improves the path from qualified visit to useful action.
 Technical performance and UX support all of these by making pages fast, stable, accessible, mobile-friendly, and easy to use.
 
 ## AI-assisted marketing platform
-This is Demore Technology Solutions' flagship offer. The platform can combine website and landing-page strategy, ecommerce, SEO, geographic and generative optimization, AEO, CRO, technical UX, content workflows, social distribution, paid and organic campaign destinations, lead qualification, analytics, conversion tracking, CRM handoffs, follow-up, reputation workflows, and custom automation. AI can assist with research, drafting, repurposing, analysis, optimization, and repetitive tasks while people retain control of business strategy, approvals, accuracy, brand, and final decisions.
+This is a custom service. The platform can combine website and landing-page strategy, ecommerce, SEO, geographic and generative optimization, AEO, CRO, technical UX, content workflows, social distribution, paid and organic campaign destinations, lead qualification, analytics, conversion tracking, CRM handoffs, follow-up, reputation workflows, and custom automation. AI can assist with research, drafting, repurposing, analysis, optimization, and repetitive tasks while people retain control of business strategy, approvals, accuracy, brand, and final decisions.
 
 Unlike a standalone website or disconnected collection of marketing tools, the platform is designed around one customer journey and one measurement plan. Existing tools can be incorporated when useful. Individual websites, ecommerce, optimization, lead-generation, analytics, content, and automation services remain available à la carte.
 
@@ -52,12 +60,10 @@ Bot recommendations may include a comparison assistant, lead qualification, appr
 
 The Demore Report ID is the only identifier for one comparison interaction. The chatbot, comparison form, PDF, customer and internal emails, admin queue, CRM payload and follow-up must retain the exact same reportId. If another system requires fields named customerId, leadId or comparisonId, set every one of those fields equal to reportId. Never create, shorten or replace the ID. The browser emits a `demore:comparison-ready` event and stores the report ID for the on-site assistant after a comparison succeeds.
 
-## Technology companies
-- Demore Lead Engine: https://www.demoreleadengine.com/ — contractor property sourcing, campaigns, messaging, scheduling, deals, and managed or in-house lead services.
-- StormScope: https://www.storm-scope.com/ — weather intelligence, hail history, job sites, canvassing, and crew planning.
-
 ## Public pages
 - /
+- /about
+- /security
 - /platform
 - /lead-generation
 - /stormscope
@@ -81,17 +87,11 @@ Email: ryan@demoretechnologysolutions.com
 Phone: 440-920-6133
 Site: https://www.demoretechnologysolutions.com
 
-## Product family
-Demore Technology Solutions is the parent company. Live products include Demore Lead Engine (https://www.demoreleadengine.com/ and /lead-generation) and StormScope (https://www.storm-scope.com/ and /stormscope). The AI Control Center at /control-center is a guided capability preview.
+## Other work
+The AI Control Center at /control-center is a guided capability preview. Family Tree AI is a private, interactive family tree web app open by request at /contact; living family members stay private and it has no public website yet. Demore also builds scheduled AI bot teams with privacy controls and human approval.
 
-Family Tree AI, powered by Demore Solutions, is a new interactive family tree web app. It includes five display views, Google and Apple Sign-In, private isolated accounts, revocable family share links, GEDCOM/JSON/CSV and photo chart uploads, one-click earlier-generation adds, a Chief of Staff review chat, and a Learning AI Tree Assistant. Twice-weekly AI bot sweeps research confirmed deceased lines, update the tree with verified citations, and notify users when new verified records are found. Living family members stay strictly private. There is no public production domain yet; request access at /contact.
-
-iRadar is in progress / in development. It is property and storm intelligence combining county parcel data, permit coverage, NOAA storm history, roof-age confidence, and A–D property grading, built to connect with StormScope and Demore contractor workflows. Request a development update at /contact.
-
-Demore builds and operates scheduled AI bot teams that continuously research, monitor, and update information across websites, records, and customer workflows, with privacy controls and human approval gates.
-
-## Lead generation workspace
-/lead-generation explains the Demore Technology Solutions workspace for customer records, campaign planning, lead review, conversations, qualified handoffs, and costs. Sign in at https://demore-lead-engine.vercel.app/login. Provider and communication services require configuration.
+## Custom project scope
+Projects are quoted in writing. The published minimum is $400. Launch, Growth, and Connected describe the scope of a project, not a fixed price. Unless the written quote lists them, projects do not include third-party fees, ad spend, purchased data, messaging charges, work after launch, copywriting, photography, moving old content, or legal, tax, accessibility, and compliance sign-off.
 
 ## Dedicated hospitality categories
 - /industries/restaurants: menus, reservations, catering and group inquiries.
@@ -101,5 +101,5 @@ Demore builds and operates scheduled AI bot teams that continuously research, mo
 ## Demore Lead Engine preview and campaign access
 Public detailed guide: https://www.demoretechnologysolutions.com/lead-generation
 Interactive preview: https://www.demoretechnologysolutions.com/lead-generation#preview
-The preview is for viewing purposes only and uses fictional restaurant, pub, and pizza-shop examples. Visitors cannot create or save draft campaigns. A follow-up form sends contact details and goals to ryan@demoretechnologysolutions.com. It shows all, current and past campaigns for viewing purposes only. The examples create no campaigns and send no outreach. The separate follow-up form emails the visitor’s details to Ryan.
-Signed-in users can choose Lead Engine, New campaign, or All campaigns — current & past from shared navigation. All campaigns displays current, past and draft campaigns across customers with a customer filter. Website sign-in matches an existing active workspace account and preserves its permissions. Customer campaign records are private and must not be represented as public examples.
+The preview is for viewing purposes only and uses fictional contractor examples. Visitors cannot create or save draft campaigns. A follow-up form sends contact details and goals to ryan@demoretechnologysolutions.com. It shows all, current and past campaigns for viewing purposes only. The examples create no campaigns and send no outreach. The separate follow-up form emails the visitor’s details to Ryan.
+Existing Lead Engine users sign in at https://www.demoreleadengine.com/app. Customer campaign records are private and must not be represented as public examples.

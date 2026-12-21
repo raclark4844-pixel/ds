@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/json-ld";
 import {
   CoordinatedBotsSection,
   FamilyTreeAiSection,
-  IRadarSection,
   ProductFamilySection,
 } from "@/components/product-showcase";
 import { LaterPages, RelatedOffers } from "@/components/related-offers";
@@ -65,7 +64,6 @@ function WorkPage() {
         lede="These are Demore products and in-progress systems. They are not case studies, testimonials, or promised outcomes. Client results will be published only when there is real, permissioned work to document."
       />
       <FamilyTreeAiSection />
-      <IRadarSection />
       <CoordinatedBotsSection />
       <Section kicker="Industries" title="Explore the work strategy by industry.">
         <IndustryLinks />

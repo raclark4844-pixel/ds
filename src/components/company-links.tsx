@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { leadLink, stormLink } from "@/lib/product-links";
 
 const companies = [
   {
@@ -7,11 +8,15 @@ const companies = [
     role: "Parent company",
   },
   {
+    name: "StormScope",
+    href: stormLink("/", "company_bar"),
+    role: "Storm intelligence",
+  },
+  {
     name: "Demore Lead Engine",
-    href: "https://www.demoreleadengine.com/",
+    href: leadLink("/", "company_bar"),
     role: "Lead generation",
   },
-  { name: "StormScope", href: "https://www.storm-scope.com/", role: "Weather intelligence" },
 ] as const;
 
 export function CompanyLinks() {
