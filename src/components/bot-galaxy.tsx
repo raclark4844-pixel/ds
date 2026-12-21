@@ -1,5 +1,6 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { startGalaxy, type SceneState } from "@/components/bot-galaxy-scene";
 import { cn } from "@/lib/utils";
 
 type Bot = { name: string; job: string; status: string; waiting?: boolean };
@@ -8,7 +9,7 @@ type Bot = { name: string; job: string; status: string; waiting?: boolean };
 const teams: { name: string; color: string; bots: Bot[] }[] = [
   {
     name: "Website",
-    color: "#00ff9c",
+    color: "#b48cff",
     bots: [
       {
         name: "Page editor",
@@ -30,7 +31,7 @@ const teams: { name: string; color: string; bots: Bot[] }[] = [
   },
   {
     name: "Customers",
-    color: "#6ab7ff",
+    color: "#5aa9ff",
     bots: [
       { name: "Question helper", job: "Sorts website questions", status: "Sorting new questions" },
       {
@@ -53,7 +54,7 @@ const teams: { name: string; color: string; bots: Bot[] }[] = [
   },
   {
     name: "Social",
-    color: "#ff8fc4",
+    color: "#ff5fae",
     bots: [
       {
         name: "Post writer",
@@ -68,7 +69,7 @@ const teams: { name: string; color: string; bots: Bot[] }[] = [
   },
   {
     name: "Leads",
-    color: "#ff8a3d",
+    color: "#ff9a3d",
     bots: [
       {
         name: "Lead sorter",
@@ -95,7 +96,7 @@ const teams: { name: string; color: string; bots: Bot[] }[] = [
   },
   {
     name: "Office",
-    color: "#b9a2ff",
+    color: "#ef8bff",
     bots: [
       {
         name: "Report writer",
@@ -111,184 +112,128 @@ const teams: { name: string; color: string; bots: Bot[] }[] = [
       { name: "Meeting helper", job: "Turns notes into next steps", status: "No new notes" },
     ],
   },
+  {
+    name: "Research",
+    color: "#35e0c2",
+    bots: [
+      { name: "Market watcher", job: "Follows news in your trade", status: "Two articles saved" },
+      {
+        name: "Price watcher",
+        job: "Tracks supplier prices",
+        status: "Comparing this month’s prices",
+      },
+      {
+        name: "Idea collector",
+        job: "Gathers topics customers ask about",
+        status: "Four new topics listed",
+      },
+      {
+        name: "Area researcher",
+        job: "Looks up facts about your service area",
+        status: "Reading town updates",
+      },
+    ],
+  },
 ];
 
-const bots = teams.flatMap((team, t) => team.bots.map((bot, b) => ({ ...bot, team, t, b })));
+const bots = teams.flatMap((team, t) => team.bots.map((bot, slot) => ({ ...bot, team, t, slot })));
 const waitingCount = bots.filter((bot) => bot.waiting).length;
-const stars = Array.from({ length: 60 }, (_, i) => ({
-  x: (i * 61.8) % 100,
-  y: (i * 38.2 + (i % 7) * 9) % 100,
-  size: i % 9 === 0 ? 3 : i % 3 === 0 ? 2 : 1,
-}));
-
-type Point = { x: number; y: number };
-const TURN = Math.PI * 2;
-
-/** Positions are percentages of the box, so the same math fits a phone and a desktop. */
-function teamPoint(t: number, spin: number, tilt: Point): Point {
-  const angle = (t / teams.length) * TURN - Math.PI / 2 + spin;
-  return { x: 50 + Math.cos(angle) * 32 + tilt.x * 2, y: 50 + Math.sin(angle) * 33 + tilt.y * 2 };
-}
-function botPoint(t: number, b: number, spin: number, tilt: Point): Point {
-  const hub = teamPoint(t, spin, tilt);
-  const angle = (b / 4) * TURN + Math.PI / 4 + t * 0.5 - spin * 2;
-  return { x: hub.x + Math.cos(angle) * 10 + tilt.x, y: hub.y + Math.sin(angle) * 12 + tilt.y };
-}
-const at = (p: Point) => ({ left: `${p.x.toFixed(2)}%`, top: `${p.y.toFixed(2)}%` });
-const still = { x: 0, y: 0 };
 
 export function BotGalaxy() {
-  const box = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<SceneState>({ playing: true, held: false, selected: -1, team: -1 });
   const [selected, setSelected] = useState(-1);
+  const [team, setTeam] = useState(-1);
   const [playing, setPlaying] = useState(true);
-  const held = useRef(false);
-  const spin = useRef(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
-  }, []);
+    Object.assign(scene.current, { selected, team, playing });
+  }, [selected, team, playing]);
 
   useEffect(() => {
-    const root = box.current;
-    if (!root || !playing) return;
-    const hubs = root.querySelectorAll<HTMLElement>("[data-hub]");
-    const nodes = root.querySelectorAll<HTMLElement>("[data-bot]");
-    const spokes = root.querySelectorAll<SVGLineElement>("[data-spoke]");
-    const links = root.querySelectorAll<SVGLineElement>("[data-link]");
-    const sky = root.querySelector<HTMLElement>("[data-sky]");
-    const target = { x: 0, y: 0 };
-    const tilt = { x: 0, y: 0 };
-    let frame = 0;
-    let last = 0;
-
-    const place = (el: HTMLElement, p: Point) => Object.assign(el.style, at(p));
-    const line = (el: SVGLineElement, from: Point, to: Point) => {
-      el.setAttribute("x1", from.x.toFixed(2));
-      el.setAttribute("y1", from.y.toFixed(2));
-      el.setAttribute("x2", to.x.toFixed(2));
-      el.setAttribute("y2", to.y.toFixed(2));
-    };
-    const draw = (now: number) => {
-      const seconds = last ? Math.min((now - last) / 1000, 0.1) : 0;
-      last = now;
-      if (!held.current) {
-        spin.current += seconds * 0.05;
-        tilt.x += (target.x - tilt.x) * 0.05;
-        tilt.y += (target.y - tilt.y) * 0.05;
-        const hubPoints = teams.map((_, t) => teamPoint(t, spin.current, tilt));
-        hubPoints.forEach((p, t) => {
-          place(hubs[t], p);
-          line(spokes[t], { x: 50, y: 50 }, p);
-        });
-        bots.forEach((bot, i) => {
-          const p = botPoint(bot.t, bot.b, spin.current, tilt);
-          place(nodes[i], p);
-          line(links[i], hubPoints[bot.t], p);
-        });
-        if (sky) sky.style.transform = `translate(${tilt.x * -6}px, ${tilt.y * -6}px)`;
-      }
-      frame = requestAnimationFrame(draw);
-    };
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const rect = root.getBoundingClientRect();
-      target.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      target.y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-    };
-    const leave = () => Object.assign(target, still);
-    const seen = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      last = 0;
-      if (entry.isIntersecting) frame = requestAnimationFrame(draw);
+    if (!root.current || !canvas.current) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) setPlaying(false);
+    return startGalaxy({
+      root: root.current,
+      canvas: canvas.current,
+      nodes: Array.from(root.current.querySelectorAll<HTMLElement>("[data-bot]")),
+      colors: teams.map((item) => item.color),
+      bots: bots.map((item) => ({ team: item.t, slot: item.slot, waiting: Boolean(item.waiting) })),
+      state: scene.current,
+      still,
     });
-    seen.observe(root);
-    root.addEventListener("pointermove", move);
-    root.addEventListener("pointerleave", leave);
-    return () => {
-      cancelAnimationFrame(frame);
-      seen.disconnect();
-      root.removeEventListener("pointermove", move);
-      root.removeEventListener("pointerleave", leave);
-    };
-  }, [playing]);
+  }, []);
 
   const bot = selected >= 0 ? bots[selected] : null;
   const hold = (on: boolean) => () => {
-    held.current = on;
+    scene.current.held = on;
+  };
+  const showTeam = (next: number) => {
+    setTeam(next === team ? -1 : next);
+    setSelected(-1);
   };
 
   return (
-    <figure className="relative mt-12 overflow-hidden rounded-xl border border-line bg-bg">
+    <figure className="relative mt-12 overflow-hidden rounded-2xl border border-[#6d4bb8]/60 bg-[#05040d] shadow-[0_0_80px_rgb(124_72_220/0.28)]">
+      <div className="flex items-start justify-between gap-3 border-b border-[#6d4bb8]/40 p-3 sm:p-4">
+        <div>
+          <p className="font-display text-lg font-semibold">
+            <span className="bg-gradient-to-r from-[#ff7ab8] via-[#b48cff] to-[#5aa9ff] bg-clip-text text-transparent">
+              Bot galaxy
+            </span>
+            <span className="ml-3 font-sans text-sm font-normal text-muted">
+              {bots.length} sample bots
+            </span>
+          </p>
+          <div role="group" aria-label="Light up one team" className="mt-2 flex flex-wrap gap-1.5">
+            {teams.map((item, t) => (
+              <button
+                key={item.name}
+                type="button"
+                aria-pressed={team === t}
+                onClick={() => showTeam(t)}
+                className={cn(
+                  "inline-flex min-h-9 items-center gap-2 rounded-lg border px-2.5 text-sm transition-colors",
+                  team === t ? "bg-fg/15 text-fg" : "bg-bg/60 text-fg/85 hover:bg-fg/10",
+                )}
+                style={{ borderColor: team === t ? item.color : `${item.color}55` }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-2 rounded-full"
+                  style={{ background: item.color, boxShadow: `0 0 8px ${item.color}` }}
+                />
+                {item.name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setPlaying((on) => !on)}
+          aria-label={playing ? "Pause the movement" : "Start the movement"}
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#e0489a] to-[#6b4dff] text-white"
+        >
+          {playing ? (
+            <Pause className="size-4" aria-hidden="true" />
+          ) : (
+            <Play className="size-4" aria-hidden="true" />
+          )}
+        </button>
+      </div>
       <div
-        ref={box}
+        ref={root}
         role="group"
         aria-label="Interactive map of sample bots"
-        className="relative h-[460px] overflow-hidden sm:h-[600px]"
+        className="relative h-[440px] cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing sm:h-[640px]"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 50%, rgb(66 40 120 / 0.45), rgb(12 14 34 / 0.5) 45%, transparent 75%)",
+            "radial-gradient(ellipse at 28% 72%, rgb(190 40 120 / 0.28), transparent 55%), radial-gradient(ellipse at 75% 25%, rgb(40 80 210 / 0.28), transparent 55%), radial-gradient(ellipse at 50% 50%, rgb(92 48 170 / 0.4), transparent 65%)",
         }}
       >
-        <div data-sky aria-hidden="true" className="absolute -inset-3">
-          {stars.map((star, i) => (
-            <span
-              key={i}
-              className="absolute rounded-full bg-fg/50"
-              style={{ ...at(star), width: star.size, height: star.size }}
-            />
-          ))}
-        </div>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="absolute inset-0 size-full"
-        >
-          {teams.map((team, t) => {
-            const p = teamPoint(t, 0, still);
-            return (
-              <line
-                key={team.name}
-                data-spoke
-                x1="50"
-                y1="50"
-                x2={p.x.toFixed(2)}
-                y2={p.y.toFixed(2)}
-                stroke={team.color}
-                strokeOpacity="0.55"
-                strokeWidth="1.5"
-                vectorEffect="non-scaling-stroke"
-              />
-            );
-          })}
-          {bots.map((item) => {
-            const from = teamPoint(item.t, 0, still);
-            const to = botPoint(item.t, item.b, 0, still);
-            return (
-              <line
-                key={item.name}
-                data-link
-                x1={from.x.toFixed(2)}
-                y1={from.y.toFixed(2)}
-                x2={to.x.toFixed(2)}
-                y2={to.y.toFixed(2)}
-                stroke={item.team.color}
-                strokeOpacity="0.35"
-                vectorEffect="non-scaling-stroke"
-              />
-            );
-          })}
-        </svg>
-        {teams.map((team, t) => (
-          <p
-            key={team.name}
-            data-hub
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded bg-bg/80 px-1.5 text-sm font-semibold"
-            style={{ ...at(teamPoint(t, 0, still)), color: team.color }}
-          >
-            {team.name}
-          </p>
-        ))}
+        <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full" />
         {bots.map((item, i) => (
           <button
             key={item.name}
@@ -298,29 +243,25 @@ export function BotGalaxy() {
             aria-label={`${item.name}, ${item.team.name} team${item.waiting ? ", waiting on you" : ""}`}
             onClick={() => setSelected(i)}
             onPointerEnter={(event) => {
-              if (event.pointerType !== "mouse") return;
-              held.current = true;
+              if (event.pointerType !== "mouse" || event.buttons) return;
+              scene.current.held = true;
               setSelected(i);
             }}
             onPointerLeave={hold(false)}
             onFocus={hold(true)}
             onBlur={hold(false)}
-            className="absolute grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
-            style={at(botPoint(item.t, item.b, 0, still))}
+            className="absolute left-0 top-0 size-10 rounded-full"
           >
             <span
+              data-label
               className={cn(
-                "rounded-full transition-[width,height]",
-                selected === i ? "size-5" : "size-3",
-                item.waiting && "outline-2 outline-offset-3 outline-sun",
+                "absolute left-0 top-0 whitespace-nowrap rounded-md border bg-black/80 px-2 py-0.5 text-xs font-semibold opacity-0 transition-opacity duration-200 sm:text-[13px]",
+                selected === i ? "text-white" : "text-fg/90",
               )}
-              style={{ background: item.team.color, boxShadow: `0 0 14px ${item.team.color}` }}
-            />
-            <span
-              className={cn(
-                "pointer-events-none absolute top-8 hidden whitespace-nowrap text-xs sm:block",
-                selected === i ? "text-fg" : "text-fg/75",
-              )}
+              style={{
+                borderColor: selected === i ? item.team.color : `${item.team.color}80`,
+                boxShadow: selected === i ? `0 0 18px ${item.team.color}` : undefined,
+              }}
             >
               {item.name}
             </span>
@@ -329,25 +270,16 @@ export function BotGalaxy() {
         <button
           type="button"
           aria-pressed={selected === -1}
-          onClick={() => setSelected(-1)}
-          className="absolute left-1/2 top-1/2 grid min-h-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-fg/60 bg-bg px-4 font-display text-sm font-semibold shadow-[0_0_40px_rgb(185_162_255/0.6)] sm:text-base"
+          onClick={() => {
+            setSelected(-1);
+            setTeam(-1);
+          }}
+          className="absolute left-1/2 top-1/2 z-[2] min-h-11 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border-2 border-white/80 bg-black/80 px-4 text-base font-bold text-white shadow-[0_0_44px_rgb(200_170_255/0.8)]"
         >
           Lead bot
         </button>
-        <button
-          type="button"
-          onClick={() => setPlaying((on) => !on)}
-          aria-label={playing ? "Pause the movement" : "Start the movement"}
-          className="absolute right-2 top-2 grid size-11 place-items-center rounded-full border border-line bg-bg/80"
-        >
-          {playing ? (
-            <Pause className="size-4" aria-hidden="true" />
-          ) : (
-            <Play className="size-4" aria-hidden="true" />
-          )}
-        </button>
       </div>
-      <figcaption className="grid gap-4 border-t border-line bg-surface p-4 sm:grid-cols-[1fr_auto] sm:items-center sm:p-5">
+      <figcaption className="grid gap-4 border-t border-[#6d4bb8]/40 bg-surface p-4 sm:grid-cols-[1fr_auto] sm:items-center sm:p-5">
         <div aria-live="polite" className="min-h-[5.5rem] sm:min-h-[3.25rem]">
           <p className="font-display text-lg font-semibold">
             {bot ? bot.name : "Lead bot"}
@@ -361,8 +293,8 @@ export function BotGalaxy() {
               : `Collects what needs your decision. ${waitingCount} are waiting on you, circled in yellow.`}
           </p>
         </div>
-        <p className="text-sm text-muted sm:max-w-[16rem] sm:text-right">
-          Sample bots for a made-up business. Choose one to see its job.
+        <p className="text-sm text-muted sm:max-w-[17rem] sm:text-right">
+          Sample bots for a made-up business. Drag to spin, or choose a bot to see its job.
         </p>
       </figcaption>
     </figure>
