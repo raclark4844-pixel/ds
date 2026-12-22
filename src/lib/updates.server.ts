@@ -1,5 +1,5 @@
 import { INTERNAL_TO, mailConfig } from "./report-mail-copy";
-import type { Mail, Sender } from "./updates";
+import { usPhone, type Mail, type Sender, type Signup } from "./updates";
 
 async function email(mail: Mail) {
   const cfg = mailConfig();
@@ -39,8 +39,8 @@ async function email(mail: Mail) {
 /** Sends through Telnyx once TELNYX_API_KEY and UPDATES_TEXT_FROM (the registered number) are saved in Vercel. */
 function texting(): Sender["text"] {
   const key = process.env.TELNYX_API_KEY?.trim();
-  const from = process.env.UPDATES_TEXT_FROM?.trim();
-  if (!key || !from || !/^\+1\d{10}$/.test(from)) return null;
+  const from = usPhone(process.env.UPDATES_TEXT_FROM ?? "");
+  if (!key || !from) return null;
   return async (to, text) => {
     try {
       const res = await fetch("https://api.telnyx.com/v2/messages", {
@@ -66,11 +66,33 @@ function texting(): Sender["text"] {
 
 export const sender = (): Sender => ({ email, text: texting() });
 
-/** Tells the owner someone signed up. Contact details stay on the private page. */
-export const notifyOwner = (site: string) =>
-  email({
+const SITE_NAMES = {
+  demore: "Demore Technology Solutions (demoretechnologysolutions.com)",
+  stormscope: "StormScope (storm-scope.com)",
+  "lead-engine": "Demore Lead Engine (demoreleadengine.com)",
+};
+
+/** Emails the owner about every sign-up, from any of the three websites. */
+export function notifyOwner(site: keyof typeof SITE_NAMES, signup: Signup, isNew: boolean) {
+  const name = SITE_NAMES[site].split(" (")[0];
+  const test = signup.email.endsWith("@resend.dev") ? "TEST: " : "";
+  return email({
     to: INTERNAL_TO[0],
-    subject: "New sign-up for updates",
-    text: `Someone signed up for updates and the 20% offer on the ${site} website.\n\nSee who: https://www.demoretechnologysolutions.com/updates-admin`,
+    subject: `${test}${isNew ? "New sign-up" : "Signed up again"} from ${name}`,
+    text: [
+      isNew
+        ? "Someone new signed up for updates and the 20% offer."
+        : "Someone who is already on your list signed up again. They keep the same code.",
+      "",
+      `Website: ${SITE_NAMES[site]}`,
+      `Name: ${signup.name}`,
+      `Company: ${signup.company || "Not given"}`,
+      `Email: ${signup.email}`,
+      `Mobile: ${signup.phone || "Not given"}`,
+      `Agreed to: ${[signup.emailOk && "email", signup.smsOk && "texts"].filter(Boolean).join(" and ")}`,
+      "",
+      "See everyone: https://www.demoretechnologysolutions.com/updates-admin",
+    ].join("\n"),
     key: `signup-notice/${crypto.randomUUID()}`,
   });
+}

@@ -82,6 +82,8 @@ export function codeEmail(row: { name: string; code: string }) {
     "",
     `Your 20% code is ${row.code}`,
     "",
+    "You're signed up for updates from Demore Technology Solutions, StormScope and Demore Lead Engine. There's no need to sign up again on our other websites.",
+    "",
     "Use it once, on one of these:",
     "- Your first month of a paid StormScope plan. On a yearly plan, the 20% comes off one month's share of the price.",
     "- Demore's own work on your first custom website, automation or software project.",
@@ -119,7 +121,7 @@ export async function signUp(
   from: { site: (typeof SITES)[number]; sender: string },
   send: Sender,
 ) {
-  if (input.website) return { ok: true }; // A filled-in hidden box is a program: answer as if it worked.
+  if (input.website) return { ok: true, isNew: false }; // A filled-in hidden box is a program: answer as if it worked.
   await sql.query("delete from dts_signup_attempts where at < now() - interval '1 day'");
   const [seen] = await sql.query<{ mine: number; total: number }>(
     "select (count(*) filter (where sender=$1 and at > now() - interval '10 minutes'))::int as mine, count(*)::int as total from dts_signup_attempts",
@@ -132,6 +134,7 @@ export async function signUp(
   const phone = input.phone ? usPhone(input.phone) : null;
   const source = `${from.site}${input.page.startsWith("/") ? input.page : ""}`;
   // Text permission belongs to one number, so a saved number that has it is only replaced by a number that has it too.
+  const id = randomUUID();
   const [row] = await sql.query<Row>(
     `with saved as (
       insert into dts_subscribers as s(id,email,name,company,phone,email_ok,sms_ok,code,source_site,unsubscribe_token)
@@ -151,7 +154,7 @@ export async function signUp(
     select id,name,email,phone,code,unsubscribe_token,
       (code_sent_at is null or code_sent_at < now() - interval '10 minutes') as send_code from saved`,
     [
-      randomUUID(),
+      id,
       input.email,
       input.name,
       input.company,
@@ -166,7 +169,8 @@ export async function signUp(
       source,
     ],
   );
-  if (!row.send_code) return { ok: true };
+  const isNew = row.id === id;
+  if (!row.send_code) return { ok: true, isNew };
   const mailed = await send.email({
     to: row.email,
     subject: "Your 20% code from Demore Technology Solutions",
@@ -184,7 +188,7 @@ export async function signUp(
     if ((await send.text(phone, WELCOME_TEXT)) === "stopped")
       await stopTexts(sql, phone, "carrier");
   }
-  return { ok: true };
+  return { ok: true, isNew };
 }
 
 export async function stopTexts(sql: DB, phone: string, source: string) {
