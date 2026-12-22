@@ -28,8 +28,13 @@ export default async function handler({ req }: { req: Request }) {
     const ip =
       req.headers.get("x-real-ip") ||
       (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
-    await signUp(await getSql(), parsed.data, { site, sender: senderKey(ip) }, sender());
-    if (!parsed.data.website && !parsed.data.email.endsWith("@resend.dev")) await notifyOwner(site);
+    const { isNew } = await signUp(
+      await getSql(),
+      parsed.data,
+      { site, sender: senderKey(ip) },
+      sender(),
+    );
+    if (!parsed.data.website) await notifyOwner(site, parsed.data, isNew);
     return Response.json({ ok: true }, { headers });
   } catch (error) {
     if (error instanceof UpdatesError) return fail(error.status, error.message);

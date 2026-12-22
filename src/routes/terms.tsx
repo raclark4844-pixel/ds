@@ -78,9 +78,7 @@ function TermsPage() {
             citations, traffic, lead volume, engagement, or conversion lifts. The same statement is
             in the contact-page questions in the site copy.
           </p>
-          <p className="mt-4">
-            The minimum project budget is $400.00.
-          </p>
+          <p className="mt-4">The minimum project budget is $400.00.</p>
           <p className="mt-4">
             A copy of the brief can remain in the browser until the visitor clears site data. What
             the form collects, and where it is sent, is described in the{" "}
@@ -99,9 +97,9 @@ function TermsPage() {
             Website review and comparison
           </h2>
           <p className="mt-4">
-            The visitor supplies a public website address and the contact details the form
-            requires. The server fetches public pages and public files for that address. The
-            comparison form says not to enter passwords, API keys, or login links.
+            The visitor supplies a public website address and the contact details the form requires.
+            The server fetches public pages and public files for that address. The comparison form
+            says not to enter passwords, API keys, or login links.
           </p>
           <p className="mt-4">
             A review, score, or PDF is a reading of public pages and, for a comparison, of the
@@ -112,14 +110,12 @@ function TermsPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
-            Ask Demore
-          </h2>
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">Ask Demore</h2>
           <p className="mt-4">
-            Ask Demore gives general information, not legal, financial, or other professional advice,
-            and its answers can be wrong. It answers from the xAI API when a key is configured, and
-            from fallback text on the site when it is not. Some answers use a web search or a public
-            page the visitor named.
+            Ask Demore gives general information, not legal, financial, or other professional
+            advice, and its answers can be wrong. It answers from the xAI API when a key is
+            configured, and from fallback text on the site when it is not. Some answers use a web
+            search or a public page the visitor named.
           </p>
         </section>
 
@@ -129,8 +125,8 @@ function TermsPage() {
           </h2>
           <p className="mt-4">
             The follow-up form on /lead-generation emails the visitor&apos;s name, company, email,
-            phone, optional website, and goals to {EMAIL}. The page copy says this does not create
-            a campaign or a draft and does not hire Demore Technology Solutions LLC.
+            phone, optional website, and goals to {EMAIL}. The page copy says this does not create a
+            campaign or a draft and does not hire Demore Technology Solutions LLC.
           </p>
         </section>
 
@@ -140,8 +136,9 @@ function TermsPage() {
           </h2>
           <p className="mt-4">
             New customers who sign up for email or text updates through the pop-up on this site,
-            storm-scope.com, or demoreleadengine.com get a 20% code by email. Each customer or
-            business gets one code. It works once, on one of these:
+            storm-scope.com, or demoreleadengine.com get a 20% code by email. One sign-up covers all
+            three websites, and each customer or business gets one code. It works once, on one of
+            these:
           </p>
           <ul className="mt-4 list-disc space-y-3 pl-5">
             <li>
@@ -150,8 +147,8 @@ function TermsPage() {
               the whole year. Property lookup packs are not included.
             </li>
             <li>
-              <strong className="text-fg">Custom services:</strong> 20% off Demore&apos;s own work on
-              a first website, automation, or software project.
+              <strong className="text-fg">Custom services:</strong> 20% off Demore&apos;s own work
+              on a first website, automation, or software project.
             </li>
             <li>
               <strong className="text-fg">Demore Lead Engine:</strong> 20% off Demore&apos;s own
@@ -184,34 +181,41 @@ function TermsPage() {
           <p className="mt-4">
             These terms apply to text messages sent by Demore Technology Solutions LLC to people who
             opt in. Messages are promotional and marketing texts, such as offers and service
-            announcements about our website, automation, StormScope, and Demore Lead Engine services.
+            announcements about our website, automation, StormScope, and Demore Lead Engine
+            services.
           </p>
           <ul className="mt-4 list-disc space-y-3 pl-5">
             <li>
               <strong className="text-fg">How to opt in:</strong> the project brief at{" "}
-              <Link to="/contact" className="underline">/contact</Link>, and the sign-up pop-up on
-              this site, storm-scope.com, and demoreleadengine.com, each have an optional checkbox
-              that starts unchecked. It reads: &quot;I agree to receive promotional and marketing text messages from Demore Technology
-              Solutions, such as offers and service announcements. Message frequency varies. Message
-              and data rates may apply. Reply HELP for help or STOP to opt out at any time. Consent
-              is not required to submit this form or to make a purchase.&quot; You can submit the form without checking
+              <Link to="/contact" className="underline">
+                /contact
+              </Link>
+              , and the sign-up pop-up on this site, storm-scope.com, and demoreleadengine.com, each
+              have an optional checkbox that starts unchecked. It reads: &quot;I agree to receive
+              promotional and marketing text messages from Demore Technology Solutions, such as
+              offers and service announcements. Message frequency varies. Message and data rates may
+              apply. Reply HELP for help or STOP to opt out at any time. Consent is not required to
+              submit this form or to make a purchase.&quot; You can submit the form without checking
               it.
             </li>
             <li>
               <strong className="text-fg">Message frequency:</strong> message frequency varies.
             </li>
             <li>
-              <strong className="text-fg">Cost:</strong> message and data rates may apply,
-              depending on your mobile plan.
+              <strong className="text-fg">Cost:</strong> message and data rates may apply, depending
+              on your mobile plan.
             </li>
             <li>
-              <strong className="text-fg">Opt out:</strong> reply STOP at any time to stop
-              receiving messages. UNSUBSCRIBE, CANCEL, END, and QUIT also work. You will receive
-              one confirmation message and no further messages after that.
+              <strong className="text-fg">Opt out:</strong> reply STOP at any time to stop receiving
+              messages. UNSUBSCRIBE, CANCEL, END, and QUIT also work. You will receive one
+              confirmation message and no further messages after that.
             </li>
             <li>
               <strong className="text-fg">Help:</strong> reply HELP, call {PHONE}, or email{" "}
-              <a href={EMAIL_MAILTO} className="underline">{EMAIL}</a>.
+              <a href={EMAIL_MAILTO} className="underline">
+                {EMAIL}
+              </a>
+              .
             </li>
             <li>
               <strong className="text-fg">Delivery:</strong> mobile carriers are not liable for
@@ -223,17 +227,17 @@ function TermsPage() {
             </li>
             <li>
               <strong className="text-fg">Privacy:</strong> see our{" "}
-              <Link to="/privacy" className="underline">Privacy Policy</Link>. Mobile phone numbers
-              and text-message opt-in consent are not shared with or sold to third parties or
-              affiliates for marketing or promotional purposes.
+              <Link to="/privacy" className="underline">
+                Privacy Policy
+              </Link>
+              . Mobile phone numbers and text-message opt-in consent are not shared with or sold to
+              third parties or affiliates for marketing or promotional purposes.
             </li>
           </ul>
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
-            Accounts
-          </h2>
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">Accounts</h2>
           <p className="mt-4">
             The login page is an administrator sign-in. Optional Google and X sign-in exist in the
             auth setup when the broker is configured. An existing Lead Engine account can be opened
@@ -267,9 +271,7 @@ function TermsPage() {
           <h2 className="font-display text-2xl font-semibold tracking-tight text-fg">
             Governing law
           </h2>
-          <p className="mt-4">
-            These terms are governed by the laws of the State of Ohio.
-          </p>
+          <p className="mt-4">These terms are governed by the laws of the State of Ohio.</p>
         </section>
 
         <section>

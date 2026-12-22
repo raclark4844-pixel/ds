@@ -33,6 +33,37 @@
       /* Private windows may refuse storage. */
     }
   }
+  // One sign-up covers all three websites. Browsers keep each site's storage apart, so links between the sites carry it.
+  var JOINED = "demore_joined";
+  var SITES = /^(www\.)?(demoretechnologysolutions|storm-scope|demoreleadengine)\.com$/;
+  function joined() {
+    return saved() > Date.now() + 365 * 86400000;
+  }
+  function receiveJoined() {
+    var url = new URL(location.href);
+    if (!url.searchParams.has(JOINED)) return;
+    hideFor(3650);
+    url.searchParams.delete(JOINED);
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+  }
+  function carryJoined(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !joined()) return;
+    var url;
+    try {
+      url = new URL(a.href);
+    } catch (e2) {
+      return;
+    }
+    if (
+      url.protocol !== "https:" ||
+      !SITES.test(url.hostname) ||
+      url.hostname === location.hostname
+    )
+      return;
+    url.searchParams.set(JOINED, "1");
+    a.href = url.href;
+  }
   function track(name) {
     if (typeof window.gtag === "function") window.gtag("event", name, { site: location.hostname });
   }
@@ -55,7 +86,7 @@
   var FORM =
     '<button class="x" type="button" aria-label="Close">×</button>' +
     '<h2 id="t">Get 20% off to start</h2>' +
-    "<p>Sign up for news and offers. We’ll email you a code for your first StormScope month, first custom project or first Lead Engine quote.</p>" +
+    "<p>Sign up once for news and offers from all three Demore websites. We’ll email you a code for your first StormScope month, first custom project or first Lead Engine quote.</p>" +
     "<form novalidate>" +
     '<div class="pair"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label>' +
     '<label>Company <small>(if you have one)</small><input name="company" autocomplete="organization" maxlength="120"></label></div><div class="pair">' +
@@ -151,7 +182,7 @@
         hideFor(3650);
         track("signup_offer_joined");
         dialog.innerHTML =
-          '<button class="x" type="button" aria-label="Close">×</button><h2 id="t" tabindex="-1">Check your email</h2><p>Your 20% code is on its way. If you don’t see it in a few minutes, check your spam folder.</p><button class="go" type="button">Done</button>';
+          '<button class="x" type="button" aria-label="Close">×</button><h2 id="t" tabindex="-1">Check your email</h2><p>You’re signed up for all three Demore websites, and your 20% code is on its way. If you don’t see it in a few minutes, check your spam folder.</p><button class="go" type="button">Done</button>';
         dialog.querySelectorAll("button").forEach(function (b) {
           b.onclick = function () {
             dialog.close();
@@ -197,8 +228,11 @@
     },
     true,
   );
+  document.addEventListener("click", carryJoined, true);
+  document.addEventListener("auxclick", carryJoined, true);
   window.addEventListener("hashchange", fromLink);
   function start() {
+    receiveJoined();
     fromLink();
     setTimeout(auto, WAIT);
   }

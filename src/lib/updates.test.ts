@@ -86,8 +86,8 @@ test("the form needs a way to reach the person and a choice", () => {
 
 test("signing up emails one code, records permission and can't be used to spam someone", async () => {
   const t = await setup();
-  await t.join({ company: "Sample Co" }, "stormscope");
-  await t.join({ email: "PAT@example.com" });
+  assert.equal((await t.join({ company: "Sample Co" }, "stormscope")).isNew, true);
+  assert.equal((await t.join({ email: "PAT@example.com" }, "lead-engine")).isNew, false);
   assert.equal(t.mails.length, 1);
   assert.match(t.mails[0].text, /DEMORE20-[A-Z2-9]{8}/);
   assert.match(t.mails[0].text, /6348 Meldon Dr/);
