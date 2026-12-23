@@ -4,6 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { AssistantWebsiteReview } from "@/components/assistant-website-review";
 import { JsonLd } from "@/components/json-ld";
+import { OverviewVideoSection } from "@/components/overview-video";
 import { PageHero } from "@/components/page-hero";
 import { ProductHubSection } from "@/components/product-hub";
 import { Section } from "@/components/section";
@@ -255,6 +256,8 @@ function Home() {
       <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
         No account is needed to look up an address. {LOCATION}
       </p>
+
+      <OverviewVideoSection />
 
       <ProductHubSection />
 
