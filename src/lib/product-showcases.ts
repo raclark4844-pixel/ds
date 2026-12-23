@@ -42,9 +42,9 @@ export const existingProducts = [
   },
   {
     name: "Demore Lead Engine",
-    status: "Managed service",
+    status: "Open by request",
     summary:
-      "Contractor lead generation that Demore runs for you, from property sourcing and replies to booked estimates. Open by request.",
+      "Contractor lead generation that Demore runs for you, from property sourcing and replies to booked estimates, for $80.00 per qualified lead. Or run your own campaigns, starting at $200 a month.",
     href: "/lead-generation" as const,
     label: "Explore Demore Lead Engine",
   },

@@ -4,7 +4,7 @@ Demore Technology Solutions is the technology company behind StormScope and Demo
 
 Products:
 - StormScope (https://www.storm-scope.com/): storm tracking and a contractor CRM in one app for roofing and exterior contractors. It covers live radar, hail and wind history and alerts, plus job sites with contacts, claims and photos, door-to-door leads, sales territories, routes, quotes customers sign online, invoices, and crew scheduling. Anyone can look up reported hail and wind near a U.S. address at https://www.storm-scope.com/hail-history-by-address with no account. There is a Free plan and paid plans at https://www.storm-scope.com/pricing.
-- Demore Lead Engine (https://www.demoreleadengine.com/): managed lead generation for exterior and home-service contractors, open by request. Self-service accounts are not open to new customers. Check coverage at https://www.demoreleadengine.com/coverage.
+- Demore Lead Engine (https://www.demoreleadengine.com/): lead generation for exterior and home-service contractors, open by request. When Demore runs the campaign: $80.00 per qualified lead, no extra cost. When you run your own: custom pricing starting at $200 a month, plus carrier texting fees and 10¢ per property record. Check coverage at https://www.demoreleadengine.com/coverage.
 
 StormScope and Demore Lead Engine can be used together or separately. With the same confirmed email on both, pressing Hand off on a lead in Lead Engine texts the person receiving it and adds that lead to their Job Sites in StormScope. Everyone else in the campaign stays in Lead Engine.
 
