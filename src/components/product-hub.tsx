@@ -43,13 +43,14 @@ export function ProductHubSection({ placement = "home_products" }: { placement?:
           </Link>
         </article>
         <article className="flex flex-col rounded-xl border border-line bg-surface p-6 sm:p-8">
-          <p className="kicker">Managed service · by request</p>
+          <p className="kicker">$80.00 per qualified lead · no extra cost</p>
           <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight">
             Demore Lead Engine
           </h3>
           <p className="mt-4 text-base leading-relaxed text-muted">
             Contractor lead generation that Demore runs for you: property sourcing, campaigns,
-            replies, and booked estimates. Self-service accounts are not open to new customers yet.
+            replies, and booked estimates. Or run your own campaigns, with custom pricing starting
+            at $200 a month, plus carrier texting fees and 10¢ per property record.
           </p>
           <ul className="mt-5 list-disc space-y-2 pl-5 text-base leading-relaxed">
             <li>Check which counties and trades are covered</li>

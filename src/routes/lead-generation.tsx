@@ -19,7 +19,7 @@ import { LEAD_ENGINE_URL, leadLink } from "@/lib/product-links";
 import { pageHead, breadcrumbJsonLd } from "@/lib/seo";
 
 const description =
-  "Demore Lead Engine is managed lead generation for exterior and home-service contractors. Preview your territory, then ask about the managed service.";
+  "Contractor lead generation: Demore runs your campaign for $80.00 per qualified lead, no extra cost, or run your own starting at $200 a month.";
 export const Route = createFileRoute("/lead-generation")({
   head: () =>
     pageHead({
@@ -97,8 +97,9 @@ function LeadGeneration() {
             Demore Lead Engine: <span className="text-volt">from first lead to signed job.</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            Lead generation for contractors, run by Demore. We find properties in your service area,
-            follow up with interested homeowners and hand booked estimates to your team.
+            Lead generation for contractors, run by Demore or by your own team. We find properties
+            in your service area, follow up with interested homeowners and hand booked estimates to
+            your team.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -107,7 +108,7 @@ function LeadGeneration() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href={leadLink("/contact", "lead_page")}>Ask about managed service</a>
+              <a href={leadLink("/contact", "lead_page")}>Ask about Lead Engine</a>
             </Button>
             <Button asChild variant="volt">
               <a href={LEAD_ENGINE_URL + "/app"}>
@@ -170,7 +171,8 @@ function LeadGeneration() {
         <div className="grid gap-4 md:grid-cols-2">
           <article className="rounded-xl border border-volt/40 bg-surface p-6">
             <p className="kicker text-volt">By request</p>
-            <h3 className="mt-3 font-display text-2xl font-semibold">Demore managed</h3>
+            <h3 className="mt-3 font-display text-2xl font-semibold">Demore runs it</h3>
+            <p className="mt-3 text-lg font-semibold">$80.00 per qualified lead. No extra cost.</p>
             <p className="mt-3 text-muted">
               Agree on your trade, service area, capacity and job criteria. Demore runs the
               campaign, qualifies interest and hands opportunities to your team to quote and close.
@@ -181,20 +183,28 @@ function LeadGeneration() {
             </Button>
           </article>
           <article className="rounded-xl border border-line bg-surface p-6">
-            <p className="kicker">Not open yet</p>
-            <h3 className="mt-3 font-display text-2xl font-semibold">Self-service accounts</h3>
-            <p className="mt-3 text-muted">
-              Running your own campaigns and sending your own messages is not open to new customers.
-              We are finishing the consent, opt-out and quiet-hours review first. Existing users can
-              still sign in.
+            <p className="kicker">By request</p>
+            <h3 className="mt-3 font-display text-2xl font-semibold">You run it</h3>
+            <p className="mt-3 text-lg font-semibold">
+              Custom pricing starting at $200 a month, plus carrier texting fees and 10¢ per
+              property record.
             </p>
+            <p className="mt-3 text-muted">
+              Your team builds lists, sends its own campaigns and handles the replies. You are
+              responsible for having permission to text each contact. Existing users can sign in.
+            </p>
+            <Button asChild variant="outline" className="mt-5">
+              <a href={leadLink("/contact?mode=in-house", "lead_page")}>
+                Ask about running your own
+              </a>
+            </Button>
           </article>
         </div>
       </Section>
       <AloneOrTogether page="lead" />
       <Section
-        title="Property records and pricing"
-        lede="Plan your usage around the properties and contact details you need."
+        title="How property records are used"
+        lede="When you run your own campaign, property records are 10¢ each. When Demore runs it, there is no charge for records."
       >
         <div className="grid gap-4 md:grid-cols-2">
           <article className="rounded-xl border border-line bg-surface p-6">
@@ -216,8 +226,7 @@ function LeadGeneration() {
         </div>
         <Button asChild variant="volt" className="mt-5">
           <a href={leadLink("/pricing", "lead_page")}>
-            See record usage and request pricing{" "}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            See Lead Engine pricing <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </Button>
       </Section>

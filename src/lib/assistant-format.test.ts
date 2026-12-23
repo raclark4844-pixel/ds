@@ -72,7 +72,8 @@ describe("Ask Demore formatting", () => {
     assert.match(prompt, /DTS-41F6B18F/);
     assert.match(prompt, /lead-generation/);
     assert.match(prompt, /company behind StormScope and Demore Lead Engine/);
-    assert.match(prompt, /Self-service accounts and self-service texting are not open/);
+    assert.match(prompt, /\$80\.00 per qualified lead, with no extra cost/);
+    assert.match(prompt, /starts at \$200 a month, plus carrier texting fees and 10¢ per property record/);
     assert.match(prompt, /not a structural or engineering inspection/);
     assert.match(prompt, /Website design and ecommerce/);
     assert.match(prompt, /Bots and business automation/);
