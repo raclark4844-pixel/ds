@@ -1,10 +1,9 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { AssistantWebsiteReview } from "@/components/assistant-website-review";
 import { JsonLd } from "@/components/json-ld";
-import { OverviewVideoSection } from "@/components/overview-video";
 import { PageHero } from "@/components/page-hero";
 import { ProductHubSection } from "@/components/product-hub";
 import { Section } from "@/components/section";
@@ -203,6 +202,76 @@ function linkedPhrase(text: string, phrase: string, href: "/contact" | "/work" |
     : <a href={href} className="text-fg underline">{phrase}</a>;
   // prettier-ignore
   return <>{text.slice(0, index)}{link}{text.slice(index + phrase.length)}</>;
+}
+
+const VIDEO_ID = "-AFT2LFIRu8";
+const VIDEO_TITLE =
+  "Demore Technology Solutions: Websites, Automation, StormScope and Lead Engine";
+const EMBED_SRC = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?rel=0&autoplay=1`;
+const WATCH_HREF = `https://www.youtube.com/watch?v=${VIDEO_ID}`;
+const THUMB_SRC = `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`;
+
+/** Company overview video, placed on the homepage after the hero. */
+function OverviewVideoSection() {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <Section
+      id="overview-video"
+      kicker="Overview"
+      title="Watch how Demore Technology Solutions works."
+      lede="Demore Technology Solutions is the parent company behind StormScope, Demore Lead Engine, and Custom Services; this overview covers websites, automation, and those two contractor products."
+    >
+      <div className="relative aspect-video w-full max-w-full overflow-hidden rounded-xl border border-line bg-elevated">
+        {playing ? (
+          <iframe
+            className="absolute inset-0 h-full w-full border-0"
+            src={EMBED_SRC}
+            title={VIDEO_TITLE}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            className="absolute inset-0 block h-full min-h-11 w-full min-w-11 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-volt"
+            aria-label={`Play video: ${VIDEO_TITLE}`}
+            onClick={() => setPlaying(true)}
+          >
+            <img
+              src={THUMB_SRC}
+              alt={VIDEO_TITLE}
+              width={480}
+              height={360}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 grid place-items-center"
+            >
+              <span className="grid size-14 min-h-11 min-w-11 place-items-center rounded-full bg-bg/80 text-fg">
+                <Play className="size-7 fill-current" />
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+      <p className="mt-4 text-sm leading-relaxed text-muted">
+        {"If the player does not load, "}
+        <a
+          href={WATCH_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-fg underline underline-offset-4 hover:text-volt"
+        >
+          watch the overview on YouTube
+        </a>
+        {"."}
+      </p>
+    </Section>
+  );
 }
 
 function FaqItem({ question, children }: { question: string; children: ReactNode }) {
